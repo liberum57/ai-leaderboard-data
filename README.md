@@ -95,7 +95,9 @@ python scripts/fetch_leaderboard.py --simulate-arena-fail --dry-run
   - **Arena 失败**：保留旧数据中的 Arena 字段，仅刷新 AA 数据。
   - **双源均失败或有效模型数不足 10 条**：报错退出，绝不清空或覆盖现有 `data/leaderboard.json`。
 
-## 数据来源与署名
+## 数据来源与开源协议
 
-- Intelligence Index、输出速度（`performance_v3`）及 API 定价数据来自 [Artificial Analysis](https://artificialanalysis.ai)（Free Data API v2）。
-- 人类偏好文本榜评分与排名数据来自 [Arena (`lmarena-ai/leaderboard-dataset`)](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)（CC-BY-4.0）。
+- **代码与配置**：基于 [MIT License](LICENSE) 开源。
+- **评测数据署名**：
+  - Intelligence Index、输出速度（`performance_v3`）及 API 定价数据归属 [Artificial Analysis](https://artificialanalysis.ai)（Free Data API v2）。
+  - 人类偏好文本榜评分与排名数据归属 [Arena (`lmarena-ai/leaderboard-dataset`)](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)（CC-BY-4.0）。
