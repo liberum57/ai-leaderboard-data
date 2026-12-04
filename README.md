@@ -1,14 +1,14 @@
 # AI Leaderboard Data
 
-基于 GitHub Actions 的全自动开源数据仓库：每天北京时间早上 `08:00` 自动从 **Artificial Analysis 官方免费 API** 与 **Arena 官方 Hugging Face Parquet 数据集**拉取最新评测数据，清洗对齐并生成静态 JSON 文件 [`data/leaderboard.json`](data/leaderboard.json)，供外部前端排行榜直接读取。
+基于 GitHub Actions 的极简纯净开源数据底座：每天北京时间早上 `08:00` 自动拉取 **Artificial Analysis 官方免费 API** 与 **Arena 官方 Hugging Face Parquet 数据集**，清洗对齐去重后输出唯一一份零冗余静态 JSON 文件 [`data/leaderboard.json`](data/leaderboard.json)（仅含 `meta` 与 `models`），供任何外部前端或应用自由读取、筛选与建榜。
 
 ## 前端直连数据地址
 
-- **jsDelivr CDN（推荐，全球加速、国内稳定）：**
+- **jsDelivr CDN（推荐，全球加速、每次更新后自动刷新缓存）：**
   ```text
   https://cdn.jsdelivr.net/gh/liberum57/ai-leaderboard-data@main/data/leaderboard.json
   ```
-- **GitHub Raw 直链（无 CDN 缓存延迟）：**
+- **GitHub Raw 直链（备用 / 手动强制刷新）：**
   ```text
   https://raw.githubusercontent.com/liberum57/ai-leaderboard-data/main/data/leaderboard.json
   ```
@@ -22,47 +22,43 @@
   - 直接下载官方 Parquet 文件，避开 `datasets-server` 429 限流，并内置 HF Tree API 多分片 404 自动发现兜底。
   - 默认采用与 Arena 官网默认文本榜一致的 `text_style_control`（`category == "overall"`），可在 [`config/model_map.json`](config/model_map.json) 中切换为原始 `text` 榜。
 
-## JSON 结构与前端小榜接入说明
+## JSON 结构与前端调用示例
 
-`data/leaderboard.json` 包含 4 个顶层键：
+`data/leaderboard.json` 采用极简双键结构，**零重复数据**：
 
-- **`meta`**：更新时间 `updated_at_utc`、双源健康状态 `sources.aa` / `sources.arena`、匹配率统计、各标签计数 `tag_counts`、厂商目录 `creators`（含品牌色与国产标记）、未匹配精选模型巡检列表 `unmatched_featured_models` 及官方合规署名 `attribution`。
-- **`featured`**：默认按综合智能指数排序的前 **36 款**核心精选模型完整对象。
-- **`rankings`**：已预排序好的 **10 个小榜单模型 `id` 数组**，前端配合 `models` 建索引即可一键渲染各小榜卡片：
-  - `overall_aa`（综合智能榜）
-  - `overall_arena`（Arena 人类盲测榜）
-  - `chinese`（国产厂商榜）
-  - `open_weights`（开源权重榜）
-  - `reasoning`（推理模型榜）
-  - `value`（综合性价比榜）
-  - `speed`（生成速度榜，基于 `performance_v3`）
-  - `latest`（按发布日期最新榜）
-  - `new_releases`（近 30 天新发布榜）
-  - `divergent`（两榜分歧最大榜，按同池相对排名差排序）
-- **`models`**：全量去重后的活跃评测模型对象数组（每条均含 `aa`、`arena`、`pricing`、`performance` 含 `speed_rank`、`tags`、`comparison` 含官方排名差与同池相对排名差、`metrics` 含 `value_score` 与 `value_rank`）。
-
-### 前端读取示例
+- **`meta`**：更新时间 `updated_at_utc`、双源健康状态与发榜日期 `sources.aa` / `sources.arena`、总数与匹配率、各标签计数 `tag_counts`、厂商色板目录 `creators` 及官方合规署名 `attribution`。
+- **`models`**：按综合智能指数降序排列的活跃评测模型总表。每条模型包含：
+  - 基本信息：`id`、`name`、`base_name`、`effort_tier`、`available_tiers`、`creator`、`creator_color`、`release_date`
+  - AA 指标：`aa.intelligence_index`、`aa.rank`、`aa.index_total_cost_usd`
+  - Arena 指标：`arena`（未上榜为 `null`，上榜含 `score`、`rank`、`model_name`、`rating_lower`、`rating_upper`、`vote_count`、`license`、`match_type`）
+  - 速度指标（`performance_v3`）：`performance.output_tokens_per_second`、`time_to_first_token_seconds`、`time_to_first_answer_token_seconds`、`speed_rank`
+  - 价格指标（美元 / 1M tokens）：`pricing.input_per_1m`、`output_per_1m`、`blended_3to1_per_1m`、`cache_hit_per_1m`、`cache_write_per_1m`
+  - 客观标签：`tags.is_chinese`、`is_open_weights`、`is_reasoning`、`is_new`、`is_divergent`
+  - 对比与性价比：`comparison`（两榜原始排名差与同池相对排名差）、`metrics`（`value_score`、`value_rank`、`intelligence_per_dollar`）
 
 ```js
 const url = 'https://cdn.jsdelivr.net/gh/liberum57/ai-leaderboard-data@main/data/leaderboard.json';
-const data = await fetch(url).then((r) => r.json());
-const byId = Object.fromEntries(data.models.map((m) => [m.id, m]));
+const { meta, models } = await fetch(url).then((r) => r.json());
 
-// 直接获取各小榜 Top 10
-const chineseTop10 = data.rankings.chinese.slice(0, 10).map((id) => byId[id]);
-const speedTop10 = data.rankings.speed.slice(0, 10).map((id) => byId[id]);
-const valueTop10 = data.rankings.value.slice(0, 10).map((id) => byId[id]);
+// 调用方按需自由切片、筛选与排序
+const top36 = models.slice(0, 36);
+const chineseModels = models.filter((m) => m.tags.is_chinese);
+const openWeights = models.filter((m) => m.tags.is_open_weights);
+const byArena = models.filter((m) => m.arena).sort((a, b) => b.arena.score - a.arena.score);
+const bySpeed = models
+  .filter((m) => m.performance.output_tokens_per_second != null)
+  .sort((a, b) => b.performance.output_tokens_per_second - a.performance.output_tokens_per_second);
 ```
 
 ## 项目结构
 
 ```text
 .
-├── .github/workflows/update-leaderboard.yml  # 每日北京时间 08:00 自动拉取并提交
+├── .github/workflows/update-leaderboard.yml  # 每日北京时间 08:00 自动拉取、提交并刷新 CDN
 ├── config/model_map.json                     # 模型对齐映射、推理档位合并与标签规则
-├── data/leaderboard.json                     # 前端直读静态排行榜 JSON
+├── data/leaderboard.json                     # 极简静态排行榜 JSON（meta + models）
 ├── scripts/fetch_leaderboard.py              # 主抓取、清洗、合并与双轨容错脚本
-├── requirements.txt                          # 精简 Python 依赖
+├── requirements.txt                          # 精简 Python 依赖（requests / pandas / pyarrow）
 └── README.md
 ```
 
@@ -89,18 +85,15 @@ python scripts/fetch_leaderboard.py --simulate-arena-fail --dry-run
 ## GitHub Secret 配置方法
 
 1. 打开仓库 **Settings** → **Secrets and variables** → **Actions**。
-2. 点击 **New repository secret**，添加：
-   - **Name**: `AA_API_KEY`
-   - **Secret**: 你的 Artificial Analysis API Key
-3. 进入 **Actions** → **Update AI Leaderboard Data** → 点击 **Run workflow** 可随时手动触发；日常每天北京时间 `08:00`（`cron: '0 0 * * *'`）自动运行并在 Summary 面板输出巡检报告。
+2. 点击 **New repository secret**，添加 `AA_API_KEY`（你的 Artificial Analysis API Key）。
+3. 进入 **Actions** → **Update AI Leaderboard Data** → 点击 **Run workflow** 可随时手动触发；日常每天北京时间 `08:00`（`cron: '0 0 * * *'`）自动运行并在推送后秒级刷新 jsDelivr CDN 缓存。
 
 ## 双轨独立容错机制
 
 - 运行前先读取旧版 `data/leaderboard.json`，AA 与 Arena 独立拉取、独立捕获异常：
-  - **AA 失败**：保留旧数据中的 AA 字段，仅刷新 Arena 分数、排名及分歧指标。
+  - **AA 失败**：保留旧数据中的 AA 字段，仅刷新 Arena 数据。
   - **Arena 失败**：保留旧数据中的 Arena 字段，仅刷新 AA 数据。
   - **双源均失败或有效模型数不足 10 条**：报错退出，绝不清空或覆盖现有 `data/leaderboard.json`。
-- 数据无实质变更时自动跳过写入与提交，避免产生无意义 commit。
 
 ## 数据来源与署名
 

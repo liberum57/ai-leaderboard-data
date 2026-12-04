@@ -9,7 +9,6 @@
     "hf_repo_id": "lmarena-ai/leaderboard-dataset"
   },
   "selection": {
-    "featured_limit": 36,
     "min_valid_models": 10,
     "require_intelligence_index": true,
     "new_release_days": 30,

@@ -40,7 +40,7 @@ DEFAULT_OUTPUT_PATH = ROOT_DIR / "data" / "leaderboard.json"
 
 AA_FREE_ENDPOINT = "https://artificialanalysis.ai/api/v2/language/models/free"
 MAX_AA_PAGES = 50
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "2.0.0"
 
 ARENA_SCORE_CANDIDATE_COLS = ("rating", "score", "index_score")
 ARENA_NAME_CANDIDATE_COLS = ("model_name", "model", "name")
@@ -1201,97 +1201,6 @@ def compute_tags_ranks_and_scores(
     return clean_models
 
 
-def build_sub_rankings(models: list[dict[str, Any]]) -> dict[str, list[str]]:
-    """Build pre-sorted model ID lists for frontend sub-leaderboard tabs & cards."""
-    def aa_sort_key(m: dict[str, Any]) -> tuple[Any, ...]:
-        return (
-            0 if m["aa"]["intelligence_index"] is not None else 1,
-            -(m["aa"]["intelligence_index"] if m["aa"]["intelligence_index"] is not None else -1.0),
-            0 if isinstance(m.get("arena"), dict) and m["arena"].get("score") is not None else 1,
-            -(m["arena"]["score"] if isinstance(m.get("arena"), dict) and m["arena"].get("score") is not None else -1.0),
-            m["name"].lower(),
-        )
-
-    overall_aa = [
-        m["id"] for m in sorted(
-            [m for m in models if m["aa"]["intelligence_index"] is not None],
-            key=aa_sort_key,
-        )
-    ]
-    overall_arena = [
-        m["id"] for m in sorted(
-            [m for m in models if isinstance(m.get("arena"), dict) and m["arena"].get("score") is not None],
-            key=lambda m: (-(m["arena"]["score"]), m["arena"].get("rank") or 999999, m["name"].lower()),
-        )
-    ]
-    chinese = [
-        m["id"] for m in sorted(
-            [m for m in models if m["tags"]["is_chinese"]],
-            key=aa_sort_key,
-        )
-    ]
-    open_weights = [
-        m["id"] for m in sorted(
-            [m for m in models if m["tags"]["is_open_weights"]],
-            key=aa_sort_key,
-        )
-    ]
-    reasoning = [
-        m["id"] for m in sorted(
-            [m for m in models if m["tags"]["is_reasoning"]],
-            key=aa_sort_key,
-        )
-    ]
-    value = [
-        m["id"] for m in sorted(
-            [m for m in models if m["metrics"]["value_score"] is not None],
-            key=lambda m: (-(m["metrics"]["value_score"]), -(m["aa"]["intelligence_index"] or -1.0), m["name"].lower()),
-        )
-    ]
-    speed = [
-        m["id"] for m in sorted(
-            [m for m in models if m["performance"]["output_tokens_per_second"] is not None],
-            key=lambda m: (-(m["performance"]["output_tokens_per_second"]), -(m["aa"]["intelligence_index"] or -1.0), m["name"].lower()),
-        )
-    ]
-    latest = [
-        m["id"] for m in sorted(
-            [m for m in models if m.get("release_date")],
-            key=lambda m: (m["release_date"], m["aa"]["intelligence_index"] or -1.0, m["name"].lower()),
-            reverse=True,
-        )
-    ]
-    new_releases = [
-        m["id"] for m in sorted(
-            [m for m in models if m["tags"]["is_new"]],
-            key=aa_sort_key,
-        )
-    ]
-    divergent = [
-        m["id"] for m in sorted(
-            [m for m in models if m["tags"]["is_divergent"]],
-            key=lambda m: (
-                -(m["comparison"]["abs_cohort_rank_gap"] if m["comparison"]["abs_cohort_rank_gap"] is not None else -1),
-                -(m["comparison"]["abs_rank_gap"] if m["comparison"]["abs_rank_gap"] is not None else -1),
-                m["name"].lower(),
-            ),
-        )
-    ]
-
-    return {
-        "overall_aa": overall_aa,
-        "overall_arena": overall_arena,
-        "chinese": chinese,
-        "open_weights": open_weights,
-        "reasoning": reasoning,
-        "value": value,
-        "speed": speed,
-        "latest": latest,
-        "new_releases": new_releases,
-        "divergent": divergent,
-    }
-
-
 def build_meta_catalog_stats(models: list[dict[str, Any]]) -> tuple[dict[str, int], list[dict[str, Any]]]:
     tag_counts = {
         "chinese": sum(1 for m in models if m["tags"]["is_chinese"]),
@@ -1475,7 +1384,7 @@ def inspect_arena_variants(session: requests.Session, config: dict[str, Any]) ->
 
 def print_summary(payload: dict[str, Any], output_path: Path, write_status: str) -> None:
     meta = payload["meta"]
-    featured = payload["featured"]
+    models = payload["models"]
 
     aa_src = meta["sources"]["aa"]
     arena_src = meta["sources"]["arena"]
@@ -1493,12 +1402,7 @@ def print_summary(payload: dict[str, Any], output_path: Path, write_status: str)
         f"| variant={arena_src.get('variant')} | raw={arena_src.get('raw_count')} | error={arena_src['error']}"
     )
     print(
-        f"Catalog       : deduplicated={meta['total_models_count']} | featured={meta['featured_count']}"
-    )
-    print(
-        f"Arena Match   : total={meta['matched_arena_count']}/{meta['total_models_count']} "
-        f"({meta['match_rate_pct']}%) | featured={meta['featured_matched_arena_count']}/{meta['featured_count']} "
-        f"({meta['featured_match_rate_pct']}%)"
+        f"Models        : total={meta['total_models_count']} | arena_matched={meta['matched_arena_count']}/{meta['total_models_count']} ({meta['match_rate_pct']}%)"
     )
     print(f"Output File   : {output_path} ({write_status})")
 
@@ -1509,7 +1413,7 @@ def print_summary(payload: dict[str, Any], output_path: Path, write_status: str)
     )
     print(header)
     print("-" * len(header))
-    for i, m in enumerate(featured[:5], start=1):
+    for i, m in enumerate(models[:5], start=1):
         aa_idx = m["aa"]["intelligence_index"]
         aa_str = f"{aa_idx:.0f}" if aa_idx is not None else "N/A"
 
@@ -1536,9 +1440,9 @@ def print_summary(payload: dict[str, Any], output_path: Path, write_status: str)
             f"{arena_str:>12} {spd_str:>8} {price_str:>10} {val_str:>5}  {tag_str}"
         )
 
-    unmatched_feat = meta.get("unmatched_featured_models", [])
-    if unmatched_feat:
-        print(f"\nUnmatched in Featured ({len(unmatched_feat)}): {', '.join(unmatched_feat)}")
+    unmatched_top = meta.get("unmatched_top_models", [])
+    if unmatched_top:
+        print(f"\nUnmatched in Top 36 ({len(unmatched_top)}): {', '.join(unmatched_top)}")
     print("=" * 86)
 
 
@@ -1550,19 +1454,19 @@ def write_github_step_summary(payload: dict[str, Any], write_status: str) -> Non
     aa_src = meta["sources"]["aa"]
     arena_src = meta["sources"]["arena"]
     lines = [
-        "## LLM Leaderboard Sync Summary",
+        "## AI Leaderboard Sync Summary",
         "",
         f"- **Updated (UTC):** `{meta['updated_at_utc']}` ({write_status})",
         f"- **Artificial Analysis:** `{aa_src['status']}` (snapshot `{aa_src['snapshot_date']}`, error: `{aa_src['error']}`)",
         f"- **Arena ({arena_src.get('variant')}):** `{arena_src['status']}` (publish `{arena_src['publish_date']}`, error: `{arena_src['error']}`)",
-        f"- **Match Rate:** Featured `{meta['featured_matched_arena_count']}/{meta['featured_count']}` (`{meta['featured_match_rate_pct']}%`) | Total `{meta['matched_arena_count']}/{meta['total_models_count']}` (`{meta['match_rate_pct']}%`)",
+        f"- **Arena Match Rate:** `{meta['matched_arena_count']}/{meta['total_models_count']}` (`{meta['match_rate_pct']}%`)",
         "",
         "### Top 10 Preview",
         "",
         "| # | Model | Creator | AA Index | Arena | Speed (v3) | Blended Price (3:1) | Value |",
         "| :- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |",
     ]
-    for i, m in enumerate(payload["featured"][:10], start=1):
+    for i, m in enumerate(payload["models"][:10], start=1):
         aa_idx = m["aa"]["intelligence_index"]
         arena = m.get("arena")
         arena_str = f"{arena['score']:.1f} (#{arena['rank']})" if isinstance(arena, dict) else "—"
@@ -1577,12 +1481,12 @@ def write_github_step_summary(payload: dict[str, Any], write_status: str) -> Non
             f"| {arena_str} | {spd_str} | {price_str} | {val_str} |"
         )
 
-    unmatched = meta.get("unmatched_featured_models", [])
+    unmatched = meta.get("unmatched_top_models", [])
     if unmatched:
         lines.extend(
             [
                 "",
-                f"### Unmatched Featured Models ({len(unmatched)})",
+                f"### Unmatched Models in Top 36 ({len(unmatched)})",
                 "",
                 ", ".join(f"`{u}`" for u in unmatched),
             ]
@@ -1758,16 +1662,11 @@ def main() -> int:
         )
         return 1
 
-    featured_limit = int(config.get("selection", {}).get("featured_limit", 36))
-    featured_models = final_models[:featured_limit]
-    rankings = build_sub_rankings(final_models)
     tag_counts, creators = build_meta_catalog_stats(final_models)
-
     total_matched = sum(1 for m in final_models if isinstance(m.get("arena"), dict))
-    featured_matched = sum(1 for m in featured_models if isinstance(m.get("arena"), dict))
-    unmatched_featured = [
+    unmatched_top = [
         f"{m['name']} ({m.get('aa_slug') or m['id']})"
-        for m in featured_models
+        for m in final_models[:36]
         if not isinstance(m.get("arena"), dict)
     ]
 
@@ -1778,17 +1677,12 @@ def main() -> int:
         "meta": {
             "schema_version": SCHEMA_VERSION,
             "updated_at_utc": now_iso,
-            "featured_count": len(featured_models),
             "total_models_count": len(final_models),
             "matched_arena_count": total_matched,
             "match_rate_pct": round((total_matched / len(final_models)) * 100.0, 1) if final_models else 0.0,
-            "featured_matched_arena_count": featured_matched,
-            "featured_match_rate_pct": round((featured_matched / len(featured_models)) * 100.0, 1)
-            if featured_models
-            else 0.0,
             "tag_counts": tag_counts,
             "creators": creators,
-            "unmatched_featured_models": unmatched_featured,
+            "unmatched_top_models": unmatched_top,
             "sources": {
                 "aa": {
                     "status": "ok" if aa_ok else "failed",
@@ -1827,7 +1721,6 @@ def main() -> int:
                 },
             ],
             "config_summary": {
-                "featured_limit": featured_limit,
                 "new_release_days": config.get("selection", {}).get("new_release_days", 30),
                 "rank_divergence_threshold": config.get("selection", {}).get("rank_divergence_threshold", 10),
                 "dedupe_mode": config.get("reasoning_tiers", {}).get("dedupe_mode", "keep_highest_score"),
@@ -1835,8 +1728,6 @@ def main() -> int:
                 "value_score_formula": "normalized(intelligence_index / log10(max(blended_price, price_floor) * 10 + 2)) * 100 (paid models with blended_price > 0)",
             },
         },
-        "featured": featured_models,
-        "rankings": rankings,
         "models": final_models,
     }
 
