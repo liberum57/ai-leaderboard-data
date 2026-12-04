@@ -475,8 +475,6 @@ def parse_aa_item(item: dict[str, Any], config: dict[str, Any]) -> dict[str, Any
 
     evaluations = item.get("evaluations") if isinstance(item.get("evaluations"), dict) else {}
     intelligence_index = to_float(evaluations.get("artificial_analysis_intelligence_index"))
-    coding_index = to_float(evaluations.get("artificial_analysis_coding_index"))
-    agentic_index = to_float(evaluations.get("artificial_analysis_agentic_index"))
 
     index_cost_obj = (
         item.get("artificial_analysis_intelligence_index_cost")
@@ -484,7 +482,6 @@ def parse_aa_item(item: dict[str, Any], config: dict[str, Any]) -> dict[str, Any
         else {}
     )
     index_total_cost = to_float(index_cost_obj.get("total_cost"))
-    index_cost_per_task = to_float(index_cost_obj.get("cost_per_task"))
 
     pricing = extract_aa_pricing(item)
     performance = extract_aa_performance_v3(item)
@@ -514,10 +511,7 @@ def parse_aa_item(item: dict[str, Any], config: dict[str, Any]) -> dict[str, Any
         "release_date": release_date,
         "aa": {
             "intelligence_index": round(intelligence_index, 2) if intelligence_index is not None else None,
-            "coding_index": round(coding_index, 2) if coding_index is not None else None,
-            "agentic_index": round(agentic_index, 2) if agentic_index is not None else None,
             "index_total_cost_usd": round(index_total_cost, 2) if index_total_cost is not None else None,
-            "index_cost_per_task_usd": round(index_cost_per_task, 4) if index_cost_per_task is not None else None,
             "rank": None,
         },
         "pricing": pricing,
@@ -1388,10 +1382,7 @@ def build_arena_only_models(arena_records: list[dict[str, Any]], config: dict[st
                 "release_date": None,
                 "aa": {
                     "intelligence_index": None,
-                    "coding_index": None,
-                    "agentic_index": None,
                     "index_total_cost_usd": None,
-                    "index_cost_per_task_usd": None,
                     "rank": None,
                 },
                 "pricing": {

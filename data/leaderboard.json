@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0.0",
-    "updated_at_utc": "2026-12-04T06:17:58Z",
+    "updated_at_utc": "2026-12-04T06:29:07Z",
     "featured_count": 36,
     "total_models_count": 93,
     "matched_arena_count": 50,
@@ -290,10 +290,7 @@
       "release_date": "2026-11-09",
       "aa": {
         "intelligence_index": 65.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 22191.42,
-        "index_cost_per_task_usd": null,
         "rank": 1
       },
       "pricing": {
@@ -367,10 +364,7 @@
       "release_date": "2026-11-18",
       "aa": {
         "intelligence_index": 62.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 7787.91,
-        "index_cost_per_task_usd": null,
         "rank": 2
       },
       "pricing": {
@@ -443,10 +437,7 @@
       "release_date": "2026-11-17",
       "aa": {
         "intelligence_index": 62.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 4530.46,
-        "index_cost_per_task_usd": null,
         "rank": 3
       },
       "pricing": {
@@ -520,10 +511,7 @@
       "release_date": "2026-10-28",
       "aa": {
         "intelligence_index": 60.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 8239.69,
-        "index_cost_per_task_usd": null,
         "rank": 4
       },
       "pricing": {
@@ -595,10 +583,7 @@
       "release_date": "2026-09-22",
       "aa": {
         "intelligence_index": 59.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 8909.67,
-        "index_cost_per_task_usd": null,
         "rank": 5
       },
       "pricing": {
@@ -672,10 +657,7 @@
       "release_date": "2026-09-03",
       "aa": {
         "intelligence_index": 57.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 5661.18,
-        "index_cost_per_task_usd": null,
         "rank": 6
       },
       "pricing": {
@@ -749,10 +731,7 @@
       "release_date": "2026-11-17",
       "aa": {
         "intelligence_index": 57.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1108.28,
-        "index_cost_per_task_usd": null,
         "rank": 7
       },
       "pricing": {
@@ -826,10 +805,7 @@
       "release_date": "2026-09-29",
       "aa": {
         "intelligence_index": 55.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1123.97,
-        "index_cost_per_task_usd": null,
         "rank": 8
       },
       "pricing": {
@@ -903,10 +879,7 @@
       "release_date": "2026-09-28",
       "aa": {
         "intelligence_index": 55.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 7980.63,
-        "index_cost_per_task_usd": null,
         "rank": 9
       },
       "pricing": {
@@ -980,10 +953,7 @@
       "release_date": "2026-11-12",
       "aa": {
         "intelligence_index": 54.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 4085.72,
-        "index_cost_per_task_usd": null,
         "rank": 10
       },
       "pricing": {
@@ -1056,10 +1026,7 @@
       "release_date": "2026-09-30",
       "aa": {
         "intelligence_index": 51.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 5686.6,
-        "index_cost_per_task_usd": null,
         "rank": 11
       },
       "pricing": {
@@ -1130,10 +1097,7 @@
       "release_date": "2026-10-26",
       "aa": {
         "intelligence_index": 51.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 972.34,
-        "index_cost_per_task_usd": null,
         "rank": 12
       },
       "pricing": {
@@ -1208,10 +1172,7 @@
       "release_date": "2026-09-01",
       "aa": {
         "intelligence_index": 50.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 10096.62,
-        "index_cost_per_task_usd": null,
         "rank": 13
       },
       "pricing": {
@@ -1285,10 +1246,7 @@
       "release_date": "2026-10-12",
       "aa": {
         "intelligence_index": 50.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 14
       },
       "pricing": {
@@ -1347,10 +1305,7 @@
       "release_date": "2026-10-23",
       "aa": {
         "intelligence_index": 47.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 3152.8,
-        "index_cost_per_task_usd": null,
         "rank": 15
       },
       "pricing": {
@@ -1418,10 +1373,7 @@
       "release_date": "2026-10-12",
       "aa": {
         "intelligence_index": 44.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 5414.45,
-        "index_cost_per_task_usd": null,
         "rank": 16
       },
       "pricing": {
@@ -1492,10 +1444,7 @@
       "release_date": "2026-07-24",
       "aa": {
         "intelligence_index": 44.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 9009.82,
-        "index_cost_per_task_usd": null,
         "rank": 17
       },
       "pricing": {
@@ -1565,10 +1514,7 @@
       "release_date": "2026-09-22",
       "aa": {
         "intelligence_index": 44.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1930.4,
-        "index_cost_per_task_usd": null,
         "rank": 18
       },
       "pricing": {
@@ -1638,10 +1584,7 @@
       "release_date": "2026-11-16",
       "aa": {
         "intelligence_index": 43.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 2394.31,
-        "index_cost_per_task_usd": null,
         "rank": 19
       },
       "pricing": {
@@ -1698,10 +1641,7 @@
       "release_date": "2026-12-02",
       "aa": {
         "intelligence_index": 42.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 3497.15,
-        "index_cost_per_task_usd": null,
         "rank": 20
       },
       "pricing": {
@@ -1760,10 +1700,7 @@
       "release_date": "2026-11-30",
       "aa": {
         "intelligence_index": 40.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1096.84,
-        "index_cost_per_task_usd": null,
         "rank": 21
       },
       "pricing": {
@@ -1820,10 +1757,7 @@
       "release_date": "2026-12-01",
       "aa": {
         "intelligence_index": 38.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1417.0,
-        "index_cost_per_task_usd": null,
         "rank": 22
       },
       "pricing": {
@@ -1880,10 +1814,7 @@
       "release_date": "2026-09-02",
       "aa": {
         "intelligence_index": 37.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1905.84,
-        "index_cost_per_task_usd": null,
         "rank": 23
       },
       "pricing": {
@@ -1953,10 +1884,7 @@
       "release_date": "2026-10-07",
       "aa": {
         "intelligence_index": 37.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 339.47,
-        "index_cost_per_task_usd": null,
         "rank": 24
       },
       "pricing": {
@@ -2030,10 +1958,7 @@
       "release_date": "2026-11-09",
       "aa": {
         "intelligence_index": 36.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 117.12,
-        "index_cost_per_task_usd": null,
         "rank": 25
       },
       "pricing": {
@@ -2093,10 +2018,7 @@
       "release_date": "2026-09-21",
       "aa": {
         "intelligence_index": 35.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 5905.5,
-        "index_cost_per_task_usd": null,
         "rank": 26
       },
       "pricing": {
@@ -2168,10 +2090,7 @@
       "release_date": "2026-11-03",
       "aa": {
         "intelligence_index": 35.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1021.46,
-        "index_cost_per_task_usd": null,
         "rank": 27
       },
       "pricing": {
@@ -2228,10 +2147,7 @@
       "release_date": "2026-09-02",
       "aa": {
         "intelligence_index": 34.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 6357.86,
-        "index_cost_per_task_usd": null,
         "rank": 28
       },
       "pricing": {
@@ -2299,10 +2215,7 @@
       "release_date": "2026-08-18",
       "aa": {
         "intelligence_index": 32.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 3495.62,
-        "index_cost_per_task_usd": null,
         "rank": 29
       },
       "pricing": {
@@ -2373,10 +2286,7 @@
       "release_date": "2026-07-09",
       "aa": {
         "intelligence_index": 32.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 3250.14,
-        "index_cost_per_task_usd": null,
         "rank": 30
       },
       "pricing": {
@@ -2446,10 +2356,7 @@
       "release_date": "2026-10-17",
       "aa": {
         "intelligence_index": 32.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 520.63,
-        "index_cost_per_task_usd": null,
         "rank": 31
       },
       "pricing": {
@@ -2510,10 +2417,7 @@
       "release_date": "2026-09-02",
       "aa": {
         "intelligence_index": 31.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 2389.73,
-        "index_cost_per_task_usd": null,
         "rank": 32
       },
       "pricing": {
@@ -2585,10 +2489,7 @@
       "release_date": "2026-08-12",
       "aa": {
         "intelligence_index": 31.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 3391.75,
-        "index_cost_per_task_usd": null,
         "rank": 33
       },
       "pricing": {
@@ -2658,10 +2559,7 @@
       "release_date": "2026-11-05",
       "aa": {
         "intelligence_index": 31.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 791.81,
-        "index_cost_per_task_usd": null,
         "rank": 34
       },
       "pricing": {
@@ -2729,10 +2627,7 @@
       "release_date": "2026-11-23",
       "aa": {
         "intelligence_index": 31.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 773.11,
-        "index_cost_per_task_usd": null,
         "rank": 35
       },
       "pricing": {
@@ -2789,10 +2684,7 @@
       "release_date": "2026-09-21",
       "aa": {
         "intelligence_index": 30.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 220.73,
-        "index_cost_per_task_usd": null,
         "rank": 36
       },
       "pricing": {
@@ -3446,10 +3338,7 @@
       "release_date": "2026-11-09",
       "aa": {
         "intelligence_index": 65.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 22191.42,
-        "index_cost_per_task_usd": null,
         "rank": 1
       },
       "pricing": {
@@ -3523,10 +3412,7 @@
       "release_date": "2026-11-18",
       "aa": {
         "intelligence_index": 62.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 7787.91,
-        "index_cost_per_task_usd": null,
         "rank": 2
       },
       "pricing": {
@@ -3599,10 +3485,7 @@
       "release_date": "2026-11-17",
       "aa": {
         "intelligence_index": 62.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 4530.46,
-        "index_cost_per_task_usd": null,
         "rank": 3
       },
       "pricing": {
@@ -3676,10 +3559,7 @@
       "release_date": "2026-10-28",
       "aa": {
         "intelligence_index": 60.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 8239.69,
-        "index_cost_per_task_usd": null,
         "rank": 4
       },
       "pricing": {
@@ -3751,10 +3631,7 @@
       "release_date": "2026-09-22",
       "aa": {
         "intelligence_index": 59.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 8909.67,
-        "index_cost_per_task_usd": null,
         "rank": 5
       },
       "pricing": {
@@ -3828,10 +3705,7 @@
       "release_date": "2026-09-03",
       "aa": {
         "intelligence_index": 57.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 5661.18,
-        "index_cost_per_task_usd": null,
         "rank": 6
       },
       "pricing": {
@@ -3905,10 +3779,7 @@
       "release_date": "2026-11-17",
       "aa": {
         "intelligence_index": 57.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1108.28,
-        "index_cost_per_task_usd": null,
         "rank": 7
       },
       "pricing": {
@@ -3982,10 +3853,7 @@
       "release_date": "2026-09-29",
       "aa": {
         "intelligence_index": 55.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1123.97,
-        "index_cost_per_task_usd": null,
         "rank": 8
       },
       "pricing": {
@@ -4059,10 +3927,7 @@
       "release_date": "2026-09-28",
       "aa": {
         "intelligence_index": 55.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 7980.63,
-        "index_cost_per_task_usd": null,
         "rank": 9
       },
       "pricing": {
@@ -4136,10 +4001,7 @@
       "release_date": "2026-11-12",
       "aa": {
         "intelligence_index": 54.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 4085.72,
-        "index_cost_per_task_usd": null,
         "rank": 10
       },
       "pricing": {
@@ -4212,10 +4074,7 @@
       "release_date": "2026-09-30",
       "aa": {
         "intelligence_index": 51.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 5686.6,
-        "index_cost_per_task_usd": null,
         "rank": 11
       },
       "pricing": {
@@ -4286,10 +4145,7 @@
       "release_date": "2026-10-26",
       "aa": {
         "intelligence_index": 51.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 972.34,
-        "index_cost_per_task_usd": null,
         "rank": 12
       },
       "pricing": {
@@ -4364,10 +4220,7 @@
       "release_date": "2026-09-01",
       "aa": {
         "intelligence_index": 50.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 10096.62,
-        "index_cost_per_task_usd": null,
         "rank": 13
       },
       "pricing": {
@@ -4441,10 +4294,7 @@
       "release_date": "2026-10-12",
       "aa": {
         "intelligence_index": 50.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 14
       },
       "pricing": {
@@ -4503,10 +4353,7 @@
       "release_date": "2026-10-23",
       "aa": {
         "intelligence_index": 47.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 3152.8,
-        "index_cost_per_task_usd": null,
         "rank": 15
       },
       "pricing": {
@@ -4574,10 +4421,7 @@
       "release_date": "2026-10-12",
       "aa": {
         "intelligence_index": 44.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 5414.45,
-        "index_cost_per_task_usd": null,
         "rank": 16
       },
       "pricing": {
@@ -4648,10 +4492,7 @@
       "release_date": "2026-07-24",
       "aa": {
         "intelligence_index": 44.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 9009.82,
-        "index_cost_per_task_usd": null,
         "rank": 17
       },
       "pricing": {
@@ -4721,10 +4562,7 @@
       "release_date": "2026-09-22",
       "aa": {
         "intelligence_index": 44.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1930.4,
-        "index_cost_per_task_usd": null,
         "rank": 18
       },
       "pricing": {
@@ -4794,10 +4632,7 @@
       "release_date": "2026-11-16",
       "aa": {
         "intelligence_index": 43.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 2394.31,
-        "index_cost_per_task_usd": null,
         "rank": 19
       },
       "pricing": {
@@ -4854,10 +4689,7 @@
       "release_date": "2026-12-02",
       "aa": {
         "intelligence_index": 42.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 3497.15,
-        "index_cost_per_task_usd": null,
         "rank": 20
       },
       "pricing": {
@@ -4916,10 +4748,7 @@
       "release_date": "2026-11-30",
       "aa": {
         "intelligence_index": 40.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1096.84,
-        "index_cost_per_task_usd": null,
         "rank": 21
       },
       "pricing": {
@@ -4976,10 +4805,7 @@
       "release_date": "2026-12-01",
       "aa": {
         "intelligence_index": 38.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1417.0,
-        "index_cost_per_task_usd": null,
         "rank": 22
       },
       "pricing": {
@@ -5036,10 +4862,7 @@
       "release_date": "2026-09-02",
       "aa": {
         "intelligence_index": 37.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1905.84,
-        "index_cost_per_task_usd": null,
         "rank": 23
       },
       "pricing": {
@@ -5109,10 +4932,7 @@
       "release_date": "2026-10-07",
       "aa": {
         "intelligence_index": 37.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 339.47,
-        "index_cost_per_task_usd": null,
         "rank": 24
       },
       "pricing": {
@@ -5186,10 +5006,7 @@
       "release_date": "2026-11-09",
       "aa": {
         "intelligence_index": 36.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 117.12,
-        "index_cost_per_task_usd": null,
         "rank": 25
       },
       "pricing": {
@@ -5249,10 +5066,7 @@
       "release_date": "2026-09-21",
       "aa": {
         "intelligence_index": 35.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 5905.5,
-        "index_cost_per_task_usd": null,
         "rank": 26
       },
       "pricing": {
@@ -5324,10 +5138,7 @@
       "release_date": "2026-11-03",
       "aa": {
         "intelligence_index": 35.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1021.46,
-        "index_cost_per_task_usd": null,
         "rank": 27
       },
       "pricing": {
@@ -5384,10 +5195,7 @@
       "release_date": "2026-09-02",
       "aa": {
         "intelligence_index": 34.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 6357.86,
-        "index_cost_per_task_usd": null,
         "rank": 28
       },
       "pricing": {
@@ -5455,10 +5263,7 @@
       "release_date": "2026-08-18",
       "aa": {
         "intelligence_index": 32.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 3495.62,
-        "index_cost_per_task_usd": null,
         "rank": 29
       },
       "pricing": {
@@ -5529,10 +5334,7 @@
       "release_date": "2026-07-09",
       "aa": {
         "intelligence_index": 32.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 3250.14,
-        "index_cost_per_task_usd": null,
         "rank": 30
       },
       "pricing": {
@@ -5602,10 +5404,7 @@
       "release_date": "2026-10-17",
       "aa": {
         "intelligence_index": 32.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 520.63,
-        "index_cost_per_task_usd": null,
         "rank": 31
       },
       "pricing": {
@@ -5666,10 +5465,7 @@
       "release_date": "2026-09-02",
       "aa": {
         "intelligence_index": 31.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 2389.73,
-        "index_cost_per_task_usd": null,
         "rank": 32
       },
       "pricing": {
@@ -5741,10 +5537,7 @@
       "release_date": "2026-08-12",
       "aa": {
         "intelligence_index": 31.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 3391.75,
-        "index_cost_per_task_usd": null,
         "rank": 33
       },
       "pricing": {
@@ -5814,10 +5607,7 @@
       "release_date": "2026-11-05",
       "aa": {
         "intelligence_index": 31.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 791.81,
-        "index_cost_per_task_usd": null,
         "rank": 34
       },
       "pricing": {
@@ -5885,10 +5675,7 @@
       "release_date": "2026-11-23",
       "aa": {
         "intelligence_index": 31.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 773.11,
-        "index_cost_per_task_usd": null,
         "rank": 35
       },
       "pricing": {
@@ -5945,10 +5732,7 @@
       "release_date": "2026-09-21",
       "aa": {
         "intelligence_index": 30.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 220.73,
-        "index_cost_per_task_usd": null,
         "rank": 36
       },
       "pricing": {
@@ -6016,10 +5800,7 @@
       "release_date": "2026-10-22",
       "aa": {
         "intelligence_index": 30.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 2009.23,
-        "index_cost_per_task_usd": null,
         "rank": 37
       },
       "pricing": {
@@ -6076,10 +5857,7 @@
       "release_date": "2026-09-18",
       "aa": {
         "intelligence_index": 29.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 2624.41,
-        "index_cost_per_task_usd": null,
         "rank": 38
       },
       "pricing": {
@@ -6147,10 +5925,7 @@
       "release_date": "2026-10-19",
       "aa": {
         "intelligence_index": 29.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 358.99,
-        "index_cost_per_task_usd": null,
         "rank": 39
       },
       "pricing": {
@@ -6207,10 +5982,7 @@
       "release_date": "2026-08-26",
       "aa": {
         "intelligence_index": 28.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 377.94,
-        "index_cost_per_task_usd": null,
         "rank": 40
       },
       "pricing": {
@@ -6280,10 +6052,7 @@
       "release_date": "2026-09-22",
       "aa": {
         "intelligence_index": 28.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 136.06,
-        "index_cost_per_task_usd": null,
         "rank": 41
       },
       "pricing": {
@@ -6358,10 +6127,7 @@
       "release_date": "2026-11-17",
       "aa": {
         "intelligence_index": 28.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 42
       },
       "pricing": {
@@ -6418,10 +6184,7 @@
       "release_date": "2026-08-26",
       "aa": {
         "intelligence_index": 28.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 391.7,
-        "index_cost_per_task_usd": null,
         "rank": 43
       },
       "pricing": {
@@ -6478,10 +6241,7 @@
       "release_date": "2026-09-21",
       "aa": {
         "intelligence_index": 27.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 106.14,
-        "index_cost_per_task_usd": null,
         "rank": 44
       },
       "pricing": {
@@ -6549,10 +6309,7 @@
       "release_date": "2026-10-29",
       "aa": {
         "intelligence_index": 26.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1359.61,
-        "index_cost_per_task_usd": null,
         "rank": 45
       },
       "pricing": {
@@ -6623,10 +6380,7 @@
       "release_date": "2026-10-06",
       "aa": {
         "intelligence_index": 25.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 2923.39,
-        "index_cost_per_task_usd": null,
         "rank": 46
       },
       "pricing": {
@@ -6683,10 +6437,7 @@
       "release_date": "2026-10-15",
       "aa": {
         "intelligence_index": 25.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1514.13,
-        "index_cost_per_task_usd": null,
         "rank": 47
       },
       "pricing": {
@@ -6745,10 +6496,7 @@
       "release_date": "2026-12-04",
       "aa": {
         "intelligence_index": 25.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 356.09,
-        "index_cost_per_task_usd": null,
         "rank": 48
       },
       "pricing": {
@@ -6807,10 +6555,7 @@
       "release_date": "2026-07-09",
       "aa": {
         "intelligence_index": 24.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 334.35,
-        "index_cost_per_task_usd": null,
         "rank": 49
       },
       "pricing": {
@@ -6880,10 +6625,7 @@
       "release_date": "2026-11-07",
       "aa": {
         "intelligence_index": 24.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 317.48,
-        "index_cost_per_task_usd": null,
         "rank": 50
       },
       "pricing": {
@@ -6940,10 +6682,7 @@
       "release_date": "2026-11-16",
       "aa": {
         "intelligence_index": 24.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 52.21,
-        "index_cost_per_task_usd": null,
         "rank": 51
       },
       "pricing": {
@@ -7000,10 +6739,7 @@
       "release_date": "2026-08-13",
       "aa": {
         "intelligence_index": 23.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1401.88,
-        "index_cost_per_task_usd": null,
         "rank": 52
       },
       "pricing": {
@@ -7075,10 +6811,7 @@
       "release_date": "2026-11-23",
       "aa": {
         "intelligence_index": 23.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 53
       },
       "pricing": {
@@ -7135,10 +6868,7 @@
       "release_date": "2026-10-07",
       "aa": {
         "intelligence_index": 23.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 123.81,
-        "index_cost_per_task_usd": null,
         "rank": 54
       },
       "pricing": {
@@ -7197,10 +6927,7 @@
       "release_date": "2026-08-14",
       "aa": {
         "intelligence_index": 20.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 2391.84,
-        "index_cost_per_task_usd": null,
         "rank": 55
       },
       "pricing": {
@@ -7273,10 +7000,7 @@
       "release_date": "2026-11-20",
       "aa": {
         "intelligence_index": 20.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 405.84,
-        "index_cost_per_task_usd": null,
         "rank": 56
       },
       "pricing": {
@@ -7344,10 +7068,7 @@
       "release_date": "2026-10-25",
       "aa": {
         "intelligence_index": 20.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 57
       },
       "pricing": {
@@ -7404,10 +7125,7 @@
       "release_date": "2026-06-01",
       "aa": {
         "intelligence_index": 19.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 883.19,
-        "index_cost_per_task_usd": null,
         "rank": 58
       },
       "pricing": {
@@ -7475,10 +7193,7 @@
       "release_date": "2026-11-11",
       "aa": {
         "intelligence_index": 19.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 59
       },
       "pricing": {
@@ -7535,10 +7250,7 @@
       "release_date": "2026-10-16",
       "aa": {
         "intelligence_index": 18.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 249.83,
-        "index_cost_per_task_usd": null,
         "rank": 60
       },
       "pricing": {
@@ -7606,10 +7318,7 @@
       "release_date": "2026-09-03",
       "aa": {
         "intelligence_index": 18.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 0.0,
-        "index_cost_per_task_usd": null,
         "rank": 61
       },
       "pricing": {
@@ -7666,10 +7375,7 @@
       "release_date": "2026-07-16",
       "aa": {
         "intelligence_index": 17.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1763.52,
-        "index_cost_per_task_usd": null,
         "rank": 62
       },
       "pricing": {
@@ -7728,10 +7434,7 @@
       "release_date": "2026-10-15",
       "aa": {
         "intelligence_index": 14.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 437.63,
-        "index_cost_per_task_usd": null,
         "rank": 63
       },
       "pricing": {
@@ -7799,10 +7502,7 @@
       "release_date": "2026-08-06",
       "aa": {
         "intelligence_index": 14.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1039.04,
-        "index_cost_per_task_usd": null,
         "rank": 64
       },
       "pricing": {
@@ -7870,10 +7570,7 @@
       "release_date": "2026-08-30",
       "aa": {
         "intelligence_index": 14.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 801.72,
-        "index_cost_per_task_usd": null,
         "rank": 65
       },
       "pricing": {
@@ -7930,10 +7627,7 @@
       "release_date": "2026-09-03",
       "aa": {
         "intelligence_index": 14.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 66
       },
       "pricing": {
@@ -7990,10 +7684,7 @@
       "release_date": "2026-09-03",
       "aa": {
         "intelligence_index": 14.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 67
       },
       "pricing": {
@@ -8050,10 +7741,7 @@
       "release_date": "2026-07-15",
       "aa": {
         "intelligence_index": 13.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1236.66,
-        "index_cost_per_task_usd": null,
         "rank": 68
       },
       "pricing": {
@@ -8124,10 +7812,7 @@
       "release_date": "2026-07-30",
       "aa": {
         "intelligence_index": 13.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 224.77,
-        "index_cost_per_task_usd": null,
         "rank": 69
       },
       "pricing": {
@@ -8197,10 +7882,7 @@
       "release_date": "2026-07-21",
       "aa": {
         "intelligence_index": 12.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 653.82,
-        "index_cost_per_task_usd": null,
         "rank": 70
       },
       "pricing": {
@@ -8268,10 +7950,7 @@
       "release_date": "2026-06-04",
       "aa": {
         "intelligence_index": 12.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1712.56,
-        "index_cost_per_task_usd": null,
         "rank": 71
       },
       "pricing": {
@@ -8341,10 +8020,7 @@
       "release_date": "2026-09-03",
       "aa": {
         "intelligence_index": 11.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 72
       },
       "pricing": {
@@ -8401,10 +8077,7 @@
       "release_date": "2026-11-29",
       "aa": {
         "intelligence_index": 11.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 73
       },
       "pricing": {
@@ -8461,10 +8134,7 @@
       "release_date": "2026-12-03",
       "aa": {
         "intelligence_index": 11.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 0.0,
-        "index_cost_per_task_usd": null,
         "rank": 74
       },
       "pricing": {
@@ -8521,10 +8191,7 @@
       "release_date": "2026-08-12",
       "aa": {
         "intelligence_index": 9.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 75
       },
       "pricing": {
@@ -8581,10 +8248,7 @@
       "release_date": "2026-08-12",
       "aa": {
         "intelligence_index": 8.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 76
       },
       "pricing": {
@@ -8641,10 +8305,7 @@
       "release_date": "2026-09-03",
       "aa": {
         "intelligence_index": 8.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 77
       },
       "pricing": {
@@ -8701,10 +8362,7 @@
       "release_date": "2025-10-15",
       "aa": {
         "intelligence_index": 7.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 541.07,
-        "index_cost_per_task_usd": null,
         "rank": 78
       },
       "pricing": {
@@ -8763,10 +8421,7 @@
       "release_date": "2026-08-10",
       "aa": {
         "intelligence_index": 6.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 170.33,
-        "index_cost_per_task_usd": null,
         "rank": 79
       },
       "pricing": {
@@ -8836,10 +8491,7 @@
       "release_date": "2026-08-11",
       "aa": {
         "intelligence_index": 6.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 187.29,
-        "index_cost_per_task_usd": null,
         "rank": 80
       },
       "pricing": {
@@ -8907,10 +8559,7 @@
       "release_date": "2026-05-20",
       "aa": {
         "intelligence_index": 6.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 0.0,
-        "index_cost_per_task_usd": null,
         "rank": 81
       },
       "pricing": {
@@ -8967,10 +8616,7 @@
       "release_date": "2026-03-03",
       "aa": {
         "intelligence_index": 6.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 236.52,
-        "index_cost_per_task_usd": null,
         "rank": 82
       },
       "pricing": {
@@ -9027,10 +8673,7 @@
       "release_date": "2026-10-27",
       "aa": {
         "intelligence_index": 6.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 169.36,
-        "index_cost_per_task_usd": null,
         "rank": 83
       },
       "pricing": {
@@ -9087,10 +8730,7 @@
       "release_date": "2026-04-29",
       "aa": {
         "intelligence_index": 5.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 1103.02,
-        "index_cost_per_task_usd": null,
         "rank": 84
       },
       "pricing": {
@@ -9158,10 +8798,7 @@
       "release_date": "2026-04-03",
       "aa": {
         "intelligence_index": 5.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 85
       },
       "pricing": {
@@ -9220,10 +8857,7 @@
       "release_date": "2026-04-02",
       "aa": {
         "intelligence_index": 4.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 86
       },
       "pricing": {
@@ -9293,10 +8927,7 @@
       "release_date": "2026-04-02",
       "aa": {
         "intelligence_index": 4.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 162.69,
-        "index_cost_per_task_usd": null,
         "rank": 87
       },
       "pricing": {
@@ -9366,10 +8997,7 @@
       "release_date": "2025-08-05",
       "aa": {
         "intelligence_index": 4.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 264.99,
-        "index_cost_per_task_usd": null,
         "rank": 88
       },
       "pricing": {
@@ -9439,10 +9067,7 @@
       "release_date": "2026-03-16",
       "aa": {
         "intelligence_index": 4.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 43.43,
-        "index_cost_per_task_usd": null,
         "rank": 89
       },
       "pricing": {
@@ -9501,10 +9126,7 @@
       "release_date": "2026-09-03",
       "aa": {
         "intelligence_index": 3.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 90
       },
       "pricing": {
@@ -9561,10 +9183,7 @@
       "release_date": "2026-06-09",
       "aa": {
         "intelligence_index": 3.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 0.0,
-        "index_cost_per_task_usd": null,
         "rank": 91
       },
       "pricing": {
@@ -9621,10 +9240,7 @@
       "release_date": "2026-10-27",
       "aa": {
         "intelligence_index": 2.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": 108.92,
-        "index_cost_per_task_usd": null,
         "rank": 92
       },
       "pricing": {
@@ -9681,10 +9297,7 @@
       "release_date": "2026-03-16",
       "aa": {
         "intelligence_index": 2.0,
-        "coding_index": null,
-        "agentic_index": null,
         "index_total_cost_usd": null,
-        "index_cost_per_task_usd": null,
         "rank": 93
       },
       "pricing": {

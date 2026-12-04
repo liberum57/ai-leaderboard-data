@@ -21,18 +21,6 @@
     "strip_parenthetical_notes": [
       "default fallback"
     ],
-    "known_tiers": [
-      "Max",
-      "xHigh",
-      "High",
-      "Medium",
-      "Low",
-      "Minimal",
-      "Adaptive",
-      "Thinking",
-      "Reasoning",
-      "Non-reasoning"
-    ],
     "tier_aliases": {
       "max": "Max",
       "xhigh": "xHigh",

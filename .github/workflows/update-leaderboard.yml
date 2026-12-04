@@ -48,6 +48,8 @@ jobs:
             git commit -m "chore(data): update leaderboard ($(date -u +'%Y-%m-%d %H:%M UTC'))"
             git pull --rebase --autostash
             git push
+            echo "Purging jsDelivr CDN cache..."
+            curl -fsS "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/data/leaderboard.json" || true
           else
             echo "No changes to data/leaderboard.json; skipping commit."
           fi
