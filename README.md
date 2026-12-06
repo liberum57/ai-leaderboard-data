@@ -8,6 +8,10 @@
   ```text
   https://cdn.jsdelivr.net/gh/liberum57/ai-leaderboard-data@main/data/leaderboard.json
   ```
+- **GitHub Pages 官方静态直链（备用，免 CDN 缓存刷新依赖）：**
+  ```text
+  https://liberum57.github.io/ai-leaderboard-data/data/leaderboard.json
+  ```
 - **GitHub Raw 直链（备用 / 手动强制刷新）：**
   ```text
   https://raw.githubusercontent.com/liberum57/ai-leaderboard-data/main/data/leaderboard.json
