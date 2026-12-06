@@ -9,9 +9,16 @@ Official sources only (zero web scraping):
    - Reads output speed strictly from `performance_v3` (never deprecated `performance`).
    - Computes 3:1 blended price from input & output pricing: (3 * in + 1 * out) / 4.
 2. Arena Official Hugging Face Dataset (`lmarena-ai/leaderboard-dataset`):
-   - Direct Parquet download (avoids `datasets-server` 429 rate limits).
-   - Automatic HF Tree API fallback if Parquet shard count ever changes.
+   - Direct Parquet download via pure `pyarrow` (zero pandas dependency, avoids `datasets-server` 429).
+   - Automatic HF Tree API fallback if Parquet shard count or filename prefix ever changes.
    - Defaults to `text_style_control` (matching Arena's official default text view).
+
+Maintenance Map (where to look if upstream ever changes years from now):
+  - AA API endpoint / field changes   -> `AA_FREE_ENDPOINT`, `parse_aa_item()`, `extract_aa_*()`
+  - Arena Parquet URL / column rename -> `config/model_map.json` (`arena`), `ARENA_*_CANDIDATE_COLS`, `fetch_arena_models()`
+  - Model matching / tag rules        -> `config/model_map.json` (`matching`, `tags`), `match_model_to_arena()`
+  - Dual-track fallback & alerting    -> `main()`, `.github/workflows/update-leaderboard.yml`
+  - Offline verification              -> `python -m unittest discover -s tests -v`
 """
 
 from __future__ import annotations

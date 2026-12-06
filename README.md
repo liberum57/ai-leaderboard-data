@@ -33,7 +33,7 @@
   - Arena 指标：`arena`（未上榜为 `null`，上榜含 `score`、`rank`、`model_name`、`rating_lower`、`rating_upper`、`vote_count`、`license`、`match_type`）
   - 速度指标（`performance_v3`）：`performance.output_tokens_per_second`、`time_to_first_token_seconds`、`time_to_first_answer_token_seconds`、`speed_rank`
   - 价格指标（美元 / 1M tokens）：`pricing.input_per_1m`、`output_per_1m`、`blended_3to1_per_1m`、`cache_hit_per_1m`、`cache_write_per_1m`
-  - 客观标签：`tags.is_chinese`、`is_open_weights`、`is_reasoning`、`is_new`、`is_divergent`
+  - 客观标签：`tags.is_chinese`、`is_open_weights`、`is_reasoning`、`is_new`、`is_divergent`（基于同池相对排名差 `abs_cohort_rank_gap >= 10`）
   - 对比与性价比：`comparison`（两榜原始排名差与同池相对排名差）、`metrics`（`value_score`、`value_rank`、`intelligence_per_dollar`）
 
 ```js
@@ -54,10 +54,13 @@ const bySpeed = models
 
 ```text
 .
-├── .github/workflows/update-leaderboard.yml  # 每日北京时间 09:23 自动拉取、提交并刷新 CDN
+├── .github/workflows/
+│   ├── update-leaderboard.yml                # 每日北京时间 09:23 自动拉取、提交、刷新 CDN 与故障 Issue 告警
+│   └── ci-tests.yml                          # 代码/配置变更时自动跑离线单元测试
 ├── config/model_map.json                     # 模型对齐映射、推理档位合并与标签规则
 ├── data/leaderboard.json                     # 极简静态排行榜 JSON（meta + models）
 ├── scripts/fetch_leaderboard.py              # 主抓取、清洗、合并与双轨容错脚本
+├── tests/test_leaderboard.py                 # 离线单元与双轨容错回归测试（零外部请求）
 ├── requirements.txt                          # 极简 Python 依赖（仅 requests / pyarrow，零 pandas）
 └── README.md
 ```
@@ -73,6 +76,9 @@ pip install -r requirements.txt
 # 2. 注入 AA_API_KEY 并生成 data/leaderboard.json
 $env:AA_API_KEY = "your_artificial_analysis_api_key"
 python scripts/fetch_leaderboard.py
+
+# 运行离线单元测试（无需 API Key、零网络请求）
+python -m unittest discover -s tests -v
 
 # 可选调试命令
 python scripts/fetch_leaderboard.py --inspect-aa
@@ -95,6 +101,16 @@ python scripts/fetch_leaderboard.py --simulate-arena-fail --dry-run
   - **Arena 失败**：保留旧数据中的 Arena 字段，仅刷新 AA 数据。
   - **双源均失败或有效模型数不足 10 条**：报错退出，绝不清空或覆盖现有 `data/leaderboard.json`。
 - **原生故障告警**：任意单源降级或双源失败时，工作流会自动在仓库创建/更新 `[Alert] AI Leaderboard Sync Degraded` Issue 触发邮件提醒；双源恢复正常后自动关闭该 Issue。
+
+## 长期运维排障速查（未来收到告警邮件时看这里）
+
+| 告警现象 / 场景 | 排查命令或操作 | 需要改的文件 |
+| --- | --- | --- |
+| `AA API returned HTTP 401/403` | 到 GitHub 仓库 `Settings → Secrets → Actions` 更新 `AA_API_KEY` | 无需改代码 |
+| `0 have an intelligence_index` / AA 改字段名 | 本地跑 `python scripts/fetch_leaderboard.py --inspect-aa` 查看新字段 | `scripts/fetch_leaderboard.py`（`parse_aa_item`） |
+| Arena Parquet 404 或列名变更 | 本地跑 `python scripts/fetch_leaderboard.py --inspect-arena` 检查结构 | `config/model_map.json` 或 `ARENA_*_CANDIDATE_COLS` |
+| 某热门新模型未匹配或标签需微调 | 优先只加配置，改完跑 `python -m unittest discover -s tests -v` | 仅 `config/model_map.json` |
+| Python / Actions 大版本到期（2030 年后） | 升级运行时版本即可 | `.github/workflows/*.yml` |
 
 ## 数据来源与开源协议
 
