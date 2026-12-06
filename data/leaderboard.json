@@ -1,13 +1,13 @@
 {
   "meta": {
     "schema_version": "2.0.0",
-    "updated_at_utc": "2026-12-06T06:09:21Z",
+    "updated_at_utc": "2026-12-06T07:23:46Z",
     "total_models_count": 95,
     "matched_arena_count": 51,
     "match_rate_pct": 53.7,
     "tag_counts": {
       "chinese": 29,
-      "open_weights": 46,
+      "open_weights": 47,
       "reasoning": 47,
       "new": 22,
       "divergent": 17,
@@ -1391,7 +1391,7 @@
       "available_tiers": [],
       "tags": {
         "is_chinese": true,
-        "is_open_weights": false,
+        "is_open_weights": true,
         "is_reasoning": false,
         "is_new": true,
         "is_divergent": false
