@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: update-leaderboard
@@ -29,11 +30,10 @@ jobs:
           cache: 'pip'
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+        run: pip install -r requirements.txt
 
       - name: Fetch and build leaderboard.json
+        id: fetch
         env:
           AA_API_KEY: ${{ secrets.AA_API_KEY }}
           PYTHONUTF8: '1'
@@ -52,4 +52,45 @@ jobs:
             curl -fsS "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/data/leaderboard.json" || true
           else
             echo "No changes to data/leaderboard.json; skipping commit."
+          fi
+
+      - name: Manage sync health alert issue
+        if: always() && !cancelled()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FETCH_OUTCOME: ${{ steps.fetch.outcome }}
+          AA_STATUS: ${{ steps.fetch.outputs.aa_status }}
+          ARENA_STATUS: ${{ steps.fetch.outputs.arena_status }}
+          DEGRADED: ${{ steps.fetch.outputs.degraded }}
+          DEGRADED_SUMMARY: ${{ steps.fetch.outputs.degraded_summary }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          ALERT_TITLE="[Alert] AI Leaderboard Sync Degraded"
+          EXISTING_NUM=$(gh issue list --state open --limit 50 --json number,title --jq ".[] | select(.title == \"${ALERT_TITLE}\") | .number" | head -n 1 || true)
+
+          if [ "${FETCH_OUTCOME}" != "success" ] || [ "${DEGRADED}" = "true" ]; then
+            BODY=$(cat <<EOF
+          Automated leaderboard sync reported an issue on $(date -u +'%Y-%m-%d %H:%M UTC').
+
+          - **Fetch step outcome:** \`${FETCH_OUTCOME}\`
+          - **Artificial Analysis:** \`${AA_STATUS:-unknown}\`
+          - **Arena:** \`${ARENA_STATUS:-unknown}\`
+          - **Details:** ${DEGRADED_SUMMARY:-See workflow logs for full traceback.}
+          - **Workflow run:** ${RUN_URL}
+
+          > Existing \`data/leaderboard.json\` remains protected by dual-track fallback. This issue will automatically close once both sources succeed again.
+          EOF
+          )
+            if [ -n "${EXISTING_NUM}" ]; then
+              gh issue edit "${EXISTING_NUM}" --body "${BODY}"
+              echo "Updated existing alert issue #${EXISTING_NUM}."
+            else
+              gh issue create --title "${ALERT_TITLE}" --body "${BODY}"
+              echo "Created new alert issue."
+            fi
+          elif [ -n "${EXISTING_NUM}" ]; then
+            gh issue close "${EXISTING_NUM}" --comment "Both Artificial Analysis and Arena succeeded on $(date -u +'%Y-%m-%d %H:%M UTC') (${RUN_URL}). Automatically closing alert."
+            echo "Closed recovered alert issue #${EXISTING_NUM}."
+          else
+            echo "Both sources healthy; no alert issue open."
           fi

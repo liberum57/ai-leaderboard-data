@@ -88,12 +88,13 @@ python scripts/fetch_leaderboard.py --simulate-arena-fail --dry-run
 2. 点击 **New repository secret**，添加 `AA_API_KEY`（你的 Artificial Analysis API Key）。
 3. 进入 **Actions** → **Update AI Leaderboard Data** → 点击 **Run workflow** 可随时手动触发；日常每天北京时间 `09:23`（`cron: '23 1 * * *'`，UTC `01:23`）自动运行并在推送后秒级刷新 jsDelivr CDN 缓存。
 
-## 双轨独立容错机制
+## 双轨独立容错与自动告警机制
 
 - 运行前先读取旧版 `data/leaderboard.json`，AA 与 Arena 独立拉取、独立捕获异常：
-  - **AA 失败**：保留旧数据中的 AA 字段，仅刷新 Arena 数据。
+  - **AA 失败**：保留旧数据中的 AA 字段，仅刷新 Arena 数据（新拉取的 Arena 开源协议仍可自动生效）。
   - **Arena 失败**：保留旧数据中的 Arena 字段，仅刷新 AA 数据。
   - **双源均失败或有效模型数不足 10 条**：报错退出，绝不清空或覆盖现有 `data/leaderboard.json`。
+- **原生故障告警**：任意单源降级或双源失败时，工作流会自动在仓库创建/更新 `[Alert] AI Leaderboard Sync Degraded` Issue 触发邮件提醒；双源恢复正常后自动关闭该 Issue。
 
 ## 数据来源与开源协议
 

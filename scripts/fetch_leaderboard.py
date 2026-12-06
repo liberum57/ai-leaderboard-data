@@ -45,6 +45,36 @@ SCHEMA_VERSION = "2.0.0"
 ARENA_SCORE_CANDIDATE_COLS = ("rating", "score", "index_score")
 ARENA_NAME_CANDIDATE_COLS = ("model_name", "model", "name")
 
+CSS_NAMED_COLORS: dict[str, str] = {
+    "black": "#000000",
+    "white": "#ffffff",
+    "red": "#ff0000",
+    "green": "#008000",
+    "blue": "#0000ff",
+    "yellow": "#ffff00",
+    "orange": "#ffa500",
+    "purple": "#800080",
+    "gray": "#808080",
+    "grey": "#808080",
+    "silver": "#c0c0c0",
+    "navy": "#000080",
+    "teal": "#008080",
+    "cyan": "#00ffff",
+    "magenta": "#ff00ff",
+}
+
+QUANT_TAG_RE = re.compile(
+    r"\(\s*(?:nvfp4|fp8|fp16|bf16|int4|int8|awq|gptq|gguf)\s*\)",
+    flags=re.IGNORECASE,
+)
+
+MATCH_TYPE_PRIORITY: dict[str, int] = {
+    "explicit": 4,
+    "exact": 3,
+    "normalized_exact": 2,
+    "series_tier_fallback": 1,
+}
+
 
 # ---------------------------------------------------------------------------
 # HTTP & Generic Helpers
@@ -176,6 +206,22 @@ def payload_semantic_signature(payload: dict[str, Any] | None) -> str | None:
 # ---------------------------------------------------------------------------
 
 
+def normalize_hex_color(value: Any) -> str | None:
+    if not value:
+        return None
+    s = str(value).strip()
+    if not s:
+        return None
+    low = s.lower()
+    if low in CSS_NAMED_COLORS:
+        return CSS_NAMED_COLORS[low]
+    if re.fullmatch(r"#[0-9a-f]{6}", low):
+        return s
+    if re.fullmatch(r"#[0-9a-f]{3}", low):
+        return f"#{low[1]*2}{low[2]*2}{low[3]*2}"
+    return s
+
+
 def normalize_text(text: str) -> str:
     """Conservative normalization preserving digits, decimals, and word boundaries."""
     s = text.strip().lower()
@@ -184,6 +230,25 @@ def normalize_text(text: str) -> str:
     s = re.sub(r"-+", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
+
+
+def to_slug_key(text: str) -> str:
+    """Canonical lowercase alphanumeric-hyphen slug key for unambiguous slug-to-name matching."""
+    return re.sub(r"[^a-z0-9]+", "-", text.strip().lower()).strip("-")
+
+
+def strip_quant_tags(text: str) -> str:
+    """Strip standalone quantization/precision parenthetical notes like (NVFP4), (BF16) for matching."""
+    return re.sub(r"\s+", " ", QUANT_TAG_RE.sub(" ", text)).strip()
+
+
+def strip_creator_prefix(norm_text: str, creator_norm: str) -> str | None:
+    """If norm_text starts with '<creator_norm> ', return the remainder."""
+    if creator_norm and norm_text.startswith(creator_norm + " "):
+        rem = norm_text[len(creator_norm) + 1 :].strip()
+        if rem:
+            return rem
+    return None
 
 
 def canonical_creator(creator: str | None, config: dict[str, Any]) -> str:
@@ -374,11 +439,19 @@ def fetch_aa_raw_pages(
             break
         if total_pages is not None and page >= total_pages:
             break
+        if new_count == 0:
+            break
         if has_more is None and total_pages is None:
-            if new_count == 0 or (page_size is not None and len(items) < page_size):
+            if page_size is not None and len(items) < page_size:
                 break
             if page_size is None:
                 break
+        if page == max_pages:
+            print(
+                f"[WARN] AA API pagination hit safety cap max_pages={max_pages}; "
+                "results may be truncated.",
+                file=sys.stderr,
+            )
 
         time.sleep(0.15)
 
@@ -467,7 +540,7 @@ def parse_aa_item(item: dict[str, Any], config: dict[str, Any]) -> dict[str, Any
     if isinstance(creator_obj, dict):
         creator_name = str(creator_obj.get("name") or "Unknown").strip()
         creator_id = str(creator_obj.get("id") or "").strip() or None
-        creator_color = str(creator_obj.get("color") or "").strip() or None
+        creator_color = normalize_hex_color(creator_obj.get("color"))
     else:
         creator_name = str(creator_obj or "Unknown").strip()
         creator_id = None
@@ -552,8 +625,12 @@ def fetch_aa_models(
     require_idx = bool(config.get("selection", {}).get("require_intelligence_index", True))
     if require_idx:
         scored = [m for m in parsed if m["aa"]["intelligence_index"] is not None]
-        if scored:
-            parsed = scored
+        if not scored:
+            raise RuntimeError(
+                f"AA API returned {raw_total} models, but 0 have an intelligence_index "
+                "(upstream API schema may have changed)."
+            )
+        parsed = scored
 
     raw_meta["_raw_total_count"] = raw_total
     raw_meta["_scored_raw_count"] = len(parsed)
@@ -745,30 +822,75 @@ def build_arena_lookup(
     by_exact: dict[str, dict[str, Any]] = {}
     by_lower: dict[str, dict[str, Any]] = {}
     by_norm_full: dict[str, list[dict[str, Any]]] = {}
+    by_slug_full: dict[str, list[dict[str, Any]]] = {}
     by_norm_base: dict[str, list[dict[str, Any]]] = {}
 
     for rec in arena_records:
         name = rec["model_name"]
         by_exact[name] = rec
         by_lower[name.lower()] = rec
-        by_norm_full.setdefault(normalize_text(name), []).append(rec)
-        by_norm_base.setdefault(normalize_text(rec["base_name"]), []).append(rec)
+
+        stripped_name = strip_quant_tags(name)
+        for cand_full in {name, stripped_name}:
+            if cand_full:
+                by_norm_full.setdefault(normalize_text(cand_full), []).append(rec)
+                sk = to_slug_key(cand_full)
+                if sk:
+                    by_slug_full.setdefault(sk, []).append(rec)
+
+        base_candidates = {
+            normalize_text(rec["base_name"]),
+            normalize_text(strip_quant_tags(rec["base_name"])),
+        }
+        org_canon = canonical_creator(rec.get("organization"), config)
+        org_raw = normalize_text(rec.get("organization") or "")
+        for bn in list(base_candidates):
+            for pref in {org_canon, org_raw}:
+                stripped_org = strip_creator_prefix(bn, pref)
+                if stripped_org:
+                    base_candidates.add(stripped_org)
+        for bn in base_candidates:
+            if bn:
+                existing = by_norm_base.setdefault(bn, [])
+                if rec not in existing:
+                    existing.append(rec)
 
     for alias, target in config.get("matching", {}).get("arena_aliases", {}).items():
         target_rec = by_exact.get(target) or by_lower.get(str(target).lower())
         if target_rec:
             by_norm_full.setdefault(normalize_text(alias), []).append(target_rec)
+            sk = to_slug_key(alias)
+            if sk:
+                by_slug_full.setdefault(sk, []).append(target_rec)
 
-    by_norm_unique: dict[str, dict[str, Any]] = {
-        k: recs[0] for k, recs in by_norm_full.items() if len(recs) == 1
-    }
+    def unique_records(bucket: dict[str, list[dict[str, Any]]]) -> dict[str, dict[str, Any]]:
+        out: dict[str, dict[str, Any]] = {}
+        for k, recs in bucket.items():
+            uniq = {r["model_name"]: r for r in recs}
+            if len(uniq) == 1:
+                out[k] = next(iter(uniq.values()))
+        return out
 
     return {
         "exact": by_exact,
         "lower": by_lower,
-        "norm_unique": by_norm_unique,
+        "norm_unique": unique_records(by_norm_full),
+        "slug_unique": unique_records(by_slug_full),
         "by_norm_base": by_norm_base,
     }
+
+
+def is_explicitly_blocked(model: dict[str, Any], config: dict[str, Any]) -> bool:
+    explicit_map: dict[str, Any] = config.get("matching", {}).get("explicit_map", {})
+    explicit_lower = {k.lower(): v for k, v in explicit_map.items()}
+    for key in (model.get("aa_id"), model.get("aa_slug"), model.get("id"), model.get("raw_name"), model.get("name")):
+        if not key:
+            continue
+        if key in explicit_map:
+            return explicit_map[key] is None
+        if key.lower() in explicit_lower:
+            return explicit_lower[key.lower()] is None
+    return False
 
 
 def match_model_to_arena(
@@ -776,16 +898,18 @@ def match_model_to_arena(
     arena_lookup: dict[str, Any],
     config: dict[str, Any],
     allow_series_fallback: bool = False,
+    excluded_arena_names: set[str] | None = None,
 ) -> tuple[dict[str, Any] | None, str | None]:
     """
     Conservative model matcher (strictly refuses fuzzy guessing):
       1. Explicit map (`config/model_map.json` -> matching.explicit_map).
          An explicit `null` value blocks automatic matching.
-      2. Exact case-insensitive match or unambiguous normalized full-name match (preserving tier).
+      2. Exact case-insensitive match or unambiguous normalized/slug full-name match (preserving tier).
       3. Optional strict series-level fallback (only after deduplication):
-         Requires EXACT normalized base-model equality AND compatible creator/org,
-         and blocks mismatched low-effort vs high-effort reasoning tiers.
+         Requires EXACT normalized base-model equality (ignoring quantization tags & redundant creator
+         prefix) AND compatible creator/org, and blocks mismatched low-effort vs high-effort tiers.
     """
+    excluded = excluded_arena_names or set()
     matching_cfg = config.get("matching", {})
     explicit_map: dict[str, Any] = matching_cfg.get("explicit_map", {})
     explicit_lower = {k.lower(): v for k, v in explicit_map.items()}
@@ -808,7 +932,7 @@ def match_model_to_arena(
             if mapped is None:
                 return None, None
             rec = arena_lookup["exact"].get(mapped) or arena_lookup["lower"].get(str(mapped).lower())
-            if rec:
+            if rec and rec["model_name"] not in excluded:
                 return rec, "explicit"
             return None, None
 
@@ -818,21 +942,53 @@ def match_model_to_arena(
     # 2. Exact case-insensitive match on clean or raw name
     for nm in (model.get("name"), model.get("raw_name")):
         if nm and nm.lower() in arena_lookup["lower"]:
-            return arena_lookup["lower"][nm.lower()], "exact"
+            rec = arena_lookup["lower"][nm.lower()]
+            if rec["model_name"] not in excluded:
+                return rec, "exact"
 
-    # 3. Unambiguous normalized full-name match (preserves effort tier)
+    # 3. Unambiguous normalized full-name or exact aa_slug match (preserves effort tier)
     for nm in (model.get("name"), model.get("raw_name")):
         if nm:
             norm_full = normalize_text(nm)
-            if norm_full in arena_lookup["norm_unique"]:
-                return arena_lookup["norm_unique"][norm_full], "normalized_exact"
+            rec = arena_lookup["norm_unique"].get(norm_full)
+            if rec and rec["model_name"] not in excluded:
+                return rec, "normalized_exact"
+
+    aa_slug = model.get("aa_slug")
+    if aa_slug:
+        slug_key = to_slug_key(aa_slug)
+        rec = arena_lookup.get("slug_unique", {}).get(slug_key)
+        if rec and rec["model_name"] not in excluded and rec.get("effort_tier") == model.get("effort_tier"):
+            aa_creator = canonical_creator(model.get("creator"), config)
+            if (
+                not aa_creator
+                or not rec.get("organization")
+                or canonical_creator(rec["organization"], config) == aa_creator
+            ):
+                return rec, "normalized_exact"
 
     # 4. Strict same-series tier fallback (only when base_name matches 100% identically)
     if allow_series_fallback and matching_cfg.get("allow_series_tier_fallback", True):
-        aa_base_norm = normalize_text(model.get("base_name") or model["name"])
-        cands = arena_lookup["by_norm_base"].get(aa_base_norm, [])
+        aa_creator = canonical_creator(model.get("creator"), config)
+        raw_base_norm = normalize_text(strip_quant_tags(model.get("base_name") or model["name"]))
+        base_lookup_keys = [raw_base_norm]
+        stripped_aa_org = strip_creator_prefix(raw_base_norm, aa_creator)
+        if stripped_aa_org and stripped_aa_org not in base_lookup_keys:
+            base_lookup_keys.append(stripped_aa_org)
+        if aa_creator:
+            prefixed = f"{aa_creator} {raw_base_norm}"
+            if prefixed not in base_lookup_keys:
+                base_lookup_keys.append(prefixed)
+
+        cands: list[dict[str, Any]] = []
+        seen_cands: set[str] = set()
+        for bk in base_lookup_keys:
+            for c in arena_lookup["by_norm_base"].get(bk, []):
+                if c["model_name"] not in seen_cands and c["model_name"] not in excluded:
+                    seen_cands.add(c["model_name"])
+                    cands.append(c)
+
         if cands:
-            aa_creator = canonical_creator(model.get("creator"), config)
             compatible = [
                 c
                 for c in cands
@@ -870,6 +1026,30 @@ def match_model_to_arena(
                     return best, "series_tier_fallback"
 
     return None, None
+
+
+def enforce_unique_arena_matches(models: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Ensure 1-to-1 binding: no two AA models can claim the same Arena model_name."""
+    by_arena_name: dict[str, list[dict[str, Any]]] = {}
+    for m in models:
+        arena = m.get("arena")
+        if isinstance(arena, dict) and arena.get("model_name"):
+            by_arena_name.setdefault(arena["model_name"], []).append(m)
+
+    for claimants in by_arena_name.values():
+        if len(claimants) <= 1:
+            continue
+        claimants.sort(
+            key=lambda m: (
+                MATCH_TYPE_PRIORITY.get((m.get("arena") or {}).get("match_type") or "", 0),
+                m.get("aa", {}).get("intelligence_index") if m.get("aa", {}).get("intelligence_index") is not None else -1.0,
+                m.get("name", "").lower(),
+            ),
+            reverse=True,
+        )
+        for loser in claimants[1:]:
+            loser["arena"] = None
+    return models
 
 
 def deduplicate_reasoning_tiers(
@@ -1069,9 +1249,10 @@ def compute_tags_ranks_and_scores(
                 or any(name_l.startswith(pref) for pref in chinese_prefixes)
             )
 
-        # is_open_weights (priority: explicit override -> AA flag -> Arena license -> creator/name rules)
+        # is_open_weights (priority: explicit override -> live AA flag -> Arena license -> creator/name rules -> fallback tag)
         ov_open = get_override("is_open_weights")
         raw_flags = m.get("raw_flags") or {}
+        fallback_tags = m.get("_fallback_tags") or {}
         if ov_open is not None:
             is_open_weights = ov_open
         elif raw_flags.get("is_open_weights") is not None:
@@ -1081,8 +1262,10 @@ def compute_tags_ranks_and_scores(
             is_open_weights = lic_l not in non_open_licenses
         elif creator_l in open_creators:
             is_open_weights = True
+        elif any(pat.search(m["name"]) for pat in open_patterns):
+            is_open_weights = True
         else:
-            is_open_weights = any(pat.search(m["name"]) for pat in open_patterns)
+            is_open_weights = bool(fallback_tags.get("is_open_weights", False))
 
         # is_reasoning
         ov_reason = get_override("is_reasoning")
@@ -1097,33 +1280,35 @@ def compute_tags_ranks_and_scores(
             is_reasoning = True
         elif isinstance(m.get("arena"), dict) and m["arena"].get("effort_tier") not in (None, "Non-reasoning"):
             is_reasoning = True
+        elif any(kw in name_l for kw in reasoning_keywords):
+            is_reasoning = True
         else:
-            is_reasoning = any(kw in name_l for kw in reasoning_keywords)
+            is_reasoning = bool(fallback_tags.get("is_reasoning", False))
 
-        # is_new (released within N days of today UTC)
+        # is_new (released within N days of today UTC; allow -1 day for UTC+ timezones on launch day)
         rel_dt = parse_date_safe(m.get("release_date"))
-        is_new = bool(rel_dt is not None and 0 <= (today - rel_dt).days <= new_release_days)
+        is_new = bool(rel_dt is not None and -1 <= (today - rel_dt).days <= new_release_days)
 
-        # rank divergence (both official raw Arena rank gap and apples-to-apples cohort rank gap)
+        # rank divergence (keep both raw and apples-to-apples cohort gaps; base is_divergent on cohort gap)
         aa_rank = m.get("aa", {}).get("rank")
         arena_rank = m["arena"].get("rank") if isinstance(m.get("arena"), dict) else None
         if aa_rank is not None and arena_rank is not None:
             rank_gap: int | None = aa_rank - arena_rank
             abs_rank_gap: int | None = abs(rank_gap)
-            is_divergent = abs_rank_gap >= divergence_threshold
         else:
             rank_gap = None
             abs_rank_gap = None
-            is_divergent = False
 
         aa_cohort_rank = aa_cohort_rank_map.get(m["id"])
         arena_cohort_rank = arena_cohort_rank_map.get(m["id"])
         if aa_cohort_rank is not None and arena_cohort_rank is not None:
             cohort_rank_gap: int | None = aa_cohort_rank - arena_cohort_rank
             abs_cohort_rank_gap: int | None = abs(cohort_rank_gap)
+            is_divergent = abs_cohort_rank_gap >= divergence_threshold
         else:
             cohort_rank_gap = None
             abs_cohort_rank_gap = None
+            is_divergent = False
 
         m["tags"] = {
             "is_chinese": is_chinese,
@@ -1197,6 +1382,8 @@ def compute_tags_ranks_and_scores(
     for m in models:
         out = copy.deepcopy(m)
         out.pop("raw_flags", None)
+        out.pop("_fallback_tags", None)
+        out["creator_color"] = normalize_hex_color(out.get("creator_color"))
         clean_models.append(out)
     return clean_models
 
@@ -1248,22 +1435,44 @@ def extract_old_models(old_data: dict[str, Any] | None) -> list[dict[str, Any]]:
     return []
 
 
-def extract_old_arena_map(old_models: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    mapping: dict[str, dict[str, Any]] = {}
+def extract_old_arena_maps(
+    old_models: list[dict[str, Any]],
+) -> tuple[dict[str, dict[str, Any]], dict[str, tuple[dict[str, Any], str | None]]]:
+    exact_map: dict[str, dict[str, Any]] = {}
+    base_buckets: dict[str, list[tuple[dict[str, Any], str | None]]] = {}
     for m in old_models:
         arena = m.get("arena")
         if not isinstance(arena, dict):
             continue
-        for key in (m.get("aa_id"), m.get("aa_slug"), m.get("id"), m.get("name"), m.get("base_name")):
+        for key in (m.get("aa_id"), m.get("aa_slug"), m.get("id"), m.get("name")):
             if key:
-                mapping[str(key).lower()] = copy.deepcopy(arena)
-    return mapping
+                exact_map[str(key).lower()] = copy.deepcopy(arena)
+        base_name = m.get("base_name")
+        if base_name:
+            base_buckets.setdefault(str(base_name).lower(), []).append(
+                (copy.deepcopy(arena), m.get("effort_tier"))
+            )
+
+    base_unique: dict[str, tuple[dict[str, Any], str | None]] = {}
+    for bk, entries in base_buckets.items():
+        arena_names = {e[0].get("model_name") for e in entries}
+        if len(arena_names) == 1:
+            base_unique[bk] = entries[0]
+    return exact_map, base_unique
 
 
 def restore_raw_flags_from_old(model: dict[str, Any]) -> dict[str, Any]:
+    """
+    Preserve prior derived tags as low-priority fallback when AA fails and Arena refreshes,
+    so fresh Arena licenses can still override stale guesses.
+    """
     tags = model.get("tags") if isinstance(model.get("tags"), dict) else {}
     m = copy.deepcopy(model)
     m["raw_flags"] = {
+        "is_open_weights": None,
+        "is_reasoning": None,
+    }
+    m["_fallback_tags"] = {
         "is_open_weights": tags.get("is_open_weights"),
         "is_reasoning": tags.get("is_reasoning"),
     }
@@ -1499,6 +1708,26 @@ def write_github_step_summary(payload: dict[str, Any], write_status: str) -> Non
         print(f"[WARN] Failed to write GITHUB_STEP_SUMMARY: {exc}", file=sys.stderr)
 
 
+def write_github_outputs(
+    aa_status: str,
+    arena_status: str,
+    degraded: bool,
+    summary: str,
+) -> None:
+    gh_output = os.environ.get("GITHUB_OUTPUT", "").strip()
+    if not gh_output:
+        return
+    try:
+        safe_summary = summary.replace("\n", " ").replace("\r", " ").strip()
+        with open(gh_output, "a", encoding="utf-8") as fh:
+            fh.write(f"aa_status={aa_status}\n")
+            fh.write(f"arena_status={arena_status}\n")
+            fh.write(f"degraded={'true' if degraded else 'false'}\n")
+            fh.write(f"degraded_summary={safe_summary}\n")
+    except Exception as exc:
+        print(f"[WARN] Failed to write GITHUB_OUTPUT: {exc}", file=sys.stderr)
+
+
 # ---------------------------------------------------------------------------
 # Main Orchestrator (Dual-Track Independent Fault Tolerance)
 # ---------------------------------------------------------------------------
@@ -1586,11 +1815,15 @@ def main() -> int:
 
     # 4. Guard: if BOTH sources failed, never touch existing data/leaderboard.json
     if not aa_ok and not arena_ok:
+        err_msg = (
+            f"Both sources failed. Artificial Analysis: {aa_error} | Arena: {arena_error}"
+        )
         print(
             "[ERROR] Both Artificial Analysis and Arena failed. "
             "Preserving existing data/leaderboard.json untouched.",
             file=sys.stderr,
         )
+        write_github_outputs("failed", "failed", True, err_msg)
         return 1
 
     # 5. Merge according to which track(s) succeeded
@@ -1603,43 +1836,93 @@ def main() -> int:
             )
             m["arena"] = format_arena_block(matched_rec, match_type)
         merged_models = deduplicate_reasoning_tiers(aa_models, config)
-        # Pass 2: strict same-series tier fallback on deduplicated winners without exact match
-        for m in merged_models:
-            if m.get("arena") is None:
-                matched_rec, match_type = match_model_to_arena(
-                    m, arena_lookup, config, allow_series_fallback=True
-                )
+        merged_models = enforce_unique_arena_matches(merged_models)
+        claimed_arena_names = {
+            m["arena"]["model_name"]
+            for m in merged_models
+            if isinstance(m.get("arena"), dict) and m["arena"].get("model_name")
+        }
+        # Pass 2: strict same-series tier fallback on deduplicated winners (ordered by AA index desc)
+        fallback_order = sorted(
+            [m for m in merged_models if m.get("arena") is None],
+            key=lambda m: (
+                m.get("aa", {}).get("intelligence_index")
+                if m.get("aa", {}).get("intelligence_index") is not None
+                else -1.0
+            ),
+            reverse=True,
+        )
+        for m in fallback_order:
+            matched_rec, match_type = match_model_to_arena(
+                m,
+                arena_lookup,
+                config,
+                allow_series_fallback=True,
+                excluded_arena_names=claimed_arena_names,
+            )
+            if matched_rec:
                 m["arena"] = format_arena_block(matched_rec, match_type)
+                claimed_arena_names.add(matched_rec["model_name"])
+        merged_models = enforce_unique_arena_matches(merged_models)
 
     elif aa_ok and not arena_ok:
-        # AA succeeded, Arena failed -> preserve old Arena block per model
-        old_arena_map = extract_old_arena_map(old_models)
+        # AA succeeded, Arena failed -> preserve old Arena block per model safely
+        old_exact_map, old_base_map = extract_old_arena_maps(old_models)
         for m in aa_models:
+            if is_explicitly_blocked(m, config):
+                m["arena"] = None
+                continue
             preserved = None
             for k in (m.get("aa_id"), m.get("aa_slug"), m.get("id"), m.get("name")):
-                if k and str(k).lower() in old_arena_map:
-                    preserved = copy.deepcopy(old_arena_map[str(k).lower()])
+                if k and str(k).lower() in old_exact_map:
+                    preserved = copy.deepcopy(old_exact_map[str(k).lower()])
                     break
             m["arena"] = preserved
         merged_models = deduplicate_reasoning_tiers(aa_models, config)
+        low_tiers = {"Low", "Minimal", "Non-reasoning"}
+        high_tiers = {"Max", "xHigh", "High"}
         for m in merged_models:
-            if m.get("arena") is None and m.get("base_name"):
-                preserved = old_arena_map.get(m["base_name"].lower())
-                if preserved:
-                    m["arena"] = copy.deepcopy(preserved)
+            if m.get("arena") is None and m.get("base_name") and not is_explicitly_blocked(m, config):
+                entry = old_base_map.get(m["base_name"].lower())
+                if entry:
+                    preserved_arena, prev_tier = entry
+                    aa_tier = m.get("effort_tier")
+                    arena_tier = preserved_arena.get("effort_tier") or prev_tier
+                    if not (aa_tier in low_tiers and arena_tier in high_tiers) and not (
+                        aa_tier in high_tiers and arena_tier == "Non-reasoning"
+                    ):
+                        m["arena"] = copy.deepcopy(preserved_arena)
+        merged_models = enforce_unique_arena_matches(merged_models)
 
     else:
         # AA failed, Arena succeeded -> preserve old AA fields, refresh Arena
         arena_lookup = build_arena_lookup(arena_records, config)
         if old_models:
-            merged_models = []
-            for old_m in old_models:
-                m = restore_raw_flags_from_old(old_m)
+            merged_models = [restore_raw_flags_from_old(old_m) for old_m in old_models]
+            for m in merged_models:
                 matched_rec, match_type = match_model_to_arena(
-                    m, arena_lookup, config, allow_series_fallback=True
+                    m, arena_lookup, config, allow_series_fallback=False
                 )
                 m["arena"] = format_arena_block(matched_rec, match_type)
-                merged_models.append(m)
+            merged_models = enforce_unique_arena_matches(merged_models)
+            claimed_arena_names = {
+                m["arena"]["model_name"]
+                for m in merged_models
+                if isinstance(m.get("arena"), dict) and m["arena"].get("model_name")
+            }
+            for m in merged_models:
+                if m.get("arena") is None:
+                    matched_rec, match_type = match_model_to_arena(
+                        m,
+                        arena_lookup,
+                        config,
+                        allow_series_fallback=True,
+                        excluded_arena_names=claimed_arena_names,
+                    )
+                    if matched_rec:
+                        m["arena"] = format_arena_block(matched_rec, match_type)
+                        claimed_arena_names.add(matched_rec["model_name"])
+            merged_models = enforce_unique_arena_matches(merged_models)
         else:
             merged_models = build_arena_only_models(arena_records, config)
 
@@ -1655,10 +1938,20 @@ def main() -> int:
         or (isinstance(m.get("arena"), dict) and m["arena"].get("score") is not None)
     )
     if valid_count < min_valid:
+        err_msg = (
+            f"Valid model count ({valid_count}) < minimum required ({min_valid}); "
+            "aborted write to protect existing data."
+        )
         print(
             f"[ERROR] Valid model count ({valid_count}) < minimum required ({min_valid}). "
             "Aborting write to protect existing data.",
             file=sys.stderr,
+        )
+        write_github_outputs(
+            "ok" if aa_ok else "failed",
+            "ok" if arena_ok else "failed",
+            True,
+            err_msg,
         )
         return 1
 
@@ -1744,6 +2037,24 @@ def main() -> int:
 
     print_summary(payload, args.output, write_status)
     write_github_step_summary(payload, write_status)
+
+    degraded_parts: list[str] = []
+    if not aa_ok:
+        degraded_parts.append(f"Artificial Analysis failed: {aa_error}")
+    if not arena_ok:
+        degraded_parts.append(f"Arena failed: {arena_error}")
+
+    if degraded_parts and os.environ.get("GITHUB_ACTIONS") == "true":
+        for msg in degraded_parts:
+            print(f"::warning title=AI Leaderboard Degraded Sync::{msg}")
+
+    write_github_outputs(
+        "ok" if aa_ok else "failed",
+        "ok" if arena_ok else "failed",
+        bool(degraded_parts),
+        " | ".join(degraded_parts),
+    )
+
     return 0
 
 

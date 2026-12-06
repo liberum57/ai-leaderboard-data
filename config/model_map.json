@@ -76,13 +76,8 @@
       "qwen3-8-max": "Qwen3.8-Max",
       "deepseek-v4-pro": "DeepSeek-V4-Pro (High, 20260813)",
       "reflection-beam": "Beam 1.0 501B A23B",
-      "nvidia-nemotron-3-ultra-550b-a55b": "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)",
       "nemotron-3-5-super-vl": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
-      "nemotron-3-5-lightning": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4)",
-      "kimi-k3-low": null,
-      "muse-wonder-full": null,
-      "deepseek-v4-1-flash-1017": null,
-      "mistral-large-4-preview": null
+      "nemotron-3-5-lightning": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4)"
     },
     "arena_aliases": {}
   },
@@ -195,30 +190,7 @@
     ],
     "overrides": {
       "is_chinese": {},
-      "is_open_weights": {
-        "qwen4-max": false,
-        "qwen3-8-max": false,
-        "qwen3-8-flash-next": false,
-        "step-5": false,
-        "step-5-preview": false,
-        "ernie-5-5-flash": false,
-        "tencent-hy4": false,
-        "tencent-hy4-flash": false,
-        "amazon-ergo": false,
-        "muse-wonder": false,
-        "muse-wonder-full": false,
-        "muse-spark-1-3": false,
-        "muse-ember": false,
-        "muse-spark-open": true,
-        "glm-5-4": true,
-        "glm-5-4-final": true,
-        "glm-5-3": true,
-        "glm-5-3-flash": true,
-        "minimax-m3-1-flash": true,
-        "minimax-m3": true,
-        "kimi-k3-1-pro": true,
-        "kimi-k3-low": true
-      },
+      "is_open_weights": {},
       "is_reasoning": {}
     }
   },

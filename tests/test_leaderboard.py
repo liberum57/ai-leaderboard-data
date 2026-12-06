@@ -118,6 +118,24 @@ class ParsingAndFormulaTests(unittest.TestCase):
         self.assertEqual(base_q, "Qwen4 Max")
         self.assertIsNone(tier_q)
 
+    def test_hex_color_normalization(self) -> None:
+        self.assertEqual(fl.normalize_hex_color("black"), "#000000")
+        self.assertEqual(fl.normalize_hex_color("#fff"), "#ffffff")
+        self.assertEqual(fl.normalize_hex_color("#34A853"), "#34A853")
+        self.assertIsNone(fl.normalize_hex_color(""))
+
+    def test_fetch_aa_raises_when_zero_scored_models(self) -> None:
+        unscored = [
+            {"id": "m1", "slug": "m1", "name": "Model 1", "evaluations": {}},
+            {"id": "m2", "slug": "m2", "name": "Model 2", "evaluations": {"other_metric": 99}},
+        ]
+        with (
+            mock.patch.dict("os.environ", {"AA_API_KEY": "test-key"}),
+            mock.patch.object(fl, "fetch_aa_raw_pages", return_value=(unscored, {})),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "0 have an intelligence_index"):
+                fl.fetch_aa_models(fl.build_http_session(), self.config)
+
 
 class MatchingAndFaultToleranceTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -144,7 +162,7 @@ class MatchingAndFaultToleranceTests(unittest.TestCase):
         self.assertEqual(rec["model_name"], "Gemini 4 Neon (High)")
         self.assertEqual(mtype, "series_tier_fallback")
 
-        # Explicitly blocked models MUST return None
+        # Distinct models / mismatched low tier MUST still return None without needing static null blocks
         for blocked in (
             {"aa_slug": "muse-wonder-full", "name": "Muse Wonder Full (Max)", "base_name": "Muse Wonder Full", "effort_tier": "Max", "creator": "Meta"},
             {"aa_slug": "kimi-k3-low", "name": "Kimi K3 (Low)", "base_name": "Kimi K3", "effort_tier": "Low", "creator": "Kimi"},
@@ -153,6 +171,138 @@ class MatchingAndFaultToleranceTests(unittest.TestCase):
             rec_b, mtype_b = fl.match_model_to_arena(blocked, lookup, self.config, allow_series_fallback=True)
             self.assertIsNone(rec_b, f"Should NOT match {blocked['aa_slug']}")
             self.assertIsNone(mtype_b)
+
+        # And if Arena later adds Muse Wonder Full (Max), it matches automatically (no stale null block)
+        arena_with_new = arena_records + [
+            {"model_name": "Muse Wonder Full (Max)", "base_name": "Muse Wonder Full", "effort_tier": "Max", "score": 1520.0, "rank": 2, "organization": "meta", "license": "Proprietary"},
+        ]
+        lookup_new = fl.build_arena_lookup(arena_with_new, self.config)
+        rec_new, mtype_new = fl.match_model_to_arena(
+            {"aa_slug": "muse-wonder-full", "name": "Muse Wonder Full (Max)", "base_name": "Muse Wonder Full", "effort_tier": "Max", "creator": "Meta"},
+            lookup_new,
+            self.config,
+            allow_series_fallback=True,
+        )
+        self.assertIsNotNone(rec_new)
+        self.assertEqual(rec_new["model_name"], "Muse Wonder Full (Max)")
+        self.assertEqual(mtype_new, "exact")
+
+    def test_slug_quant_and_org_prefix_matching_and_uniqueness(self) -> None:
+        arena_records = [
+            {"model_name": "Gemini 3.1 Flash-Lite Preview", "base_name": "Gemini 3.1 Flash-Lite Preview", "effort_tier": None, "score": 1433.12, "rank": 118, "organization": "google", "license": "Proprietary"},
+            {"model_name": "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)", "base_name": "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)", "effort_tier": None, "score": 1426.82, "rank": 124, "organization": "nvidia", "license": "NVIDIA Open Model"},
+        ]
+        lookup = fl.build_arena_lookup(arena_records, self.config)
+
+        # Slug match: Gemini 3.1 Flash-Lite (slug has -preview) -> Gemini 3.1 Flash-Lite Preview
+        rec_g, mtype_g = fl.match_model_to_arena(
+            {"aa_slug": "gemini-3-1-flash-lite-preview", "name": "Gemini 3.1 Flash-Lite", "base_name": "Gemini 3.1 Flash-Lite", "effort_tier": None, "creator": "Google"},
+            lookup,
+            self.config,
+            allow_series_fallback=False,
+        )
+        self.assertIsNotNone(rec_g)
+        self.assertEqual(rec_g["model_name"], "Gemini 3.1 Flash-Lite Preview")
+        self.assertEqual(mtype_g, "normalized_exact")
+
+        # Quantization tag + creator prefix auto-match without explicit_map
+        rec_n, mtype_n = fl.match_model_to_arena(
+            {"aa_slug": "nvidia-nemotron-3-ultra-550b-a55b", "name": "Nemotron 3 Ultra 550B A55B (Reasoning)", "base_name": "Nemotron 3 Ultra 550B A55B", "effort_tier": "Reasoning", "creator": "NVIDIA"},
+            lookup,
+            self.config,
+            allow_series_fallback=True,
+        )
+        self.assertIsNotNone(rec_n)
+        self.assertEqual(rec_n["model_name"], "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)")
+        self.assertEqual(mtype_n, "series_tier_fallback")
+
+        # 1-to-1 Arena uniqueness guard: exact match wins over series_tier_fallback
+        m_exact = {"name": "Model A", "aa": {"intelligence_index": 50.0}, "arena": {"model_name": "Shared Arena", "match_type": "exact"}}
+        m_fb = {"name": "Model B", "aa": {"intelligence_index": 60.0}, "arena": {"model_name": "Shared Arena", "match_type": "series_tier_fallback"}}
+        fl.enforce_unique_arena_matches([m_fb, m_exact])
+        self.assertIsNotNone(m_exact["arena"])
+        self.assertIsNone(m_fb["arena"])
+
+    def test_cohort_divergent_timezone_new_and_fallback_license_refresh(self) -> None:
+        models = self._make_mock_aa_models(12)
+        # Model 0: raw Arena rank #25 (raw gap = 1 - 25 = -24 >= 10),
+        # but cohort Arena rank #2 (cohort gap = 1 - 2 = -1 < 10) -> NOT divergent
+        for i, m in enumerate(models):
+            m["creator_color"] = "black" if i == 0 else "#123456"
+            m["release_date"] = "2026-12-07" if i == 0 else "2026-10-01"
+            m["arena"] = {
+                "model_name": f"TestModel {i + 1} (High)",
+                "effort_tier": "High",
+                "score": 1500.0 - i if i > 0 else 1499.5,
+                "rank": 25 + i,
+                "organization": "openai",
+                "license": "Proprietary",
+                "match_type": "exact",
+            }
+        # Make last model genuinely divergent in cohort (AA #12 vs Arena #1 -> cohort gap = +11)
+        models[11]["arena"]["score"] = 1600.0
+        models[11]["arena"]["rank"] = 1
+
+        out = fl.compute_tags_ranks_and_scores(models, self.config, date(2026, 12, 6))
+        self.assertEqual(out[0]["creator_color"], "#000000")
+        self.assertTrue(out[0]["tags"]["is_new"])  # UTC+8 launch day (today + 1)
+        self.assertFalse(out[0]["tags"]["is_divergent"])  # raw gap -24, cohort gap -1
+        self.assertTrue(out[11]["tags"]["is_divergent"])  # cohort gap +11 >= 10
+
+        # When AA fails and Arena refreshes with MIT license, fresh license overrides old fallback tag
+        restored = fl.restore_raw_flags_from_old(out[0])
+        restored["arena"]["license"] = "MIT"
+        recomputed = fl.compute_tags_ranks_and_scores([restored], self.config, date(2026, 12, 6))
+        self.assertTrue(recomputed[0]["tags"]["is_open_weights"])
+
+    def test_arena_fail_fallback_blocks_low_tier_stealing_high_tier_arena(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_path = Path(tmpdir) / "leaderboard.json"
+            base_models = self._make_mock_aa_models(12)
+            base_models[0]["id"] = "kimi-k3-max"
+            base_models[0]["aa_id"] = "uuid-kimi-max"
+            base_models[0]["aa_slug"] = "kimi-k3-max"
+            base_models[0]["name"] = "Kimi K3 (Max)"
+            base_models[0]["raw_name"] = "Kimi K3 (Max)"
+            base_models[0]["base_name"] = "Kimi K3"
+            base_models[0]["effort_tier"] = "Max"
+            base_models[0]["creator"] = "Kimi"
+
+            arena_recs = self._make_mock_arena_records(12)
+            arena_recs[0]["model_name"] = "Kimi K3 (Max)"
+            arena_recs[0]["base_name"] = "Kimi K3"
+            arena_recs[0]["effort_tier"] = "Max"
+            arena_recs[0]["organization"] = "moonshot"
+
+            # Initial run succeeds with Kimi K3 (Max) matched
+            with (
+                mock.patch.object(fl, "fetch_aa_models", return_value=(base_models, "2026-12-05", {"_raw_total_count": 12, "_scored_raw_count": 12})),
+                mock.patch.object(fl, "fetch_arena_models", return_value=(arena_recs, "2026-12-05", {"variant": "text_style_control", "category": "overall"})),
+                mock.patch.object(sys, "argv", ["fetch_leaderboard.py", "--output", str(out_path)]),
+            ):
+                self.assertEqual(fl.main(), 0)
+
+            # Next run: Arena fails, AA now has Kimi K3 (Low) instead of Max -> must NOT inherit Max's Arena score
+            aa_next = self._make_mock_aa_models(12)
+            aa_next[0]["id"] = "kimi-k3-low"
+            aa_next[0]["aa_id"] = "uuid-kimi-low"
+            aa_next[0]["aa_slug"] = "kimi-k3-low"
+            aa_next[0]["name"] = "Kimi K3 (Low)"
+            aa_next[0]["raw_name"] = "Kimi K3 (Low)"
+            aa_next[0]["base_name"] = "Kimi K3"
+            aa_next[0]["effort_tier"] = "Low"
+            aa_next[0]["creator"] = "Kimi"
+
+            with (
+                mock.patch.object(fl, "fetch_aa_models", return_value=(aa_next, "2026-12-06", {"_raw_total_count": 12, "_scored_raw_count": 12})),
+                mock.patch.object(fl, "fetch_arena_models", side_effect=RuntimeError("HF down")),
+                mock.patch.object(sys, "argv", ["fetch_leaderboard.py", "--output", str(out_path)]),
+            ):
+                self.assertEqual(fl.main(), 0)
+
+            d_after = json.loads(out_path.read_text(encoding="utf-8"))
+            kimi_low = next(m for m in d_after["models"] if m["aa_slug"] == "kimi-k3-low")
+            self.assertIsNone(kimi_low["arena"])
 
     def _make_mock_aa_models(self, count: int = 12, score_offset: float = 0.0) -> list[dict]:
         models = []
