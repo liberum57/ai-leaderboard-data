@@ -118,6 +118,44 @@ class ParsingAndFormulaTests(unittest.TestCase):
         self.assertEqual(base_q, "Qwen4 Max")
         self.assertIsNone(tier_q)
 
+        # Multi-parentheses + double spaces must NOT cause slice-index corruption
+        clean_s, base_s, tier_s = fl.extract_effort_tier(
+            "Model   Alpha  (2026)  (High, Default Fallback)", "model-alpha", None, tier_cfg
+        )
+        self.assertEqual(clean_s, "Model Alpha (2026) (High)")
+        self.assertEqual(base_s, "Model Alpha (2026)")
+        self.assertEqual(tier_s, "High")
+
+    def test_arena_shard_selection_and_latest_publish_date_filtering(self) -> None:
+        # Must prefer latest-* over 60MB full-* archive, and non-full over full-*
+        self.assertEqual(
+            fl.select_arena_parquet_shards(
+                ["text_style_control/full-00000-of-00001.parquet", "text_style_control/latest-00000-of-00001.parquet"]
+            ),
+            ["text_style_control/latest-00000-of-00001.parquet"],
+        )
+        self.assertEqual(
+            fl.select_arena_parquet_shards(
+                ["text_style_control/full-00000-of-00001.parquet", "text_style_control/current-00000-of-00001.parquet"]
+            ),
+            ["text_style_control/current-00000-of-00001.parquet"],
+        )
+
+        # Even if a Parquet contains mixed historical publish dates, only max(leaderboard_publish_date) rows survive
+        mixed_rows = [
+            {"model_name": "Model A", "rating": 1600.0, "rank": 1, "category": "overall", "leaderboard_publish_date": "2025-01-01"},
+            {"model_name": "Model A", "rating": 1480.0, "rank": 5, "category": "overall", "leaderboard_publish_date": "2026-12-01"},
+            {"model_name": "Model B", "rating": 1520.0, "rank": 1, "category": "overall", "leaderboard_publish_date": "2026-12-01"},
+        ]
+        cols = ["model_name", "rating", "rank", "category", "leaderboard_publish_date"]
+        with mock.patch.object(fl, "download_arena_parquet_rows", return_value=(mixed_rows, cols, ["mock://arena"])):
+            recs, pub_date, _ = fl.fetch_arena_models(None, self.config)
+        self.assertEqual(pub_date, "2026-12-01")
+        self.assertEqual([r["model_name"] for r in recs], ["Model B", "Model A"])
+        model_a = next(r for r in recs if r["model_name"] == "Model A")
+        self.assertEqual(model_a["score"], 1480.0)
+        self.assertEqual(model_a["rank"], 5)
+
     def test_hex_color_normalization(self) -> None:
         self.assertEqual(fl.normalize_hex_color("black"), "#000000")
         self.assertEqual(fl.normalize_hex_color("#fff"), "#ffffff")
@@ -134,7 +172,7 @@ class ParsingAndFormulaTests(unittest.TestCase):
             mock.patch.object(fl, "fetch_aa_raw_pages", return_value=(unscored, {})),
         ):
             with self.assertRaisesRegex(RuntimeError, "0 have an intelligence_index"):
-                fl.fetch_aa_models(fl.build_http_session(), self.config)
+                fl.fetch_aa_models(None, self.config)
 
 
 class MatchingAndFaultToleranceTests(unittest.TestCase):
@@ -413,6 +451,56 @@ class MatchingAndFaultToleranceTests(unittest.TestCase):
             ):
                 self.assertEqual(fl.main(), 1)
             self.assertEqual(out_path.read_bytes(), bytes_before)
+
+    def test_relative_retention_drop_guard_and_staleness_alert(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_path = Path(tmpdir) / "leaderboard.json"
+            gh_out = Path(tmpdir) / "gh_out.txt"
+
+            # Seed with 40 valid models
+            with (
+                mock.patch.object(fl, "fetch_aa_models", return_value=(self._make_mock_aa_models(40), "2026-12-05", {"_raw_total_count": 40, "_scored_raw_count": 40})),
+                mock.patch.object(fl, "fetch_arena_models", return_value=(self._make_mock_arena_records(40), "2026-12-01", {"variant": "text_style_control", "category": "overall"})),
+                mock.patch.object(sys, "argv", ["fetch_leaderboard.py", "--output", str(out_path)]),
+            ):
+                self.assertEqual(fl.main(), 0)
+            bytes_40 = out_path.read_bytes()
+
+            # Sudden partial pagination truncation (40 -> 15 models, >= 10 but < 50% retention) must abort!
+            with (
+                mock.patch.object(fl, "fetch_aa_models", return_value=(self._make_mock_aa_models(15), "2026-12-06", {"_raw_total_count": 15, "_scored_raw_count": 15})),
+                mock.patch.object(fl, "fetch_arena_models", return_value=(self._make_mock_arena_records(40), "2026-12-01", {"variant": "text_style_control", "category": "overall"})),
+                mock.patch.object(sys, "argv", ["fetch_leaderboard.py", "--output", str(out_path)]),
+            ):
+                self.assertEqual(fl.main(), 1)
+            self.assertEqual(out_path.read_bytes(), bytes_40)
+
+            # Stale Arena dataset (>45 days old) should succeed in updating AA while flagging degraded=true
+            with (
+                mock.patch.dict("os.environ", {"GITHUB_OUTPUT": str(gh_out)}),
+                mock.patch.object(fl, "utc_today", return_value=date(2026, 12, 6)),
+                mock.patch.object(fl, "fetch_aa_models", return_value=(self._make_mock_aa_models(40, score_offset=1.0), "2026-12-06", {"_raw_total_count": 40, "_scored_raw_count": 40})),
+                mock.patch.object(fl, "fetch_arena_models", return_value=(self._make_mock_arena_records(40), "2026-09-01", {"variant": "text_style_control", "category": "overall"})),
+                mock.patch.object(sys, "argv", ["fetch_leaderboard.py", "--output", str(out_path)]),
+            ):
+                self.assertEqual(fl.main(), 0)
+            gh_text = gh_out.read_text(encoding="utf-8")
+            self.assertIn("degraded=true", gh_text)
+            self.assertIn("Arena dataset stale", gh_text)
+
+
+class CommittedDatasetInvariantTests(unittest.TestCase):
+    def test_committed_leaderboard_json_invariants(self) -> None:
+        data_path = ROOT_DIR / "data" / "leaderboard.json"
+        self.assertTrue(data_path.exists(), "data/leaderboard.json must exist")
+        payload = json.loads(data_path.read_text(encoding="utf-8"))
+        self.assertEqual(set(payload.keys()), {"meta", "models"})
+        models = payload["models"]
+        self.assertGreaterEqual(len(models), 10)
+        ids = [m["id"] for m in models]
+        self.assertEqual(len(ids), len(set(ids)), "Duplicate model ids in data/leaderboard.json")
+        arena_names = [m["arena"]["model_name"] for m in models if isinstance(m.get("arena"), dict)]
+        self.assertEqual(len(arena_names), len(set(arena_names)), "Duplicate Arena bindings in data/leaderboard.json")
 
 
 if __name__ == "__main__":

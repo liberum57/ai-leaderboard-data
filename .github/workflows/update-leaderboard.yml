@@ -30,7 +30,7 @@ jobs:
           cache: 'pip'
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install --only-binary=pyarrow --prefer-binary -r requirements.txt
 
       - name: Fetch and build leaderboard.json
         id: fetch
@@ -40,23 +40,37 @@ jobs:
         run: python scripts/fetch_leaderboard.py
 
       - name: Commit and push updated data
+        id: commit
         run: |
           if [ -n "$(git status --porcelain data/leaderboard.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            cp data/leaderboard.json /tmp/leaderboard.json.new
             git add data/leaderboard.json
             git commit -m "chore(data): update leaderboard ($(date -u +'%Y-%m-%d %H:%M UTC'))"
             for attempt in 1 2 3; do
-              git pull --rebase --autostash && git push && break
+              if git pull --rebase --autostash && git push; then
+                break
+              fi
+              git rebase --abort 2>/dev/null || true
               if [ "$attempt" -eq 3 ]; then
                 echo "git push failed after 3 attempts" >&2
                 exit 1
               fi
-              echo "git push attempt ${attempt} failed; retrying in $((attempt * 5))s..."
+              echo "git push attempt ${attempt} failed; refreshing origin/main and re-applying latest data..."
+              git fetch origin main
+              git reset --hard origin/main
+              cp /tmp/leaderboard.json.new data/leaderboard.json
+              git add data/leaderboard.json
+              if git diff --cached --quiet; then
+                echo "No changes left after syncing with origin/main."
+                break
+              fi
+              git commit -m "chore(data): update leaderboard ($(date -u +'%Y-%m-%d %H:%M UTC'))"
               sleep $((attempt * 5))
             done
             echo "Purging jsDelivr CDN cache..."
-            curl -fsS --max-time 30 "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/data/leaderboard.json" || true
+            curl -fsS --retry 2 --retry-delay 2 --max-time 30 "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/data/leaderboard.json" && echo "" || echo "[WARN] jsDelivr purge returned non-200; CDN will refresh naturally."
           else
             echo "No changes to data/leaderboard.json; skipping commit."
           fi
@@ -65,7 +79,9 @@ jobs:
         if: always() && !cancelled()
         env:
           GH_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
           FETCH_OUTCOME: ${{ steps.fetch.outcome }}
+          COMMIT_OUTCOME: ${{ steps.commit.outcome }}
           AA_STATUS: ${{ steps.fetch.outputs.aa_status }}
           ARENA_STATUS: ${{ steps.fetch.outputs.arena_status }}
           DEGRADED: ${{ steps.fetch.outputs.degraded }}
@@ -73,31 +89,48 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           ALERT_TITLE="[Alert] AI Leaderboard Sync Degraded"
-          EXISTING_NUM=$(gh issue list --state open --limit 50 --json number,title --jq ".[] | select(.title == \"${ALERT_TITLE}\") | .number" | head -n 1 || true)
+          ALERT_LABEL="sync-alert"
+          gh label create "${ALERT_LABEL}" --color "D93F0B" --description "Automated leaderboard sync health alerts" --force || true
 
-          if [ "${FETCH_OUTCOME}" != "success" ] || [ "${DEGRADED}" = "true" ]; then
+          ISSUE_JSON=$(gh issue list --state open --label "${ALERT_LABEL}" --limit 20 --json number,title,body)
+          EXISTING_NUM=$(printf '%s' "${ISSUE_JSON}" | python3 -c 'import json, sys; t = sys.argv[1]; items = json.load(sys.stdin); print(next((str(i["number"]) for i in items if i.get("title") == t), ""))' "${ALERT_TITLE}")
+          EXISTING_BODY=$(printf '%s' "${ISSUE_JSON}" | python3 -c 'import json, sys; t = sys.argv[1]; items = json.load(sys.stdin); print(next((i.get("body", "") for i in items if i.get("title") == t), ""))' "${ALERT_TITLE}")
+
+          if [ -z "${EXISTING_NUM}" ]; then
+            FALLBACK_JSON=$(gh issue list --state open --limit 50 --json number,title,body)
+            EXISTING_NUM=$(printf '%s' "${FALLBACK_JSON}" | python3 -c 'import json, sys; t = sys.argv[1]; items = json.load(sys.stdin); print(next((str(i["number"]) for i in items if i.get("title") == t), ""))' "${ALERT_TITLE}")
+            EXISTING_BODY=$(printf '%s' "${FALLBACK_JSON}" | python3 -c 'import json, sys; t = sys.argv[1]; items = json.load(sys.stdin); print(next((i.get("body", "") for i in items if i.get("title") == t), ""))' "${ALERT_TITLE}")
+          fi
+
+          if [ "${JOB_STATUS}" != "success" ] || [ "${FETCH_OUTCOME}" != "success" ] || [ "${COMMIT_OUTCOME}" = "failure" ] || [ "${DEGRADED}" = "true" ]; then
+            DETAILS="${DEGRADED_SUMMARY:-See workflow logs for full traceback (fetch=${FETCH_OUTCOME}, commit=${COMMIT_OUTCOME}).}"
             BODY=$(cat <<EOF
           Automated leaderboard sync reported an issue on $(date -u +'%Y-%m-%d %H:%M UTC').
 
+          - **Job status:** \`${JOB_STATUS}\`
           - **Fetch step outcome:** \`${FETCH_OUTCOME}\`
+          - **Commit/Push step outcome:** \`${COMMIT_OUTCOME:-skipped}\`
           - **Artificial Analysis:** \`${AA_STATUS:-unknown}\`
           - **Arena:** \`${ARENA_STATUS:-unknown}\`
-          - **Details:** ${DEGRADED_SUMMARY:-See workflow logs for full traceback.}
+          - **Details:** ${DETAILS}
           - **Workflow run:** ${RUN_URL}
 
-          > Existing \`data/leaderboard.json\` remains protected by dual-track fallback. This issue will automatically close once both sources succeed again.
+          > Existing \`data/leaderboard.json\` remains protected by dual-track fallback and retention guards. This issue will automatically close once sync and push both succeed cleanly.
           EOF
           )
             if [ -n "${EXISTING_NUM}" ]; then
-              gh issue edit "${EXISTING_NUM}" --body "${BODY}"
+              gh issue edit "${EXISTING_NUM}" --add-label "${ALERT_LABEL}" --body "${BODY}"
+              if ! printf '%s' "${EXISTING_BODY}" | grep -Fq -- "${DETAILS}"; then
+                gh issue comment "${EXISTING_NUM}" --body "Alert state changed on $(date -u +'%Y-%m-%d %H:%M UTC'): ${DETAILS} (${RUN_URL})"
+              fi
               echo "Updated existing alert issue #${EXISTING_NUM}."
             else
-              gh issue create --title "${ALERT_TITLE}" --body "${BODY}"
+              gh issue create --title "${ALERT_TITLE}" --label "${ALERT_LABEL}" --body "${BODY}"
               echo "Created new alert issue."
             fi
           elif [ -n "${EXISTING_NUM}" ]; then
-            gh issue close "${EXISTING_NUM}" --comment "Both Artificial Analysis and Arena succeeded on $(date -u +'%Y-%m-%d %H:%M UTC') (${RUN_URL}). Automatically closing alert."
+            gh issue close "${EXISTING_NUM}" --comment "Both Artificial Analysis and Arena succeeded and data sync completed cleanly on $(date -u +'%Y-%m-%d %H:%M UTC') (${RUN_URL}). Automatically closing alert."
             echo "Closed recovered alert issue #${EXISTING_NUM}."
           else
-            echo "Both sources healthy; no alert issue open."
+            echo "Both sources healthy and sync succeeded; no alert issue open."
           fi

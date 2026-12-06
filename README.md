@@ -77,7 +77,7 @@ pip install -r requirements.txt
 $env:AA_API_KEY = "your_artificial_analysis_api_key"
 python scripts/fetch_leaderboard.py
 
-# 运行离线单元测试（无需 API Key、零网络请求）
+# 运行离线单元测试（零第三方依赖、无需 API Key、零网络请求）
 python -m unittest discover -s tests -v
 
 # 可选调试命令
@@ -99,8 +99,8 @@ python scripts/fetch_leaderboard.py --simulate-arena-fail --dry-run
 - 运行前先读取旧版 `data/leaderboard.json`，AA 与 Arena 独立拉取、独立捕获异常：
   - **AA 失败**：保留旧数据中的 AA 字段，仅刷新 Arena 数据（新拉取的 Arena 开源协议仍可自动生效）。
   - **Arena 失败**：保留旧数据中的 Arena 字段，仅刷新 AA 数据。
-  - **双源均失败或有效模型数不足 10 条**：报错退出，绝不清空或覆盖现有 `data/leaderboard.json`。
-- **原生故障告警**：任意单源降级或双源失败时，工作流会自动在仓库创建/更新 `[Alert] AI Leaderboard Sync Degraded` Issue 触发邮件提醒；双源恢复正常后自动关闭该 Issue。
+  - **双源均失败、有效模型数不足 10 条、或相对旧榜异常腰斩（保留率 < 50%）**：报错退出，绝不清空或截断覆盖现有 `data/leaderboard.json`。
+- **原生故障与退化告警**：任意单源降级、双源失败、推送失败、Arena 超 45 天未发新榜或匹配率跌破 25% 时，工作流会自动在仓库创建/更新带 `sync-alert` 标签的 `[Alert] AI Leaderboard Sync Degraded` Issue（故障升级时追加评论触发邮件提醒）；完全恢复正常后自动关闭。
 
 ## 长期运维排障速查（未来收到告警邮件时看这里）
 

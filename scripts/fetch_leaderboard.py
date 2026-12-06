@@ -34,12 +34,10 @@ import sys
 import time
 from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-import pyarrow.parquet as pq
-import requests
-from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
+if TYPE_CHECKING:
+    import requests
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_PATH = ROOT_DIR / "config" / "model_map.json"
@@ -89,6 +87,15 @@ MATCH_TYPE_PRIORITY: dict[str, int] = {
 
 
 def build_http_session() -> requests.Session:
+    try:
+        import requests
+        from requests.adapters import HTTPAdapter
+        from urllib3.util.retry import Retry
+    except ImportError as exc:
+        raise RuntimeError(
+            "requests is required for network fetches (`pip install -r requirements.txt`)."
+        ) from exc
+
     session = requests.Session()
     retry = Retry(
         total=3,
@@ -289,12 +296,14 @@ def extract_effort_tier(
         n.strip().lower() for n in tier_config.get("strip_parenthetical_notes", [])
     }
 
-    clean_name = name.strip()
-    base_name = name.strip()
+    # Normalize whitespace BEFORE computing parenthetical spans so slicing indices never shift
+    normalized_input = re.sub(r"\s+", " ", name).strip()
+    clean_name = normalized_input
+    base_name = normalized_input
     detected_tier: str | None = None
 
-    # 1. Process parenthesized qualifiers from right to left
-    paren_matches = list(re.finditer(r"\(([^()]+)\)", base_name))
+    # 1. Process parenthesized qualifiers from right to left (indices on the left stay invariant)
+    paren_matches = list(re.finditer(r"\(([^()]+)\)", normalized_input))
     for match in reversed(paren_matches):
         inner = match.group(1).strip()
         parts = [p.strip() for p in re.split(r"[,;/]", inner) if p.strip()]
@@ -332,14 +341,13 @@ def extract_effort_tier(
 
         if changed_base:
             rep_base = f"({', '.join(remaining_for_base)})" if remaining_for_base else ""
-            base_name = re.sub(
-                r"\s+", " ", base_name[: match.start()] + rep_base + base_name[match.end() :]
-            ).strip()
+            base_name = base_name[: match.start()] + rep_base + base_name[match.end() :]
         if changed_clean:
             rep_clean = f"({', '.join(remaining_for_clean)})" if remaining_for_clean else ""
-            clean_name = re.sub(
-                r"\s+", " ", clean_name[: match.start()] + rep_clean + clean_name[match.end() :]
-            ).strip()
+            clean_name = clean_name[: match.start()] + rep_clean + clean_name[match.end() :]
+
+    base_name = re.sub(r"\s+", " ", base_name).strip()
+    clean_name = re.sub(r"\s+", " ", clean_name).strip()
 
     # 2. Trailing explicit effort token outside parens (never strip product line "Max" like "Qwen4 Max")
     if detected_tier is None:
@@ -384,10 +392,12 @@ def extract_effort_tier(
 
 
 def fetch_aa_raw_pages(
-    session: requests.Session,
+    session: requests.Session | None,
     api_key: str,
     max_pages: int = MAX_AA_PAGES,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if session is None:
+        session = build_http_session()
     headers = {
         "x-api-key": api_key,
         "Accept": "application/json",
@@ -440,7 +450,8 @@ def fetch_aa_raw_pages(
         pagination = payload.get("pagination") if isinstance(payload.get("pagination"), dict) else {}
         has_more = pagination.get("has_more")
         total_pages = to_int(pagination.get("total_pages"))
-        page_size = to_int(pagination.get("page_size") or pagination.get("per_page"))
+        page_size = to_int(pagination.get("page_size") or pagination.get("per_page") or pagination.get("limit"))
+        next_hint = pagination.get("next_page") or pagination.get("next")
 
         if has_more is False:
             break
@@ -448,7 +459,7 @@ def fetch_aa_raw_pages(
             break
         if new_count == 0:
             break
-        if has_more is None and total_pages is None:
+        if has_more is None and total_pages is None and not next_hint:
             if page_size is not None and len(items) < page_size:
                 break
             if page_size is None:
@@ -670,17 +681,40 @@ def detect_column(columns: list[str], candidates: tuple[str, ...], label: str) -
     )
 
 
+def select_arena_parquet_shards(all_parquets: list[str]) -> list[str]:
+    """
+    Pick Arena Parquet shard paths safely:
+      1. Prefer `latest-*.parquet` (single or multi-shard current snapshot).
+      2. Otherwise prefer non-`full-*.parquet` shards to avoid downloading ~60MB historical archives.
+      3. Only fall back to `full-*.parquet` as a last resort (caller filters to max publish_date).
+    """
+    latest_shards = [p for p in all_parquets if Path(p).name.startswith("latest-")]
+    if latest_shards:
+        return latest_shards
+    non_full_shards = [p for p in all_parquets if not Path(p).name.startswith("full-")]
+    if non_full_shards:
+        return non_full_shards
+    return list(all_parquets)
+
+
 def download_arena_parquet_rows(
-    session: requests.Session,
+    session: requests.Session | None,
     primary_url: str,
     hf_repo_id: str,
     variant: str,
 ) -> tuple[list[dict[str, Any]], list[str], list[str]]:
     """
-    Download Arena Parquet directly with pyarrow (zero pandas dependency).
+    Download Arena Parquet directly with pyarrow (lazy-imported so offline tests run with stdlib only).
     If the single-shard path ever returns 404 (e.g., future multi-shard split or filename change),
-    automatically discover `latest-*.parquet` (or fallback to any `*.parquet`) via HF Tree API.
+    automatically discover `latest-*.parquet` via HF Tree API while avoiding accidental 60MB `full-*` downloads.
     """
+    if session is None:
+        session = build_http_session()
+    try:
+        import pyarrow.parquet as pq
+    except ImportError as exc:
+        raise RuntimeError("pyarrow is required to parse Arena Parquet files (`pip install -r requirements.txt`).") from exc
+
     resp = session.get(primary_url, timeout=60)
     if resp.status_code == 200 and resp.content:
         table = pq.read_table(io.BytesIO(resp.content))
@@ -701,10 +735,15 @@ def download_arena_parquet_rows(
         and isinstance(e.get("path"), str)
         and e["path"].endswith(".parquet")
     )
-    latest_shards = [p for p in all_parquets if Path(p).name.startswith("latest-")]
-    shard_paths = latest_shards or all_parquets
+    shard_paths = select_arena_parquet_shards(all_parquets)
     if not shard_paths:
         raise RuntimeError(f"No .parquet files found at {tree_url}")
+    if all(Path(p).name.startswith("full-") for p in shard_paths):
+        print(
+            f"[WARN] Arena Tree API fallback found only full historical archive shards ({shard_paths}); "
+            "filtering strictly to latest leaderboard_publish_date.",
+            file=sys.stderr,
+        )
 
     rows: list[dict[str, Any]] = []
     columns: list[str] = []
@@ -762,6 +801,15 @@ def fetch_arena_models(
         ]
         if dates:
             publish_date = max(dates)
+            # Filter strictly to the latest publish_date so multi-snapshot/full Parquet files
+            # can NEVER let older higher-ranked snapshots overwrite current scores.
+            latest_rows = [
+                r
+                for r in rows
+                if normalize_date_str(r.get("leaderboard_publish_date")) == publish_date
+            ]
+            if latest_rows:
+                rows = latest_rows
 
     has_rank = "rank" in columns
 
@@ -1155,11 +1203,32 @@ def format_arena_block(
     }
 
 
+def ensure_unique_model_ids(models: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Guarantee unique `id` per model so rank/value maps never silently collide across creators."""
+    seen: set[str] = set()
+    for m in models:
+        base_id = str(m.get("id") or to_slug_key(m.get("name") or "model") or "model")
+        cand = base_id
+        if cand in seen:
+            creator_slug = to_slug_key(m.get("creator") or "")
+            if creator_slug and f"{base_id}-{creator_slug}" not in seen:
+                cand = f"{base_id}-{creator_slug}"
+            else:
+                suffix = 2
+                while f"{base_id}-{suffix}" in seen:
+                    suffix += 1
+                cand = f"{base_id}-{suffix}"
+        seen.add(cand)
+        m["id"] = cand
+    return models
+
+
 def compute_tags_ranks_and_scores(
     models: list[dict[str, Any]],
     config: dict[str, Any],
     today: date,
 ) -> list[dict[str, Any]]:
+    models = ensure_unique_model_ids(models)
     selection_cfg = config.get("selection", {})
     tags_cfg = config.get("tags", {})
     val_cfg = config.get("value_score", {})
@@ -1435,6 +1504,7 @@ def build_meta_catalog_stats(models: list[dict[str, Any]]) -> tuple[dict[str, in
                 "model_count": 0,
             }
         creator_map[c]["model_count"] += 1
+        creator_map[c]["is_chinese"] = creator_map[c]["is_chinese"] or bool(m["tags"]["is_chinese"])
         if not creator_map[c]["color"] and m.get("creator_color"):
             creator_map[c]["color"] = m["creator_color"]
 
@@ -1776,12 +1846,18 @@ def main() -> int:
         print(f"[ERROR] Failed to load config file: {args.config}", file=sys.stderr)
         return 1
 
-    session = build_http_session()
-
     if args.inspect_aa:
-        return inspect_aa_api(session)
+        return inspect_aa_api(build_http_session())
     if args.inspect_arena:
-        return inspect_arena_variants(session, config)
+        return inspect_arena_variants(build_http_session(), config)
+
+    session: Any = None
+    if not args.simulate_aa_fail or not args.simulate_arena_fail:
+        try:
+            session = build_http_session()
+        except RuntimeError:
+            # Allow offline unit tests that mock fetch_aa_models / fetch_arena_models to run without requests
+            session = None
 
     # 1. Load previous leaderboard.json first (for dual-track fallback & diff check)
     old_data = load_json_file(args.output)
@@ -1953,8 +2029,10 @@ def main() -> int:
     # 6. Compute ranks, filter tags, and value scores
     final_models = compute_tags_ranks_and_scores(merged_models, config, today)
 
-    # Validate minimum threshold (>= 10 valid models)
-    min_valid = int(config.get("selection", {}).get("min_valid_models", 10))
+    # Validate minimum threshold (>= 10 valid models) AND relative retention guard against partial pagination truncation
+    selection_cfg = config.get("selection", {})
+    min_valid = int(selection_cfg.get("min_valid_models", 10))
+    min_retention_ratio = float(selection_cfg.get("min_retention_ratio", 0.5))
     valid_count = sum(
         1
         for m in final_models
@@ -1979,8 +2057,30 @@ def main() -> int:
         )
         return 1
 
+    old_count = len(old_models)
+    if (
+        not args.force_write
+        and old_count >= 30
+        and min_retention_ratio > 0
+        and valid_count < int(math.floor(old_count * min_retention_ratio))
+    ):
+        err_msg = (
+            f"Suspicious model count drop ({valid_count} vs previous {old_count}, "
+            f"below {int(min_retention_ratio * 100)}% retention threshold); "
+            "aborted write to protect existing data (pass --force-write to override)."
+        )
+        print(f"[ERROR] {err_msg}", file=sys.stderr)
+        write_github_outputs(
+            "ok" if aa_ok else "failed",
+            "ok" if arena_ok else "failed",
+            True,
+            err_msg,
+        )
+        return 1
+
     tag_counts, creators = build_meta_catalog_stats(final_models)
     total_matched = sum(1 for m in final_models if isinstance(m.get("arena"), dict))
+    match_rate_pct = round((total_matched / len(final_models)) * 100.0, 1) if final_models else 0.0
     unmatched_top = [
         f"{m['name']} ({m.get('aa_slug') or m['id']})"
         for m in final_models[:36]
@@ -1990,13 +2090,18 @@ def main() -> int:
     old_aa_src = old_sources.get("aa") or {}
     old_arena_src = old_sources.get("arena") or {}
 
+    arena_pub_dt = parse_date_safe(arena_publish_date)
+    arena_age_days = (today - arena_pub_dt).days if arena_pub_dt is not None else None
+    max_arena_stale_days = int(selection_cfg.get("max_arena_stale_days", 45))
+    min_match_rate_pct = float(selection_cfg.get("min_match_rate_pct", 25.0))
+
     payload: dict[str, Any] = {
         "meta": {
             "schema_version": SCHEMA_VERSION,
             "updated_at_utc": now_iso,
             "total_models_count": len(final_models),
             "matched_arena_count": total_matched,
-            "match_rate_pct": round((total_matched / len(final_models)) * 100.0, 1) if final_models else 0.0,
+            "match_rate_pct": match_rate_pct,
             "tag_counts": tag_counts,
             "creators": creators,
             "unmatched_top_models": unmatched_top,
@@ -2067,6 +2172,25 @@ def main() -> int:
         degraded_parts.append(f"Artificial Analysis failed: {aa_error}")
     if not arena_ok:
         degraded_parts.append(f"Arena failed: {arena_error}")
+    if (
+        arena_ok
+        and max_arena_stale_days > 0
+        and arena_age_days is not None
+        and arena_age_days > max_arena_stale_days
+    ):
+        degraded_parts.append(
+            f"Arena dataset stale: publish_date={arena_publish_date} ({arena_age_days}d old > {max_arena_stale_days}d threshold)"
+        )
+    if (
+        aa_ok
+        and arena_ok
+        and min_match_rate_pct > 0
+        and len(final_models) >= 20
+        and match_rate_pct < min_match_rate_pct
+    ):
+        degraded_parts.append(
+            f"Arena match rate abnormally low: {match_rate_pct}% ({total_matched}/{len(final_models)} < {min_match_rate_pct}% threshold)"
+        )
 
     if degraded_parts and os.environ.get("GITHUB_ACTIONS") == "true":
         for msg in degraded_parts:
