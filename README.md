@@ -58,7 +58,7 @@ const bySpeed = models
 ├── config/model_map.json                     # 模型对齐映射、推理档位合并与标签规则
 ├── data/leaderboard.json                     # 极简静态排行榜 JSON（meta + models）
 ├── scripts/fetch_leaderboard.py              # 主抓取、清洗、合并与双轨容错脚本
-├── requirements.txt                          # 精简 Python 依赖（requests / pandas / pyarrow）
+├── requirements.txt                          # 极简 Python 依赖（仅 requests / pyarrow，零 pandas）
 └── README.md
 ```
 

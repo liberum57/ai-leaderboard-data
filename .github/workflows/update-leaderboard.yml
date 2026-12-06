@@ -26,7 +26,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.12'
+          python-version: '3.14'
           cache: 'pip'
 
       - name: Install dependencies
@@ -46,10 +46,17 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/leaderboard.json
             git commit -m "chore(data): update leaderboard ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-            git pull --rebase --autostash
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash && git push && break
+              if [ "$attempt" -eq 3 ]; then
+                echo "git push failed after 3 attempts" >&2
+                exit 1
+              fi
+              echo "git push attempt ${attempt} failed; retrying in $((attempt * 5))s..."
+              sleep $((attempt * 5))
+            done
             echo "Purging jsDelivr CDN cache..."
-            curl -fsS "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/data/leaderboard.json" || true
+            curl -fsS --max-time 30 "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/data/leaderboard.json" || true
           else
             echo "No changes to data/leaderboard.json; skipping commit."
           fi

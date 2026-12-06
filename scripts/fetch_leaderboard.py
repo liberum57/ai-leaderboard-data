@@ -29,7 +29,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
-import pandas as pd
+import pyarrow.parquet as pq
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
@@ -39,7 +39,7 @@ DEFAULT_CONFIG_PATH = ROOT_DIR / "config" / "model_map.json"
 DEFAULT_OUTPUT_PATH = ROOT_DIR / "data" / "leaderboard.json"
 
 AA_FREE_ENDPOINT = "https://artificialanalysis.ai/api/v2/language/models/free"
-MAX_AA_PAGES = 50
+MAX_AA_PAGES = 200
 SCHEMA_VERSION = "2.0.0"
 
 ARENA_SCORE_CANDIDATE_COLS = ("rating", "score", "index_score")
@@ -663,49 +663,57 @@ def detect_column(columns: list[str], candidates: tuple[str, ...], label: str) -
     )
 
 
-def download_arena_parquet_df(
+def download_arena_parquet_rows(
     session: requests.Session,
     primary_url: str,
     hf_repo_id: str,
     variant: str,
-) -> tuple[pd.DataFrame, list[str]]:
+) -> tuple[list[dict[str, Any]], list[str], list[str]]:
     """
-    Download Arena Parquet directly. If the single-shard path ever returns 404 (e.g., future
-    split into multiple shards), automatically discover all `latest-*.parquet` files via HF Tree API.
+    Download Arena Parquet directly with pyarrow (zero pandas dependency).
+    If the single-shard path ever returns 404 (e.g., future multi-shard split or filename change),
+    automatically discover `latest-*.parquet` (or fallback to any `*.parquet`) via HF Tree API.
     """
     resp = session.get(primary_url, timeout=60)
     if resp.status_code == 200 and resp.content:
-        return pd.read_parquet(io.BytesIO(resp.content)), [primary_url]
+        table = pq.read_table(io.BytesIO(resp.content))
+        return table.to_pylist(), list(table.column_names), [primary_url]
 
     if resp.status_code != 404:
         resp.raise_for_status()
 
-    # Fallback: discover all latest-*.parquet shards from Hugging Face official tree API
+    # Fallback: discover Parquet shards from Hugging Face official tree API
     tree_url = f"https://huggingface.co/api/datasets/{hf_repo_id}/tree/main/{variant}"
     tree_resp = session.get(tree_url, timeout=30)
     tree_resp.raise_for_status()
     entries = tree_resp.json()
-    shard_paths = sorted(
+    all_parquets = sorted(
         e["path"]
         for e in entries
         if isinstance(e, dict)
         and isinstance(e.get("path"), str)
-        and Path(e["path"]).name.startswith("latest-")
         and e["path"].endswith(".parquet")
     )
+    latest_shards = [p for p in all_parquets if Path(p).name.startswith("latest-")]
+    shard_paths = latest_shards or all_parquets
     if not shard_paths:
-        raise RuntimeError(f"No latest-*.parquet files found at {tree_url}")
+        raise RuntimeError(f"No .parquet files found at {tree_url}")
 
-    dfs: list[pd.DataFrame] = []
+    rows: list[dict[str, Any]] = []
+    columns: list[str] = []
     loaded_urls: list[str] = []
     for sp in shard_paths:
         shard_url = f"https://huggingface.co/datasets/{hf_repo_id}/resolve/main/{sp}"
         s_resp = session.get(shard_url, timeout=60)
         s_resp.raise_for_status()
-        dfs.append(pd.read_parquet(io.BytesIO(s_resp.content)))
+        tbl = pq.read_table(io.BytesIO(s_resp.content))
+        for col in tbl.column_names:
+            if col not in columns:
+                columns.append(col)
+        rows.extend(tbl.to_pylist())
         loaded_urls.append(shard_url)
 
-    return pd.concat(dfs, ignore_index=True), loaded_urls
+    return rows, columns, loaded_urls
 
 
 def fetch_arena_models(
@@ -726,39 +734,48 @@ def fetch_arena_models(
         f"https://huggingface.co/datasets/{hf_repo_id}/resolve/main/{variant}/latest-00000-of-00001.parquet"
     )
 
-    df, loaded_urls = download_arena_parquet_df(session, url, hf_repo_id, variant)
-    if df.empty:
+    rows, columns, loaded_urls = download_arena_parquet_rows(session, url, hf_repo_id, variant)
+    if not rows:
         raise RuntimeError("Arena Parquet dataset is empty.")
 
-    columns = list(df.columns)
     name_col = detect_column(columns, ARENA_NAME_CANDIDATE_COLS, "model name")
     score_col = detect_column(columns, ARENA_SCORE_CANDIDATE_COLS, "score")
 
-    if "category" in df.columns:
-        df = df[df["category"] == category].copy()
-    if df.empty:
+    if "category" in columns:
+        rows = [r for r in rows if r.get("category") == category]
+    if not rows:
         raise RuntimeError(f"Arena Parquet contains 0 rows for category == '{category}'.")
 
     publish_date: str | None = None
-    if "leaderboard_publish_date" in df.columns:
+    if "leaderboard_publish_date" in columns:
         dates = [
             d
-            for d in (normalize_date_str(v) for v in df["leaderboard_publish_date"].dropna().unique())
+            for d in (normalize_date_str(r.get("leaderboard_publish_date")) for r in rows)
             if d
         ]
         if dates:
             publish_date = max(dates)
 
-    has_rank = "rank" in df.columns
-    if has_rank:
-        df = df.sort_values(by=["rank", score_col], ascending=[True, False], na_position="last")
-    else:
-        df = df.sort_values(by=[score_col], ascending=[False], na_position="last")
+    has_rank = "rank" in columns
+
+    def row_sort_key(row: dict[str, Any]) -> tuple[Any, ...]:
+        sc = to_float(row.get(score_col))
+        if has_rank:
+            rk = to_int(row.get("rank"))
+            return (
+                1 if rk is None else 0,
+                rk if rk is not None else 0,
+                1 if sc is None else 0,
+                -(sc if sc is not None else 0.0),
+            )
+        return (1 if sc is None else 0, -(sc if sc is not None else 0.0))
+
+    rows.sort(key=row_sort_key)
 
     tier_cfg = config.get("reasoning_tiers", {})
     records: list[dict[str, Any]] = []
     seen_names: set[str] = set()
-    for idx, row in enumerate(df.to_dict(orient="records"), start=1):
+    for idx, row in enumerate(rows, start=1):
         model_name = str(row.get(name_col) or "").strip()
         if not model_name or model_name in seen_names:
             continue

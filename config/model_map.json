@@ -175,11 +175,11 @@
       "\\bkimi k[23]\\b",
       "\\bnemotron\\b",
       "\\bminicpm\\b",
-      "\\blfm\\d\\b",
+      "\\blfm\\d+\\b",
       "\\bk2 horizon\\b",
       "\\bquasar\\b",
       "\\bjoyai\\b",
-      "\\bling[-\\s]\\d\\b"
+      "\\bling[-\\s]\\d+\\b"
     ],
     "reasoning_name_keywords": [
       "reasoning",
