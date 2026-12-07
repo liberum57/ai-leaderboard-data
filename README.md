@@ -1,6 +1,6 @@
 # AI Leaderboard Data
 
-基于 GitHub Actions 的极简纯净开源数据底座：每天北京时间早上 `09:23`（UTC `01:23`，错开整点高峰）自动拉取 **Artificial Analysis 官方免费 API** 与 **Arena 官方 Hugging Face Parquet 数据集**，清洗对齐去重后输出唯一一份零冗余静态 JSON 文件 [`data/leaderboard.json`](data/leaderboard.json)（仅含 `meta` 与 `models`），供任何外部前端或应用自由读取、筛选与建榜。
+基于 GitHub Actions 的极简纯净开源数据底座：每天北京时间 `06:17`（UTC `22:17`）与 `18:37`（UTC `10:37`）双低峰自动拉取 **Artificial Analysis 官方免费 API** 与 **Arena 官方 Hugging Face Parquet 数据集**，清洗对齐去重后输出唯一一份零冗余静态 JSON 文件 [`data/leaderboard.json`](data/leaderboard.json)（仅含 `meta` 与 `models`），供任何外部前端或应用自由读取、筛选与建榜。
 
 ## 前端直连数据地址
 
@@ -59,7 +59,7 @@ const bySpeed = models
 ```text
 .
 ├── .github/workflows/
-│   ├── update-leaderboard.yml                # 每日北京时间 09:23 自动拉取、提交、刷新 CDN 与故障 Issue 告警
+│   ├── update-leaderboard.yml                # 每日北京时间 06:17 / 18:37 双低峰自动拉取、提交、刷新 CDN 与故障 Issue 告警
 │   └── ci-tests.yml                          # 代码/配置变更时自动跑离线单元测试
 ├── config/model_map.json                     # 模型对齐映射、推理档位合并与标签规则
 ├── data/leaderboard.json                     # 极简静态排行榜 JSON（meta + models）
@@ -96,7 +96,7 @@ python scripts/fetch_leaderboard.py --simulate-arena-fail --dry-run
 
 1. 打开仓库 **Settings** → **Secrets and variables** → **Actions**。
 2. 点击 **New repository secret**，添加 `AA_API_KEY`（你的 Artificial Analysis API Key）。
-3. 进入 **Actions** → **Update AI Leaderboard Data** → 点击 **Run workflow** 可随时手动触发；日常每天北京时间 `09:23`（`cron: '23 1 * * *'`，UTC `01:23`）自动运行并在推送后秒级刷新 jsDelivr CDN 缓存。
+3. 进入 **Actions** → **Update AI Leaderboard Data** → 点击 **Run workflow** 可随时手动触发；日常每天北京时间 `06:17`（`cron: '17 22 * * *'`，UTC `22:17`）与 `18:37`（`cron: '37 10 * * *'`，UTC `10:37`）双低峰自动运行并在推送后秒级刷新 jsDelivr CDN 缓存。
 
 ## 双轨独立容错与自动告警机制
 

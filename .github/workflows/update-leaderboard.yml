@@ -2,8 +2,9 @@ name: Update AI Leaderboard Data
 
 on:
   schedule:
-    # 每天 UTC 01:23（北京时间 09:23）自动触发，避开 UTC 00:00 整点拥堵
-    - cron: '23 1 * * *'
+    # 每天北京时间 06:17（UTC 22:17）与 18:37（UTC 10:37）双低峰自动触发，避开 UTC 00:00-05:00 全球队列拥堵并互为兜底
+    - cron: '17 22 * * *'
+    - cron: '37 10 * * *'
   workflow_dispatch:
 
 permissions:
