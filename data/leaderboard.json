@@ -1,14 +1,14 @@
 {
   "meta": {
     "schema_version": "2.0.0",
-    "updated_at_utc": "2026-12-06T07:23:46Z",
+    "updated_at_utc": "2026-12-07T23:59:18Z",
     "total_models_count": 95,
     "matched_arena_count": 51,
     "match_rate_pct": 53.7,
     "tag_counts": {
       "chinese": 29,
       "open_weights": 47,
-      "reasoning": 47,
+      "reasoning": 48,
       "new": 22,
       "divergent": 17,
       "has_arena": 51,
@@ -223,7 +223,7 @@
     ],
     "unmatched_top_models": [
       "Muse Wonder Full (Max) (muse-wonder-full)",
-      "MiniMax-M4 (minimax-m4)",
+      "MiniMax-M4 (Max) (minimax-m4)",
       "Qwen4 Max (qwen4-max)",
       "GLM-5.4 (Max) (glm-5-4)",
       "Step 5 (step-5)",
@@ -236,10 +236,10 @@
     "sources": {
       "aa": {
         "status": "ok",
-        "snapshot_date": "2026-12-06",
+        "snapshot_date": "2026-12-07",
         "error": null,
-        "raw_total_count": 778,
-        "scored_raw_count": 167,
+        "raw_total_count": 780,
+        "scored_raw_count": 169,
         "intelligence_index_version": 5
       },
       "arena": {
@@ -298,10 +298,10 @@
         "cache_write_per_1m": 10.0
       },
       "performance": {
-        "output_tokens_per_second": 110.0,
-        "time_to_first_token_seconds": 218.89,
-        "time_to_first_answer_token_seconds": 218.89,
-        "speed_rank": 40
+        "output_tokens_per_second": 111.0,
+        "time_to_first_token_seconds": 224.15,
+        "time_to_first_answer_token_seconds": 224.15,
+        "speed_rank": 43
       },
       "arena": {
         "model_name": "Claude Fable 5.2 (Max)",
@@ -372,10 +372,10 @@
         "cache_write_per_1m": 3.0
       },
       "performance": {
-        "output_tokens_per_second": 89.0,
-        "time_to_first_token_seconds": 64.28,
-        "time_to_first_answer_token_seconds": 64.28,
-        "speed_rank": 55
+        "output_tokens_per_second": 91.0,
+        "time_to_first_token_seconds": 59.52,
+        "time_to_first_answer_token_seconds": 59.52,
+        "speed_rank": 53
       },
       "arena": {
         "model_name": "Gemini 4 Neon (High)",
@@ -445,9 +445,9 @@
         "cache_write_per_1m": 10.0
       },
       "performance": {
-        "output_tokens_per_second": 38.0,
-        "time_to_first_token_seconds": 205.74,
-        "time_to_first_answer_token_seconds": 205.74,
+        "output_tokens_per_second": 40.0,
+        "time_to_first_token_seconds": 210.68,
+        "time_to_first_answer_token_seconds": 210.68,
         "speed_rank": 74
       },
       "arena": {
@@ -519,10 +519,10 @@
         "cache_write_per_1m": 4.0
       },
       "performance": {
-        "output_tokens_per_second": 55.0,
-        "time_to_first_token_seconds": 84.21,
-        "time_to_first_answer_token_seconds": 84.21,
-        "speed_rank": 70
+        "output_tokens_per_second": 58.0,
+        "time_to_first_token_seconds": 77.14,
+        "time_to_first_answer_token_seconds": 77.14,
+        "speed_rank": 69
       },
       "arena": {
         "model_name": "Gemini 4 Carbon (High)",
@@ -591,10 +591,10 @@
         "cache_write_per_1m": 5.0
       },
       "performance": {
-        "output_tokens_per_second": 116.0,
-        "time_to_first_token_seconds": 337.27,
-        "time_to_first_answer_token_seconds": 337.27,
-        "speed_rank": 37
+        "output_tokens_per_second": 117.0,
+        "time_to_first_token_seconds": 311.12,
+        "time_to_first_answer_token_seconds": 311.12,
+        "speed_rank": 38
       },
       "arena": {
         "model_name": "Claude Opus 5.5 (High)",
@@ -665,9 +665,9 @@
         "cache_write_per_1m": 12.5
       },
       "performance": {
-        "output_tokens_per_second": 44.0,
-        "time_to_first_token_seconds": 162.97,
-        "time_to_first_answer_token_seconds": 162.97,
+        "output_tokens_per_second": 47.0,
+        "time_to_first_token_seconds": 166.62,
+        "time_to_first_answer_token_seconds": 166.62,
         "speed_rank": 73
       },
       "arena": {
@@ -739,10 +739,10 @@
         "cache_write_per_1m": 2.5
       },
       "performance": {
-        "output_tokens_per_second": 58.0,
-        "time_to_first_token_seconds": 120.9,
-        "time_to_first_answer_token_seconds": 120.9,
-        "speed_rank": 67
+        "output_tokens_per_second": 61.0,
+        "time_to_first_token_seconds": 118.69,
+        "time_to_first_answer_token_seconds": 118.69,
+        "speed_rank": 66
       },
       "arena": {
         "model_name": "GPT-6.2 Sol (Max)",
@@ -813,9 +813,9 @@
         "cache_write_per_1m": 2.5
       },
       "performance": {
-        "output_tokens_per_second": 48.0,
-        "time_to_first_token_seconds": 160.98,
-        "time_to_first_answer_token_seconds": 160.98,
+        "output_tokens_per_second": 52.0,
+        "time_to_first_token_seconds": 158.0,
+        "time_to_first_answer_token_seconds": 158.0,
         "speed_rank": 72
       },
       "arena": {
@@ -888,9 +888,9 @@
       },
       "performance": {
         "output_tokens_per_second": 142.0,
-        "time_to_first_token_seconds": 242.96,
-        "time_to_first_answer_token_seconds": 242.96,
-        "speed_rank": 27
+        "time_to_first_token_seconds": 254.47,
+        "time_to_first_answer_token_seconds": 254.47,
+        "speed_rank": 26
       },
       "arena": {
         "model_name": "Claude Sonnet 5.5 (xHigh)",
@@ -961,9 +961,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 165.0,
-        "time_to_first_token_seconds": 43.29,
-        "time_to_first_answer_token_seconds": 43.29,
+        "output_tokens_per_second": 170.0,
+        "time_to_first_token_seconds": 43.92,
+        "time_to_first_answer_token_seconds": 43.92,
         "speed_rank": 20
       },
       "arena": {
@@ -1034,10 +1034,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 75.0,
-        "time_to_first_token_seconds": 42.88,
-        "time_to_first_answer_token_seconds": 42.88,
-        "speed_rank": 62
+        "output_tokens_per_second": 68.0,
+        "time_to_first_token_seconds": 45.3,
+        "time_to_first_answer_token_seconds": 45.3,
+        "speed_rank": 64
       },
       "arena": {
         "model_name": "Gemini 4 Argon (High)",
@@ -1105,10 +1105,10 @@
         "cache_write_per_1m": 1.25
       },
       "performance": {
-        "output_tokens_per_second": 54.0,
-        "time_to_first_token_seconds": 232.26,
-        "time_to_first_answer_token_seconds": 232.26,
-        "speed_rank": 71
+        "output_tokens_per_second": 60.0,
+        "time_to_first_token_seconds": 208.32,
+        "time_to_first_answer_token_seconds": 208.32,
+        "speed_rank": 67
       },
       "arena": {
         "model_name": "GPT-6.1 Terra (Max)",
@@ -1181,8 +1181,8 @@
       },
       "performance": {
         "output_tokens_per_second": 82.0,
-        "time_to_first_token_seconds": 51.04,
-        "time_to_first_answer_token_seconds": 51.04,
+        "time_to_first_token_seconds": 53.88,
+        "time_to_first_answer_token_seconds": 53.88,
         "speed_rank": 61
       },
       "arena": {
@@ -1313,10 +1313,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 31.0,
-        "time_to_first_token_seconds": 4.47,
-        "time_to_first_answer_token_seconds": 168.86,
-        "speed_rank": 78
+        "output_tokens_per_second": 33.0,
+        "time_to_first_token_seconds": 4.91,
+        "time_to_first_answer_token_seconds": 162.48,
+        "speed_rank": 77
       },
       "arena": {
         "model_name": "Kimi K3.1 Pro (Max)",
@@ -1360,10 +1360,10 @@
       "id": "minimax-m4",
       "aa_id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
       "aa_slug": "minimax-m4",
-      "name": "MiniMax-M4",
-      "raw_name": "MiniMax-M4",
+      "name": "MiniMax-M4 (Max)",
+      "raw_name": "MiniMax-M4 (Max)",
       "base_name": "MiniMax-M4",
-      "effort_tier": null,
+      "effort_tier": "Max",
       "creator": "MiniMax",
       "creator_id": "a31a9071-6144-4dbb-92dc-2e02d653ecea",
       "creator_color": "#EB3568",
@@ -1381,18 +1381,20 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 150.0,
-        "time_to_first_token_seconds": 1.11,
-        "time_to_first_answer_token_seconds": 63.32,
-        "speed_rank": 25
+        "output_tokens_per_second": 136.0,
+        "time_to_first_token_seconds": 1.25,
+        "time_to_first_answer_token_seconds": 70.02,
+        "speed_rank": 31
       },
       "arena": null,
       "merged_variants_count": 1,
-      "available_tiers": [],
+      "available_tiers": [
+        "Max"
+      ],
       "tags": {
         "is_chinese": true,
         "is_open_weights": true,
-        "is_reasoning": false,
+        "is_reasoning": true,
         "is_new": true,
         "is_divergent": false
       },
@@ -1438,10 +1440,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 84.0,
-        "time_to_first_token_seconds": 28.06,
-        "time_to_first_answer_token_seconds": 28.06,
-        "speed_rank": 58
+        "output_tokens_per_second": 83.0,
+        "time_to_first_token_seconds": 29.09,
+        "time_to_first_answer_token_seconds": 29.09,
+        "speed_rank": 59
       },
       "arena": {
         "model_name": "Muse Wonder (Max)",
@@ -1509,10 +1511,10 @@
         "cache_write_per_1m": 6.25
       },
       "performance": {
-        "output_tokens_per_second": 75.0,
-        "time_to_first_token_seconds": 41.38,
-        "time_to_first_answer_token_seconds": 41.38,
-        "speed_rank": 63
+        "output_tokens_per_second": 77.0,
+        "time_to_first_token_seconds": 54.64,
+        "time_to_first_answer_token_seconds": 54.64,
+        "speed_rank": 62
       },
       "arena": {
         "model_name": "Claude Opus 5 (Max)",
@@ -1579,10 +1581,10 @@
         "cache_write_per_1m": 2.5
       },
       "performance": {
-        "output_tokens_per_second": 118.0,
-        "time_to_first_token_seconds": 41.63,
-        "time_to_first_answer_token_seconds": 41.63,
-        "speed_rank": 35
+        "output_tokens_per_second": 119.0,
+        "time_to_first_token_seconds": 41.69,
+        "time_to_first_answer_token_seconds": 41.69,
+        "speed_rank": 36
       },
       "arena": {
         "model_name": "GPT-6 Sol (Max)",
@@ -1650,9 +1652,9 @@
       },
       "performance": {
         "output_tokens_per_second": 93.0,
-        "time_to_first_token_seconds": 3.46,
-        "time_to_first_answer_token_seconds": 60.14,
-        "speed_rank": 50
+        "time_to_first_token_seconds": 3.78,
+        "time_to_first_answer_token_seconds": 65.44,
+        "speed_rank": 52
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -1706,15 +1708,17 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 101.0,
-        "time_to_first_token_seconds": 2.34,
-        "time_to_first_answer_token_seconds": 30.2,
-        "speed_rank": 46
+        "output_tokens_per_second": 98.0,
+        "time_to_first_token_seconds": 2.46,
+        "time_to_first_answer_token_seconds": 37.46,
+        "speed_rank": 47
       },
       "arena": null,
-      "merged_variants_count": 1,
+      "merged_variants_count": 3,
       "available_tiers": [
-        "Max"
+        "Max",
+        "High",
+        "Low"
       ],
       "tags": {
         "is_chinese": true,
@@ -1765,10 +1769,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 117.0,
-        "time_to_first_token_seconds": 1.98,
-        "time_to_first_answer_token_seconds": 27.86,
-        "speed_rank": 36
+        "output_tokens_per_second": 116.0,
+        "time_to_first_token_seconds": 1.97,
+        "time_to_first_answer_token_seconds": 27.93,
+        "speed_rank": 39
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -1822,10 +1826,10 @@
         "cache_write_per_1m": 1.25
       },
       "performance": {
-        "output_tokens_per_second": 326.0,
-        "time_to_first_token_seconds": 16.45,
-        "time_to_first_answer_token_seconds": 16.45,
-        "speed_rank": 5
+        "output_tokens_per_second": 334.0,
+        "time_to_first_token_seconds": 15.85,
+        "time_to_first_answer_token_seconds": 15.85,
+        "speed_rank": 4
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -1879,10 +1883,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 105.0,
-        "time_to_first_token_seconds": 27.42,
-        "time_to_first_answer_token_seconds": 27.42,
-        "speed_rank": 42
+        "output_tokens_per_second": 109.0,
+        "time_to_first_token_seconds": 30.54,
+        "time_to_first_answer_token_seconds": 30.54,
+        "speed_rank": 44
       },
       "arena": {
         "model_name": "Muse Spark 1.3 (Max)",
@@ -1950,9 +1954,9 @@
       },
       "performance": {
         "output_tokens_per_second": 254.0,
-        "time_to_first_token_seconds": 182.01,
-        "time_to_first_answer_token_seconds": 182.01,
-        "speed_rank": 12
+        "time_to_first_token_seconds": 180.8,
+        "time_to_first_answer_token_seconds": 180.8,
+        "speed_rank": 11
       },
       "arena": {
         "model_name": "Claude Haiku 5.5 (High)",
@@ -2024,9 +2028,9 @@
       },
       "performance": {
         "output_tokens_per_second": 334.0,
-        "time_to_first_token_seconds": 7.35,
-        "time_to_first_answer_token_seconds": 7.35,
-        "speed_rank": 3
+        "time_to_first_token_seconds": 7.8,
+        "time_to_first_answer_token_seconds": 7.8,
+        "speed_rank": 5
       },
       "arena": null,
       "merged_variants_count": 2,
@@ -2083,10 +2087,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 83.0,
-        "time_to_first_token_seconds": 52.94,
-        "time_to_first_answer_token_seconds": 52.94,
-        "speed_rank": 59
+        "output_tokens_per_second": 85.0,
+        "time_to_first_token_seconds": 49.19,
+        "time_to_first_answer_token_seconds": 49.19,
+        "speed_rank": 58
       },
       "arena": {
         "model_name": "Grok 4.7 (xHigh)",
@@ -2155,9 +2159,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 96.0,
-        "time_to_first_token_seconds": 2.67,
-        "time_to_first_answer_token_seconds": 90.45,
+        "output_tokens_per_second": 98.0,
+        "time_to_first_token_seconds": 2.69,
+        "time_to_first_answer_token_seconds": 101.66,
         "speed_rank": 48
       },
       "arena": null,
@@ -2213,9 +2217,9 @@
       },
       "performance": {
         "output_tokens_per_second": 60.0,
-        "time_to_first_token_seconds": 3.62,
-        "time_to_first_answer_token_seconds": 86.52,
-        "speed_rank": 66
+        "time_to_first_token_seconds": 3.92,
+        "time_to_first_answer_token_seconds": 106.01,
+        "speed_rank": 68
       },
       "arena": {
         "model_name": "Qwen3.8-Max",
@@ -2338,8 +2342,8 @@
       },
       "performance": {
         "output_tokens_per_second": 83.0,
-        "time_to_first_token_seconds": 1.65,
-        "time_to_first_answer_token_seconds": 54.51,
+        "time_to_first_token_seconds": 1.54,
+        "time_to_first_answer_token_seconds": 54.36,
         "speed_rank": 60
       },
       "arena": {
@@ -2408,10 +2412,10 @@
         "cache_write_per_1m": 2.5
       },
       "performance": {
-        "output_tokens_per_second": 92.0,
-        "time_to_first_token_seconds": 79.56,
-        "time_to_first_answer_token_seconds": 79.56,
-        "speed_rank": 52
+        "output_tokens_per_second": 97.0,
+        "time_to_first_token_seconds": 70.33,
+        "time_to_first_answer_token_seconds": 70.33,
+        "speed_rank": 49
       },
       "arena": {
         "model_name": "GPT-5.6 Terra (xHigh)",
@@ -2478,10 +2482,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 184.0,
-        "time_to_first_token_seconds": 0.86,
-        "time_to_first_answer_token_seconds": 37.22,
-        "speed_rank": 17
+        "output_tokens_per_second": 202.0,
+        "time_to_first_token_seconds": 0.88,
+        "time_to_first_answer_token_seconds": 33.6,
+        "speed_rank": 15
       },
       "arena": null,
       "merged_variants_count": 3,
@@ -2539,10 +2543,10 @@
         "cache_write_per_1m": 0.75
       },
       "performance": {
-        "output_tokens_per_second": 112.0,
-        "time_to_first_token_seconds": 17.5,
-        "time_to_first_answer_token_seconds": 17.5,
-        "speed_rank": 39
+        "output_tokens_per_second": 113.0,
+        "time_to_first_token_seconds": 13.92,
+        "time_to_first_answer_token_seconds": 13.92,
+        "speed_rank": 42
       },
       "arena": {
         "model_name": "Gemini 3.8 Flash (High)",
@@ -2611,10 +2615,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 75.0,
-        "time_to_first_token_seconds": 24.24,
-        "time_to_first_answer_token_seconds": 24.24,
-        "speed_rank": 64
+        "output_tokens_per_second": 77.0,
+        "time_to_first_token_seconds": 26.05,
+        "time_to_first_answer_token_seconds": 26.05,
+        "speed_rank": 63
       },
       "arena": {
         "model_name": "Grok 4.6 (High)",
@@ -2681,10 +2685,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 114.0,
-        "time_to_first_token_seconds": 1.02,
-        "time_to_first_answer_token_seconds": 36.42,
-        "speed_rank": 38
+        "output_tokens_per_second": 116.0,
+        "time_to_first_token_seconds": 0.98,
+        "time_to_first_answer_token_seconds": 41.14,
+        "speed_rank": 40
       },
       "arena": {
         "model_name": "Inkling 2 Small",
@@ -2749,9 +2753,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 163.0,
-        "time_to_first_token_seconds": 7.1,
-        "time_to_first_answer_token_seconds": 13.41,
+        "output_tokens_per_second": 165.0,
+        "time_to_first_token_seconds": 6.58,
+        "time_to_first_answer_token_seconds": 13.06,
         "speed_rank": 21
       },
       "arena": null,
@@ -2806,10 +2810,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 56.0,
-        "time_to_first_token_seconds": 3.61,
-        "time_to_first_answer_token_seconds": 29.81,
-        "speed_rank": 68
+        "output_tokens_per_second": 55.0,
+        "time_to_first_token_seconds": 4.04,
+        "time_to_first_answer_token_seconds": 46.87,
+        "speed_rank": 71
       },
       "arena": {
         "model_name": "MiMo-V2.6-Pro",
@@ -2931,10 +2935,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 85.0,
-        "time_to_first_token_seconds": 11.19,
-        "time_to_first_answer_token_seconds": 36.06,
-        "speed_rank": 56
+        "output_tokens_per_second": 89.0,
+        "time_to_first_token_seconds": 12.25,
+        "time_to_first_answer_token_seconds": 38.18,
+        "speed_rank": 57
       },
       "arena": {
         "model_name": "Step 5 Preview",
@@ -2999,10 +3003,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 132.0,
-        "time_to_first_token_seconds": 1.49,
-        "time_to_first_answer_token_seconds": 56.97,
-        "speed_rank": 30
+        "output_tokens_per_second": 142.0,
+        "time_to_first_token_seconds": 1.48,
+        "time_to_first_answer_token_seconds": 49.61,
+        "speed_rank": 27
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -3056,10 +3060,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 56.0,
+        "output_tokens_per_second": 57.0,
         "time_to_first_token_seconds": 2.01,
-        "time_to_first_answer_token_seconds": 71.4,
-        "speed_rank": 69
+        "time_to_first_answer_token_seconds": 72.41,
+        "speed_rank": 70
       },
       "arena": {
         "model_name": "GLM-5.3-Flash",
@@ -3126,10 +3130,10 @@
         "cache_write_per_1m": 0.13
       },
       "performance": {
-        "output_tokens_per_second": 149.0,
-        "time_to_first_token_seconds": 50.64,
-        "time_to_first_answer_token_seconds": 50.64,
-        "speed_rank": 26
+        "output_tokens_per_second": 154.0,
+        "time_to_first_token_seconds": 47.19,
+        "time_to_first_answer_token_seconds": 47.19,
+        "speed_rank": 24
       },
       "arena": {
         "model_name": "GPT-6 Luna (Max)",
@@ -3258,10 +3262,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 92.0,
-        "time_to_first_token_seconds": 2.84,
-        "time_to_first_answer_token_seconds": 53.56,
-        "speed_rank": 53
+        "output_tokens_per_second": 97.0,
+        "time_to_first_token_seconds": 2.85,
+        "time_to_first_answer_token_seconds": 48.55,
+        "speed_rank": 50
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -3315,10 +3319,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 36.0,
-        "time_to_first_token_seconds": 4.1,
-        "time_to_first_answer_token_seconds": 25.48,
-        "speed_rank": 75
+        "output_tokens_per_second": 35.0,
+        "time_to_first_token_seconds": 4.19,
+        "time_to_first_answer_token_seconds": 31.43,
+        "speed_rank": 76
       },
       "arena": {
         "model_name": "MiMo-V2.6-Flash",
@@ -3383,10 +3387,10 @@
         "cache_write_per_1m": 0.7
       },
       "performance": {
-        "output_tokens_per_second": 103.0,
-        "time_to_first_token_seconds": 3.82,
-        "time_to_first_answer_token_seconds": 70.57,
-        "speed_rank": 44
+        "output_tokens_per_second": 108.0,
+        "time_to_first_token_seconds": 3.38,
+        "time_to_first_answer_token_seconds": 38.52,
+        "speed_rank": 45
       },
       "arena": {
         "model_name": "Mistral Large 4",
@@ -3454,10 +3458,10 @@
         "cache_write_per_1m": 1.36
       },
       "performance": {
-        "output_tokens_per_second": 104.0,
-        "time_to_first_token_seconds": 5.27,
-        "time_to_first_answer_token_seconds": 41.6,
-        "speed_rank": 43
+        "output_tokens_per_second": 114.0,
+        "time_to_first_token_seconds": 3.25,
+        "time_to_first_answer_token_seconds": 34.82,
+        "speed_rank": 41
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -3511,9 +3515,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 209.0,
-        "time_to_first_token_seconds": 1.19,
-        "time_to_first_answer_token_seconds": 8.15,
+        "output_tokens_per_second": 208.0,
+        "time_to_first_token_seconds": 1.08,
+        "time_to_first_answer_token_seconds": 9.45,
         "speed_rank": 14
       },
       "arena": null,
@@ -3570,9 +3574,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 230.0,
-        "time_to_first_token_seconds": 2.69,
-        "time_to_first_answer_token_seconds": 20.3,
+        "output_tokens_per_second": 216.0,
+        "time_to_first_token_seconds": 2.65,
+        "time_to_first_answer_token_seconds": 21.94,
         "speed_rank": 13
       },
       "arena": null,
@@ -3629,10 +3633,10 @@
         "cache_write_per_1m": 0.25
       },
       "performance": {
-        "output_tokens_per_second": 97.0,
-        "time_to_first_token_seconds": 70.16,
-        "time_to_first_answer_token_seconds": 70.16,
-        "speed_rank": 47
+        "output_tokens_per_second": 107.0,
+        "time_to_first_token_seconds": 57.5,
+        "time_to_first_answer_token_seconds": 57.5,
+        "speed_rank": 46
       },
       "arena": {
         "model_name": "GPT-5.6 Luna (xHigh)",
@@ -3699,10 +3703,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 159.0,
-        "time_to_first_token_seconds": 3.3,
-        "time_to_first_answer_token_seconds": 9.8,
-        "speed_rank": 23
+        "output_tokens_per_second": 165.0,
+        "time_to_first_token_seconds": 3.31,
+        "time_to_first_answer_token_seconds": 9.79,
+        "speed_rank": 22
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -3756,10 +3760,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 154.0,
-        "time_to_first_token_seconds": 4.09,
-        "time_to_first_answer_token_seconds": 26.01,
-        "speed_rank": 24
+        "output_tokens_per_second": 153.0,
+        "time_to_first_token_seconds": 4.07,
+        "time_to_first_answer_token_seconds": 27.57,
+        "speed_rank": 25
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -3813,10 +3817,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 85.0,
-        "time_to_first_token_seconds": 2.1,
-        "time_to_first_answer_token_seconds": 56.28,
-        "speed_rank": 57
+        "output_tokens_per_second": 91.0,
+        "time_to_first_token_seconds": 2.09,
+        "time_to_first_answer_token_seconds": 50.18,
+        "speed_rank": 54
       },
       "arena": {
         "model_name": "DeepSeek-V4-Pro (High, 20260813)",
@@ -3942,9 +3946,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 127.0,
-        "time_to_first_token_seconds": 4.05,
-        "time_to_first_answer_token_seconds": 36.16,
+        "output_tokens_per_second": 133.0,
+        "time_to_first_token_seconds": 3.81,
+        "time_to_first_answer_token_seconds": 38.36,
         "speed_rank": 32
       },
       "arena": null,
@@ -4001,9 +4005,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 65.0,
-        "time_to_first_token_seconds": 5.02,
-        "time_to_first_answer_token_seconds": 82.48,
+        "output_tokens_per_second": 66.0,
+        "time_to_first_token_seconds": 5.12,
+        "time_to_first_answer_token_seconds": 92.65,
         "speed_rank": 65
       },
       "arena": {
@@ -4075,8 +4079,8 @@
       },
       "performance": {
         "output_tokens_per_second": 172.0,
-        "time_to_first_token_seconds": 1.98,
-        "time_to_first_answer_token_seconds": 23.86,
+        "time_to_first_token_seconds": 1.93,
+        "time_to_first_answer_token_seconds": 36.29,
         "speed_rank": 19
       },
       "arena": {
@@ -4199,10 +4203,10 @@
         "cache_write_per_1m": 0.38
       },
       "performance": {
-        "output_tokens_per_second": 103.0,
-        "time_to_first_token_seconds": 1.73,
-        "time_to_first_answer_token_seconds": 66.48,
-        "speed_rank": 45
+        "output_tokens_per_second": 118.0,
+        "time_to_first_token_seconds": 1.54,
+        "time_to_first_answer_token_seconds": 59.95,
+        "speed_rank": 37
       },
       "arena": {
         "model_name": "MiniMax-M3",
@@ -4324,9 +4328,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 344.0,
-        "time_to_first_token_seconds": 0.69,
-        "time_to_first_answer_token_seconds": 5.87,
+        "output_tokens_per_second": 369.0,
+        "time_to_first_token_seconds": 0.68,
+        "time_to_first_answer_token_seconds": 4.87,
         "speed_rank": 1
       },
       "arena": {
@@ -4392,9 +4396,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 304.0,
-        "time_to_first_token_seconds": 3.6,
-        "time_to_first_answer_token_seconds": 12.03,
+        "output_tokens_per_second": 280.0,
+        "time_to_first_token_seconds": 9.29,
+        "time_to_first_answer_token_seconds": 21.69,
         "speed_rank": 9
       },
       "arena": null,
@@ -4449,10 +4453,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 36.0,
-        "time_to_first_token_seconds": 4.8,
-        "time_to_first_answer_token_seconds": 6.79,
-        "speed_rank": 76
+        "output_tokens_per_second": 38.0,
+        "time_to_first_token_seconds": 4.38,
+        "time_to_first_answer_token_seconds": 7.72,
+        "speed_rank": 75
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -4508,10 +4512,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 316.0,
-        "time_to_first_token_seconds": 0.9,
-        "time_to_first_answer_token_seconds": 8.41,
-        "speed_rank": 7
+        "output_tokens_per_second": 335.0,
+        "time_to_first_token_seconds": 0.89,
+        "time_to_first_answer_token_seconds": 8.71,
+        "speed_rank": 3
       },
       "arena": {
         "model_name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
@@ -4576,10 +4580,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 109.0,
-        "time_to_first_token_seconds": 2.52,
-        "time_to_first_answer_token_seconds": 31.67,
-        "speed_rank": 41
+        "output_tokens_per_second": 130.0,
+        "time_to_first_token_seconds": 2.51,
+        "time_to_first_answer_token_seconds": 29.86,
+        "speed_rank": 33
       },
       "arena": {
         "model_name": "Solar Pro 4",
@@ -4644,9 +4648,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 138.0,
-        "time_to_first_token_seconds": 1.97,
-        "time_to_first_answer_token_seconds": 18.79,
+        "output_tokens_per_second": 142.0,
+        "time_to_first_token_seconds": 2.0,
+        "time_to_first_answer_token_seconds": 18.94,
         "speed_rank": 28
       },
       "arena": null,
@@ -4815,10 +4819,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 93.0,
-        "time_to_first_token_seconds": 1.63,
-        "time_to_first_answer_token_seconds": 17.04,
-        "speed_rank": 51
+        "output_tokens_per_second": 90.0,
+        "time_to_first_token_seconds": 1.83,
+        "time_to_first_answer_token_seconds": 16.9,
+        "speed_rank": 55
       },
       "arena": {
         "model_name": "Inkling",
@@ -4887,9 +4891,9 @@
       },
       "performance": {
         "output_tokens_per_second": 162.0,
-        "time_to_first_token_seconds": 1.34,
-        "time_to_first_answer_token_seconds": 12.38,
-        "speed_rank": 22
+        "time_to_first_token_seconds": 1.33,
+        "time_to_first_answer_token_seconds": 15.36,
+        "speed_rank": 23
       },
       "arena": {
         "model_name": "Inkling-Small",
@@ -4956,10 +4960,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 333.0,
-        "time_to_first_token_seconds": 4.43,
-        "time_to_first_answer_token_seconds": 4.43,
-        "speed_rank": 4
+        "output_tokens_per_second": 336.0,
+        "time_to_first_token_seconds": 4.98,
+        "time_to_first_answer_token_seconds": 4.98,
+        "speed_rank": 2
       },
       "arena": {
         "model_name": "Gemini 3.5 Flash-Lite",
@@ -5024,9 +5028,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 184.0,
-        "time_to_first_token_seconds": 1.09,
-        "time_to_first_answer_token_seconds": 3.49,
+        "output_tokens_per_second": 178.0,
+        "time_to_first_token_seconds": 1.16,
+        "time_to_first_answer_token_seconds": 3.96,
         "speed_rank": 18
       },
       "arena": {
@@ -5208,9 +5212,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 123.0,
-        "time_to_first_token_seconds": 7.09,
-        "time_to_first_answer_token_seconds": 26.61,
+        "output_tokens_per_second": 124.0,
+        "time_to_first_token_seconds": 5.76,
+        "time_to_first_answer_token_seconds": 23.79,
         "speed_rank": 34
       },
       "arena": null,
@@ -5437,9 +5441,9 @@
       },
       "performance": {
         "output_tokens_per_second": 90.0,
-        "time_to_first_token_seconds": 14.44,
-        "time_to_first_answer_token_seconds": 14.44,
-        "speed_rank": 54
+        "time_to_first_token_seconds": 30.51,
+        "time_to_first_answer_token_seconds": 30.51,
+        "speed_rank": 56
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -5495,10 +5499,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 344.0,
-        "time_to_first_token_seconds": 5.11,
-        "time_to_first_answer_token_seconds": 5.11,
-        "speed_rank": 2
+        "output_tokens_per_second": 330.0,
+        "time_to_first_token_seconds": 10.08,
+        "time_to_first_answer_token_seconds": 10.08,
+        "speed_rank": 6
       },
       "arena": {
         "model_name": "Gemini 3.1 Flash-Lite Preview",
@@ -5564,9 +5568,9 @@
       },
       "performance": {
         "output_tokens_per_second": 96.0,
-        "time_to_first_token_seconds": 1.28,
-        "time_to_first_answer_token_seconds": 13.96,
-        "speed_rank": 49
+        "time_to_first_token_seconds": 1.34,
+        "time_to_first_answer_token_seconds": 20.42,
+        "speed_rank": 51
       },
       "arena": {
         "model_name": "Muse Glimmer",
@@ -5633,10 +5637,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 274.0,
-        "time_to_first_token_seconds": 0.82,
-        "time_to_first_answer_token_seconds": 9.22,
-        "speed_rank": 10
+        "output_tokens_per_second": 241.0,
+        "time_to_first_token_seconds": 0.8,
+        "time_to_first_answer_token_seconds": 12.09,
+        "speed_rank": 12
       },
       "arena": {
         "model_name": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4)",
@@ -5701,10 +5705,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 185.0,
-        "time_to_first_token_seconds": 0.88,
-        "time_to_first_answer_token_seconds": 10.9,
-        "speed_rank": 16
+        "output_tokens_per_second": 179.0,
+        "time_to_first_token_seconds": 0.97,
+        "time_to_first_answer_token_seconds": 14.32,
+        "speed_rank": 17
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -5758,10 +5762,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 311.0,
-        "time_to_first_token_seconds": 0.54,
-        "time_to_first_answer_token_seconds": 8.65,
-        "speed_rank": 8
+        "output_tokens_per_second": 329.0,
+        "time_to_first_token_seconds": 0.52,
+        "time_to_first_answer_token_seconds": 8.01,
+        "speed_rank": 7
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -5815,10 +5819,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 130.0,
-        "time_to_first_token_seconds": 10.12,
-        "time_to_first_answer_token_seconds": 28.05,
-        "speed_rank": 31
+        "output_tokens_per_second": 140.0,
+        "time_to_first_token_seconds": 8.8,
+        "time_to_first_answer_token_seconds": 25.73,
+        "speed_rank": 30
       },
       "arena": {
         "model_name": "Mistral Medium 3.5",
@@ -5942,10 +5946,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 36.0,
-        "time_to_first_token_seconds": 0.95,
-        "time_to_first_answer_token_seconds": 23.15,
-        "speed_rank": 77
+        "output_tokens_per_second": 30.0,
+        "time_to_first_token_seconds": 0.94,
+        "time_to_first_answer_token_seconds": 24.48,
+        "speed_rank": 78
       },
       "arena": {
         "model_name": "Gemma 4 31B",
@@ -6012,10 +6016,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 125.0,
-        "time_to_first_token_seconds": 1.16,
-        "time_to_first_answer_token_seconds": 17.12,
-        "speed_rank": 33
+        "output_tokens_per_second": 123.0,
+        "time_to_first_token_seconds": 0.95,
+        "time_to_first_answer_token_seconds": 18.63,
+        "speed_rank": 35
       },
       "arena": {
         "model_name": "Gemma 4 26B A4B",
@@ -6082,10 +6086,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 196.0,
-        "time_to_first_token_seconds": 1.18,
-        "time_to_first_answer_token_seconds": 9.67,
-        "speed_rank": 15
+        "output_tokens_per_second": 200.0,
+        "time_to_first_token_seconds": 1.12,
+        "time_to_first_answer_token_seconds": 14.82,
+        "speed_rank": 16
       },
       "arena": {
         "model_name": "gpt-oss-120b",
@@ -6152,9 +6156,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 135.0,
-        "time_to_first_token_seconds": 2.04,
-        "time_to_first_answer_token_seconds": 23.64,
+        "output_tokens_per_second": 141.0,
+        "time_to_first_token_seconds": 1.78,
+        "time_to_first_answer_token_seconds": 11.0,
         "speed_rank": 29
       },
       "arena": null,
@@ -6268,10 +6272,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 259.0,
-        "time_to_first_token_seconds": 0.62,
-        "time_to_first_answer_token_seconds": 2.7,
-        "speed_rank": 11
+        "output_tokens_per_second": 274.0,
+        "time_to_first_token_seconds": 0.57,
+        "time_to_first_answer_token_seconds": 2.82,
+        "speed_rank": 10
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -6325,10 +6329,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 317.0,
-        "time_to_first_token_seconds": 0.81,
-        "time_to_first_answer_token_seconds": 6.13,
-        "speed_rank": 6
+        "output_tokens_per_second": 321.0,
+        "time_to_first_token_seconds": 0.75,
+        "time_to_first_answer_token_seconds": 6.53,
+        "speed_rank": 8
       },
       "arena": null,
       "merged_variants_count": 1,
