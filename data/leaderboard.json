@@ -1,30 +1,30 @@
 {
   "meta": {
     "schema_version": "2.0.0",
-    "updated_at_utc": "2026-12-11T11:34:46Z",
-    "total_models_count": 98,
+    "updated_at_utc": "2026-12-12T03:39:12Z",
+    "total_models_count": 101,
     "matched_arena_count": 51,
-    "match_rate_pct": 52.0,
+    "match_rate_pct": 50.5,
     "tag_counts": {
       "chinese": 30,
       "open_weights": 48,
-      "reasoning": 49,
-      "new": 22,
+      "reasoning": 50,
+      "new": 24,
       "divergent": 17,
       "has_arena": 51,
-      "has_speed": 81,
-      "has_value": 77
+      "has_speed": 82,
+      "has_value": 79
     },
     "creators": [
       {
-        "name": "Google",
-        "color": "#34A853",
-        "is_chinese": false,
-        "model_count": 10
-      },
-      {
         "name": "OpenAI",
         "color": "#1f1f1f",
+        "is_chinese": false,
+        "model_count": 12
+      },
+      {
+        "name": "Google",
+        "color": "#34A853",
         "is_chinese": false,
         "model_count": 10
       },
@@ -119,6 +119,12 @@
         "model_count": 2
       },
       {
+        "name": "Reflection",
+        "color": "#195428",
+        "is_chinese": false,
+        "model_count": 2
+      },
+      {
         "name": "SpaceXAI",
         "color": "#736cd3",
         "is_chinese": false,
@@ -203,12 +209,6 @@
         "model_count": 1
       },
       {
-        "name": "Reflection",
-        "color": "#195428",
-        "is_chinese": false,
-        "model_count": 1
-      },
-      {
         "name": "Sapiens AI",
         "color": "#1521a9",
         "is_chinese": false,
@@ -222,6 +222,8 @@
       }
     ],
     "unmatched_top_models": [
+      "GPT-6.3 Astra (Max) (gpt-6-3-astra)",
+      "GPT-6.3 Astra (Persistent) (gpt-6-3-astra-persistent)",
       "Muse Wonder Full (Max) (muse-wonder-full)",
       "MiniMax-M4 (Max) (minimax-m4)",
       "Qwen4 Max (qwen4-max)",
@@ -237,10 +239,10 @@
     "sources": {
       "aa": {
         "status": "ok",
-        "snapshot_date": "2026-12-11",
+        "snapshot_date": "2026-12-12",
         "error": null,
-        "raw_total_count": 792,
-        "scored_raw_count": 179,
+        "raw_total_count": 799,
+        "scored_raw_count": 186,
         "intelligence_index_version": 5
       },
       "arena": {
@@ -299,10 +301,10 @@
         "cache_write_per_1m": 10.0
       },
       "performance": {
-        "output_tokens_per_second": 109.0,
-        "time_to_first_token_seconds": 241.84,
-        "time_to_first_answer_token_seconds": 241.84,
-        "speed_rank": 44
+        "output_tokens_per_second": 108.0,
+        "time_to_first_token_seconds": 240.25,
+        "time_to_first_answer_token_seconds": 240.25,
+        "speed_rank": 42
       },
       "arena": {
         "model_name": "Claude Fable 5.2 (Max)",
@@ -349,6 +351,126 @@
       }
     },
     {
+      "id": "gpt-6-3-astra",
+      "aa_id": "1bb40beb-8574-4b7a-94ed-501ebca201d2",
+      "aa_slug": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra (Max)",
+      "raw_name": "GPT-6.3 Astra (Max)",
+      "base_name": "GPT-6.3 Astra",
+      "effort_tier": "Max",
+      "creator": "OpenAI",
+      "creator_id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+      "creator_color": "#1f1f1f",
+      "release_date": "2026-12-11",
+      "aa": {
+        "intelligence_index": 64.0,
+        "index_total_cost_usd": 5799.8,
+        "rank": 2
+      },
+      "pricing": {
+        "input_per_1m": 8.0,
+        "output_per_1m": 40.0,
+        "blended_3to1_per_1m": 16.0,
+        "cache_hit_per_1m": 0.4,
+        "cache_write_per_1m": 10.0
+      },
+      "performance": {
+        "output_tokens_per_second": 64.0,
+        "time_to_first_token_seconds": 103.19,
+        "time_to_first_answer_token_seconds": 103.19,
+        "speed_rank": 70
+      },
+      "arena": null,
+      "merged_variants_count": 5,
+      "available_tiers": [
+        "Max",
+        "xHigh",
+        "High",
+        "Medium",
+        "Low"
+      ],
+      "tags": {
+        "is_chinese": false,
+        "is_open_weights": false,
+        "is_reasoning": true,
+        "is_new": true,
+        "is_divergent": false
+      },
+      "comparison": {
+        "aa_rank": 2,
+        "arena_rank": null,
+        "rank_gap": null,
+        "abs_rank_gap": null,
+        "aa_cohort_rank": null,
+        "arena_cohort_rank": null,
+        "cohort_rank_gap": null,
+        "abs_cohort_rank_gap": null
+      },
+      "metrics": {
+        "value_score": 37.5,
+        "value_score_raw": 28.97,
+        "value_rank": 37,
+        "intelligence_per_dollar": 4.0
+      }
+    },
+    {
+      "id": "gpt-6-3-astra-persistent",
+      "aa_id": "3fcc54ac-145a-4c15-8d8b-59728c07c526",
+      "aa_slug": "gpt-6-3-astra-persistent",
+      "name": "GPT-6.3 Astra (Persistent)",
+      "raw_name": "GPT-6.3 Astra (Persistent)",
+      "base_name": "GPT-6.3 Astra (Persistent)",
+      "effort_tier": null,
+      "creator": "OpenAI",
+      "creator_id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+      "creator_color": "#1f1f1f",
+      "release_date": "2026-12-11",
+      "aa": {
+        "intelligence_index": 63.0,
+        "index_total_cost_usd": 15263.63,
+        "rank": 3
+      },
+      "pricing": {
+        "input_per_1m": 8.0,
+        "output_per_1m": 40.0,
+        "blended_3to1_per_1m": 16.0,
+        "cache_hit_per_1m": 0.4,
+        "cache_write_per_1m": 10.0
+      },
+      "performance": {
+        "output_tokens_per_second": null,
+        "time_to_first_token_seconds": null,
+        "time_to_first_answer_token_seconds": null,
+        "speed_rank": null
+      },
+      "arena": null,
+      "merged_variants_count": 1,
+      "available_tiers": [],
+      "tags": {
+        "is_chinese": false,
+        "is_open_weights": false,
+        "is_reasoning": false,
+        "is_new": true,
+        "is_divergent": false
+      },
+      "comparison": {
+        "aa_rank": 3,
+        "arena_rank": null,
+        "rank_gap": null,
+        "abs_rank_gap": null,
+        "aa_cohort_rank": null,
+        "arena_cohort_rank": null,
+        "cohort_rank_gap": null,
+        "abs_cohort_rank_gap": null
+      },
+      "metrics": {
+        "value_score": 37.0,
+        "value_score_raw": 28.51,
+        "value_rank": 39,
+        "intelligence_per_dollar": 3.94
+      }
+    },
+    {
       "id": "gemini-4-neon",
       "aa_id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
       "aa_slug": "gemini-4-neon",
@@ -363,7 +485,7 @@
       "aa": {
         "intelligence_index": 62.0,
         "index_total_cost_usd": 7787.91,
-        "rank": 2
+        "rank": 4
       },
       "pricing": {
         "input_per_1m": 3.0,
@@ -373,10 +495,10 @@
         "cache_write_per_1m": 3.0
       },
       "performance": {
-        "output_tokens_per_second": 107.0,
-        "time_to_first_token_seconds": 53.86,
-        "time_to_first_answer_token_seconds": 53.86,
-        "speed_rank": 45
+        "output_tokens_per_second": 113.0,
+        "time_to_first_token_seconds": 53.16,
+        "time_to_first_answer_token_seconds": 53.16,
+        "speed_rank": 40
       },
       "arena": {
         "model_name": "Gemini 4 Neon (High)",
@@ -405,9 +527,9 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 2,
+        "aa_rank": 4,
         "arena_rank": 3,
-        "rank_gap": -1,
+        "rank_gap": 1,
         "abs_rank_gap": 1,
         "aa_cohort_rank": 2,
         "arena_cohort_rank": 3,
@@ -436,7 +558,7 @@
       "aa": {
         "intelligence_index": 62.0,
         "index_total_cost_usd": 4530.46,
-        "rank": 3
+        "rank": 5
       },
       "pricing": {
         "input_per_1m": 8.0,
@@ -447,9 +569,9 @@
       },
       "performance": {
         "output_tokens_per_second": 38.0,
-        "time_to_first_token_seconds": 200.65,
-        "time_to_first_answer_token_seconds": 200.65,
-        "speed_rank": 78
+        "time_to_first_token_seconds": 218.03,
+        "time_to_first_answer_token_seconds": 218.03,
+        "speed_rank": 79
       },
       "arena": {
         "model_name": "GPT-6.2 Astra (Max)",
@@ -479,10 +601,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 3,
+        "aa_rank": 5,
         "arena_rank": 57,
-        "rank_gap": -54,
-        "abs_rank_gap": 54,
+        "rank_gap": -52,
+        "abs_rank_gap": 52,
         "aa_cohort_rank": 3,
         "arena_cohort_rank": 22,
         "cohort_rank_gap": -19,
@@ -491,7 +613,7 @@
       "metrics": {
         "value_score": 36.4,
         "value_score_raw": 28.06,
-        "value_rank": 38,
+        "value_rank": 40,
         "intelligence_per_dollar": 3.88
       }
     },
@@ -510,7 +632,7 @@
       "aa": {
         "intelligence_index": 60.0,
         "index_total_cost_usd": 8239.69,
-        "rank": 4
+        "rank": 6
       },
       "pricing": {
         "input_per_1m": 4.0,
@@ -520,10 +642,10 @@
         "cache_write_per_1m": 4.0
       },
       "performance": {
-        "output_tokens_per_second": 80.0,
-        "time_to_first_token_seconds": 68.23,
-        "time_to_first_answer_token_seconds": 68.23,
-        "speed_rank": 64
+        "output_tokens_per_second": 81.0,
+        "time_to_first_token_seconds": 64.41,
+        "time_to_first_answer_token_seconds": 64.41,
+        "speed_rank": 61
       },
       "arena": {
         "model_name": "Gemini 4 Carbon (High)",
@@ -551,10 +673,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 4,
+        "aa_rank": 6,
         "arena_rank": 1,
-        "rank_gap": 3,
-        "abs_rank_gap": 3,
+        "rank_gap": 5,
+        "abs_rank_gap": 5,
         "aa_cohort_rank": 4,
         "arena_cohort_rank": 1,
         "cohort_rank_gap": 3,
@@ -582,7 +704,7 @@
       "aa": {
         "intelligence_index": 59.0,
         "index_total_cost_usd": 8909.67,
-        "rank": 5
+        "rank": 7
       },
       "pricing": {
         "input_per_1m": 4.0,
@@ -593,9 +715,9 @@
       },
       "performance": {
         "output_tokens_per_second": 117.0,
-        "time_to_first_token_seconds": 334.63,
-        "time_to_first_answer_token_seconds": 334.63,
-        "speed_rank": 38
+        "time_to_first_token_seconds": 349.88,
+        "time_to_first_answer_token_seconds": 349.88,
+        "speed_rank": 37
       },
       "arena": {
         "model_name": "Claude Opus 5.5 (High)",
@@ -625,10 +747,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 5,
+        "aa_rank": 7,
         "arena_rank": 5,
-        "rank_gap": 0,
-        "abs_rank_gap": 0,
+        "rank_gap": 2,
+        "abs_rank_gap": 2,
         "aa_cohort_rank": 5,
         "arena_cohort_rank": 5,
         "cohort_rank_gap": 0,
@@ -656,7 +778,7 @@
       "aa": {
         "intelligence_index": 57.0,
         "index_total_cost_usd": 6167.37,
-        "rank": 6
+        "rank": 8
       },
       "pricing": {
         "input_per_1m": 10.0,
@@ -666,10 +788,10 @@
         "cache_write_per_1m": 12.5
       },
       "performance": {
-        "output_tokens_per_second": 46.0,
-        "time_to_first_token_seconds": 175.41,
-        "time_to_first_answer_token_seconds": 175.41,
-        "speed_rank": 76
+        "output_tokens_per_second": 44.0,
+        "time_to_first_token_seconds": 211.48,
+        "time_to_first_answer_token_seconds": 211.48,
+        "speed_rank": 77
       },
       "arena": {
         "model_name": "GPT-6 Astra (Max)",
@@ -699,10 +821,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 6,
+        "aa_rank": 8,
         "arena_rank": 38,
-        "rank_gap": -32,
-        "abs_rank_gap": 32,
+        "rank_gap": -30,
+        "abs_rank_gap": 30,
         "aa_cohort_rank": 6,
         "arena_cohort_rank": 18,
         "cohort_rank_gap": -12,
@@ -711,7 +833,7 @@
       "metrics": {
         "value_score": 32.1,
         "value_score_raw": 24.73,
-        "value_rank": 43,
+        "value_rank": 45,
         "intelligence_per_dollar": 2.85
       }
     },
@@ -730,7 +852,7 @@
       "aa": {
         "intelligence_index": 57.0,
         "index_total_cost_usd": 1108.28,
-        "rank": 7
+        "rank": 9
       },
       "pricing": {
         "input_per_1m": 2.0,
@@ -740,10 +862,10 @@
         "cache_write_per_1m": 2.5
       },
       "performance": {
-        "output_tokens_per_second": 53.0,
-        "time_to_first_token_seconds": 138.91,
-        "time_to_first_answer_token_seconds": 138.91,
-        "speed_rank": 73
+        "output_tokens_per_second": 54.0,
+        "time_to_first_token_seconds": 129.72,
+        "time_to_first_answer_token_seconds": 129.72,
+        "speed_rank": 74
       },
       "arena": {
         "model_name": "GPT-6.2 Sol (Max)",
@@ -773,10 +895,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 7,
+        "aa_rank": 9,
         "arena_rank": 64,
-        "rank_gap": -57,
-        "abs_rank_gap": 57,
+        "rank_gap": -55,
+        "abs_rank_gap": 55,
         "aa_cohort_rank": 7,
         "arena_cohort_rank": 23,
         "cohort_rank_gap": -16,
@@ -804,7 +926,7 @@
       "aa": {
         "intelligence_index": 55.0,
         "index_total_cost_usd": 1237.96,
-        "rank": 8
+        "rank": 10
       },
       "pricing": {
         "input_per_1m": 2.0,
@@ -814,10 +936,10 @@
         "cache_write_per_1m": 2.5
       },
       "performance": {
-        "output_tokens_per_second": 45.0,
-        "time_to_first_token_seconds": 190.83,
-        "time_to_first_answer_token_seconds": 190.83,
-        "speed_rank": 77
+        "output_tokens_per_second": 41.0,
+        "time_to_first_token_seconds": 194.35,
+        "time_to_first_answer_token_seconds": 194.35,
+        "speed_rank": 78
       },
       "arena": {
         "model_name": "GPT-6.1 Sol (Max)",
@@ -847,10 +969,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 8,
+        "aa_rank": 10,
         "arena_rank": 29,
-        "rank_gap": -21,
-        "abs_rank_gap": 21,
+        "rank_gap": -19,
+        "abs_rank_gap": 19,
         "aa_cohort_rank": 8,
         "arena_cohort_rank": 14,
         "cohort_rank_gap": -6,
@@ -878,7 +1000,7 @@
       "aa": {
         "intelligence_index": 55.0,
         "index_total_cost_usd": 7980.63,
-        "rank": 9
+        "rank": 11
       },
       "pricing": {
         "input_per_1m": 2.0,
@@ -888,10 +1010,10 @@
         "cache_write_per_1m": 2.5
       },
       "performance": {
-        "output_tokens_per_second": 146.0,
-        "time_to_first_token_seconds": 251.36,
-        "time_to_first_answer_token_seconds": 251.36,
-        "speed_rank": 25
+        "output_tokens_per_second": 147.0,
+        "time_to_first_token_seconds": 264.19,
+        "time_to_first_answer_token_seconds": 264.19,
+        "speed_rank": 24
       },
       "arena": {
         "model_name": "Claude Sonnet 5.5 (xHigh)",
@@ -921,10 +1043,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 9,
+        "aa_rank": 11,
         "arena_rank": 49,
-        "rank_gap": -40,
-        "abs_rank_gap": 40,
+        "rank_gap": -38,
+        "abs_rank_gap": 38,
         "aa_cohort_rank": 9,
         "arena_cohort_rank": 20,
         "cohort_rank_gap": -11,
@@ -952,7 +1074,7 @@
       "aa": {
         "intelligence_index": 54.0,
         "index_total_cost_usd": 4085.72,
-        "rank": 10
+        "rank": 12
       },
       "pricing": {
         "input_per_1m": 1.5,
@@ -962,9 +1084,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 185.0,
-        "time_to_first_token_seconds": 40.28,
-        "time_to_first_answer_token_seconds": 40.28,
+        "output_tokens_per_second": 188.0,
+        "time_to_first_token_seconds": 40.59,
+        "time_to_first_answer_token_seconds": 40.59,
         "speed_rank": 18
       },
       "arena": {
@@ -994,10 +1116,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 10,
+        "aa_rank": 12,
         "arena_rank": 17,
-        "rank_gap": -7,
-        "abs_rank_gap": 7,
+        "rank_gap": -5,
+        "abs_rank_gap": 5,
         "aa_cohort_rank": 10,
         "arena_cohort_rank": 10,
         "cohort_rank_gap": 0,
@@ -1025,7 +1147,7 @@
       "aa": {
         "intelligence_index": 51.0,
         "index_total_cost_usd": 5686.6,
-        "rank": 11
+        "rank": 13
       },
       "pricing": {
         "input_per_1m": 4.0,
@@ -1036,9 +1158,9 @@
       },
       "performance": {
         "output_tokens_per_second": 59.0,
-        "time_to_first_token_seconds": 43.5,
-        "time_to_first_answer_token_seconds": 43.5,
-        "speed_rank": 70
+        "time_to_first_token_seconds": 40.17,
+        "time_to_first_answer_token_seconds": 40.17,
+        "speed_rank": 72
       },
       "arena": {
         "model_name": "Gemini 4 Argon (High)",
@@ -1065,10 +1187,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 11,
+        "aa_rank": 13,
         "arena_rank": 2,
-        "rank_gap": 9,
-        "abs_rank_gap": 9,
+        "rank_gap": 11,
+        "abs_rank_gap": 11,
         "aa_cohort_rank": 11,
         "arena_cohort_rank": 2,
         "cohort_rank_gap": 9,
@@ -1077,7 +1199,7 @@
       "metrics": {
         "value_score": 34.5,
         "value_score_raw": 26.65,
-        "value_rank": 41,
+        "value_rank": 43,
         "intelligence_per_dollar": 6.38
       }
     },
@@ -1096,7 +1218,7 @@
       "aa": {
         "intelligence_index": 51.0,
         "index_total_cost_usd": 972.34,
-        "rank": 12
+        "rank": 14
       },
       "pricing": {
         "input_per_1m": 1.0,
@@ -1106,9 +1228,9 @@
         "cache_write_per_1m": 1.25
       },
       "performance": {
-        "output_tokens_per_second": 59.0,
-        "time_to_first_token_seconds": 203.4,
-        "time_to_first_answer_token_seconds": 203.4,
+        "output_tokens_per_second": 61.0,
+        "time_to_first_token_seconds": 186.82,
+        "time_to_first_answer_token_seconds": 186.82,
         "speed_rank": 71
       },
       "arena": {
@@ -1140,10 +1262,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 12,
+        "aa_rank": 14,
         "arena_rank": 45,
-        "rank_gap": -33,
-        "abs_rank_gap": 33,
+        "rank_gap": -31,
+        "abs_rank_gap": 31,
         "aa_cohort_rank": 12,
         "arena_cohort_rank": 19,
         "cohort_rank_gap": -7,
@@ -1171,7 +1293,7 @@
       "aa": {
         "intelligence_index": 50.0,
         "index_total_cost_usd": 10096.62,
-        "rank": 13
+        "rank": 15
       },
       "pricing": {
         "input_per_1m": 10.0,
@@ -1181,10 +1303,10 @@
         "cache_write_per_1m": 12.5
       },
       "performance": {
-        "output_tokens_per_second": 84.0,
-        "time_to_first_token_seconds": 58.77,
-        "time_to_first_answer_token_seconds": 58.77,
-        "speed_rank": 58
+        "output_tokens_per_second": 86.0,
+        "time_to_first_token_seconds": 73.66,
+        "time_to_first_answer_token_seconds": 73.66,
+        "speed_rank": 59
       },
       "arena": {
         "model_name": "Claude Fable 5.1 (Max)",
@@ -1214,10 +1336,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 13,
+        "aa_rank": 15,
         "arena_rank": 9,
-        "rank_gap": 4,
-        "abs_rank_gap": 4,
+        "rank_gap": 6,
+        "abs_rank_gap": 6,
         "aa_cohort_rank": 13,
         "arena_cohort_rank": 7,
         "cohort_rank_gap": 6,
@@ -1226,7 +1348,7 @@
       "metrics": {
         "value_score": 28.1,
         "value_score_raw": 21.69,
-        "value_rank": 54,
+        "value_rank": 56,
         "intelligence_per_dollar": 2.5
       }
     },
@@ -1245,7 +1367,7 @@
       "aa": {
         "intelligence_index": 50.0,
         "index_total_cost_usd": null,
-        "rank": 14
+        "rank": 16
       },
       "pricing": {
         "input_per_1m": null,
@@ -1273,7 +1395,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 14,
+        "aa_rank": 16,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -1304,7 +1426,7 @@
       "aa": {
         "intelligence_index": 47.0,
         "index_total_cost_usd": 3152.8,
-        "rank": 15
+        "rank": 17
       },
       "pricing": {
         "input_per_1m": 2.0,
@@ -1314,10 +1436,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 32.0,
-        "time_to_first_token_seconds": 4.57,
-        "time_to_first_answer_token_seconds": 164.62,
-        "speed_rank": 80
+        "output_tokens_per_second": 30.0,
+        "time_to_first_token_seconds": 4.21,
+        "time_to_first_answer_token_seconds": 163.43,
+        "speed_rank": 82
       },
       "arena": {
         "model_name": "Kimi K3.1 Pro (Max)",
@@ -1341,10 +1463,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 15,
+        "aa_rank": 17,
         "arena_rank": 27,
-        "rank_gap": -12,
-        "abs_rank_gap": 12,
+        "rank_gap": -10,
+        "abs_rank_gap": 10,
         "aa_cohort_rank": 14,
         "arena_cohort_rank": 13,
         "cohort_rank_gap": 1,
@@ -1353,7 +1475,7 @@
       "metrics": {
         "value_score": 37.5,
         "value_score_raw": 28.95,
-        "value_rank": 37,
+        "value_rank": 38,
         "intelligence_per_dollar": 11.75
       }
     },
@@ -1372,7 +1494,7 @@
       "aa": {
         "intelligence_index": 47.0,
         "index_total_cost_usd": 1271.94,
-        "rank": 16
+        "rank": 18
       },
       "pricing": {
         "input_per_1m": 0.8,
@@ -1382,10 +1504,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 84.0,
-        "time_to_first_token_seconds": 1.63,
-        "time_to_first_answer_token_seconds": 101.16,
-        "speed_rank": 59
+        "output_tokens_per_second": 78.0,
+        "time_to_first_token_seconds": 1.72,
+        "time_to_first_answer_token_seconds": 111.47,
+        "speed_rank": 65
       },
       "arena": null,
       "merged_variants_count": 5,
@@ -1404,7 +1526,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 16,
+        "aa_rank": 18,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -1435,7 +1557,7 @@
       "aa": {
         "intelligence_index": 44.0,
         "index_total_cost_usd": 5414.45,
-        "rank": 17
+        "rank": 19
       },
       "pricing": {
         "input_per_1m": 4.0,
@@ -1445,10 +1567,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 95.0,
-        "time_to_first_token_seconds": 26.05,
-        "time_to_first_answer_token_seconds": 26.05,
-        "speed_rank": 51
+        "output_tokens_per_second": 103.0,
+        "time_to_first_token_seconds": 24.7,
+        "time_to_first_answer_token_seconds": 24.7,
+        "speed_rank": 46
       },
       "arena": {
         "model_name": "Muse Wonder (Max)",
@@ -1475,10 +1597,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 17,
+        "aa_rank": 19,
         "arena_rank": 4,
-        "rank_gap": 13,
-        "abs_rank_gap": 13,
+        "rank_gap": 15,
+        "abs_rank_gap": 15,
         "aa_cohort_rank": 15,
         "arena_cohort_rank": 4,
         "cohort_rank_gap": 11,
@@ -1487,7 +1609,7 @@
       "metrics": {
         "value_score": 29.8,
         "value_score_raw": 22.99,
-        "value_rank": 48,
+        "value_rank": 50,
         "intelligence_per_dollar": 5.5
       }
     },
@@ -1506,7 +1628,7 @@
       "aa": {
         "intelligence_index": 44.0,
         "index_total_cost_usd": 9009.82,
-        "rank": 18
+        "rank": 20
       },
       "pricing": {
         "input_per_1m": 5.0,
@@ -1516,10 +1638,10 @@
         "cache_write_per_1m": 6.25
       },
       "performance": {
-        "output_tokens_per_second": 74.0,
-        "time_to_first_token_seconds": 31.99,
-        "time_to_first_answer_token_seconds": 31.99,
-        "speed_rank": 65
+        "output_tokens_per_second": 73.0,
+        "time_to_first_token_seconds": 39.14,
+        "time_to_first_answer_token_seconds": 39.14,
+        "speed_rank": 66
       },
       "arena": {
         "model_name": "Claude Opus 5 (Max)",
@@ -1545,10 +1667,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 18,
+        "aa_rank": 20,
         "arena_rank": 21,
-        "rank_gap": -3,
-        "abs_rank_gap": 3,
+        "rank_gap": -1,
+        "abs_rank_gap": 1,
         "aa_cohort_rank": 16,
         "arena_cohort_rank": 11,
         "cohort_rank_gap": 5,
@@ -1557,7 +1679,7 @@
       "metrics": {
         "value_score": 28.4,
         "value_score_raw": 21.91,
-        "value_rank": 52,
+        "value_rank": 54,
         "intelligence_per_dollar": 4.4
       }
     },
@@ -1576,7 +1698,7 @@
       "aa": {
         "intelligence_index": 44.0,
         "index_total_cost_usd": 2370.43,
-        "rank": 19
+        "rank": 21
       },
       "pricing": {
         "input_per_1m": 2.0,
@@ -1586,10 +1708,10 @@
         "cache_write_per_1m": 2.5
       },
       "performance": {
-        "output_tokens_per_second": 118.0,
-        "time_to_first_token_seconds": 37.9,
-        "time_to_first_answer_token_seconds": 37.9,
-        "speed_rank": 37
+        "output_tokens_per_second": 117.0,
+        "time_to_first_token_seconds": 35.04,
+        "time_to_first_answer_token_seconds": 35.04,
+        "speed_rank": 38
       },
       "arena": {
         "model_name": "GPT-6 Sol (Max)",
@@ -1615,10 +1737,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 19,
+        "aa_rank": 21,
         "arena_rank": 72,
-        "rank_gap": -53,
-        "abs_rank_gap": 53,
+        "rank_gap": -51,
+        "abs_rank_gap": 51,
         "aa_cohort_rank": 17,
         "arena_cohort_rank": 25,
         "cohort_rank_gap": -8,
@@ -1627,7 +1749,7 @@
       "metrics": {
         "value_score": 35.1,
         "value_score_raw": 27.11,
-        "value_rank": 40,
+        "value_rank": 42,
         "intelligence_per_dollar": 11.0
       }
     },
@@ -1646,7 +1768,7 @@
       "aa": {
         "intelligence_index": 43.0,
         "index_total_cost_usd": 2394.31,
-        "rank": 20
+        "rank": 22
       },
       "pricing": {
         "input_per_1m": 1.5,
@@ -1656,10 +1778,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 89.0,
-        "time_to_first_token_seconds": 4.22,
-        "time_to_first_answer_token_seconds": 65.04,
-        "speed_rank": 56
+        "output_tokens_per_second": 92.0,
+        "time_to_first_token_seconds": 3.8,
+        "time_to_first_answer_token_seconds": 69.78,
+        "speed_rank": 54
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -1672,7 +1794,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 20,
+        "aa_rank": 22,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -1703,7 +1825,7 @@
       "aa": {
         "intelligence_index": 42.0,
         "index_total_cost_usd": 3497.15,
-        "rank": 21
+        "rank": 23
       },
       "pricing": {
         "input_per_1m": 1.4,
@@ -1713,10 +1835,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 91.0,
-        "time_to_first_token_seconds": 3.09,
-        "time_to_first_answer_token_seconds": 44.25,
-        "speed_rank": 54
+        "output_tokens_per_second": 94.0,
+        "time_to_first_token_seconds": 2.93,
+        "time_to_first_answer_token_seconds": 41.66,
+        "speed_rank": 52
       },
       "arena": null,
       "merged_variants_count": 3,
@@ -1733,7 +1855,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 21,
+        "aa_rank": 23,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -1764,7 +1886,7 @@
       "aa": {
         "intelligence_index": 41.0,
         "index_total_cost_usd": 73.72,
-        "rank": 22
+        "rank": 24
       },
       "pricing": {
         "input_per_1m": 0.07,
@@ -1774,9 +1896,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 276.0,
-        "time_to_first_token_seconds": 11.58,
-        "time_to_first_answer_token_seconds": 11.58,
+        "output_tokens_per_second": 261.0,
+        "time_to_first_token_seconds": 13.16,
+        "time_to_first_answer_token_seconds": 13.16,
         "speed_rank": 8
       },
       "arena": null,
@@ -1792,7 +1914,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 22,
+        "aa_rank": 24,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -1823,7 +1945,7 @@
       "aa": {
         "intelligence_index": 40.0,
         "index_total_cost_usd": 1096.84,
-        "rank": 23
+        "rank": 25
       },
       "pricing": {
         "input_per_1m": 1.0,
@@ -1833,10 +1955,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 125.0,
-        "time_to_first_token_seconds": 1.78,
-        "time_to_first_answer_token_seconds": 27.0,
-        "speed_rank": 31
+        "output_tokens_per_second": 128.0,
+        "time_to_first_token_seconds": 1.71,
+        "time_to_first_answer_token_seconds": 27.75,
+        "speed_rank": 29
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -1849,7 +1971,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 23,
+        "aa_rank": 25,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -1880,7 +2002,7 @@
       "aa": {
         "intelligence_index": 38.0,
         "index_total_cost_usd": 1417.0,
-        "rank": 24
+        "rank": 26
       },
       "pricing": {
         "input_per_1m": 1.0,
@@ -1890,9 +2012,9 @@
         "cache_write_per_1m": 1.25
       },
       "performance": {
-        "output_tokens_per_second": 338.0,
-        "time_to_first_token_seconds": 15.07,
-        "time_to_first_answer_token_seconds": 15.07,
+        "output_tokens_per_second": 336.0,
+        "time_to_first_token_seconds": 14.57,
+        "time_to_first_answer_token_seconds": 14.57,
         "speed_rank": 3
       },
       "arena": null,
@@ -1906,7 +2028,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 24,
+        "aa_rank": 26,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -1937,7 +2059,7 @@
       "aa": {
         "intelligence_index": 37.0,
         "index_total_cost_usd": 1905.84,
-        "rank": 25
+        "rank": 27
       },
       "pricing": {
         "input_per_1m": 1.25,
@@ -1947,10 +2069,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 112.0,
-        "time_to_first_token_seconds": 24.27,
-        "time_to_first_answer_token_seconds": 24.27,
-        "speed_rank": 39
+        "output_tokens_per_second": 119.0,
+        "time_to_first_token_seconds": 23.69,
+        "time_to_first_answer_token_seconds": 23.69,
+        "speed_rank": 36
       },
       "arena": {
         "model_name": "Muse Spark 1.3 (Max)",
@@ -1976,10 +2098,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 25,
+        "aa_rank": 27,
         "arena_rank": 12,
-        "rank_gap": 13,
-        "abs_rank_gap": 13,
+        "rank_gap": 15,
+        "abs_rank_gap": 15,
         "aa_cohort_rank": 18,
         "arena_cohort_rank": 9,
         "cohort_rank_gap": 9,
@@ -1988,7 +2110,7 @@
       "metrics": {
         "value_score": 35.7,
         "value_score_raw": 27.56,
-        "value_rank": 39,
+        "value_rank": 41,
         "intelligence_per_dollar": 18.5
       }
     },
@@ -2007,7 +2129,7 @@
       "aa": {
         "intelligence_index": 37.0,
         "index_total_cost_usd": 1256.6,
-        "rank": 26
+        "rank": 28
       },
       "pricing": {
         "input_per_1m": 0.1,
@@ -2018,9 +2140,9 @@
       },
       "performance": {
         "output_tokens_per_second": 257.0,
-        "time_to_first_token_seconds": 169.8,
-        "time_to_first_answer_token_seconds": 169.8,
-        "speed_rank": 13
+        "time_to_first_token_seconds": 168.51,
+        "time_to_first_answer_token_seconds": 168.51,
+        "speed_rank": 9
       },
       "arena": {
         "model_name": "Claude Haiku 5.5 (High)",
@@ -2050,10 +2172,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 26,
+        "aa_rank": 28,
         "arena_rank": 139,
-        "rank_gap": -113,
-        "abs_rank_gap": 113,
+        "rank_gap": -111,
+        "abs_rank_gap": 111,
         "aa_cohort_rank": 19,
         "arena_cohort_rank": 44,
         "cohort_rank_gap": -25,
@@ -2081,7 +2203,7 @@
       "aa": {
         "intelligence_index": 36.0,
         "index_total_cost_usd": 145.45,
-        "rank": 27
+        "rank": 29
       },
       "pricing": {
         "input_per_1m": 0.1,
@@ -2091,10 +2213,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 262.0,
-        "time_to_first_token_seconds": 12.99,
-        "time_to_first_answer_token_seconds": 12.99,
-        "speed_rank": 11
+        "output_tokens_per_second": 252.0,
+        "time_to_first_token_seconds": 12.37,
+        "time_to_first_answer_token_seconds": 12.37,
+        "speed_rank": 10
       },
       "arena": null,
       "merged_variants_count": 2,
@@ -2110,7 +2232,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 27,
+        "aa_rank": 29,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -2141,7 +2263,7 @@
       "aa": {
         "intelligence_index": 35.0,
         "index_total_cost_usd": 8743.93,
-        "rank": 28
+        "rank": 30
       },
       "pricing": {
         "input_per_1m": 2.0,
@@ -2151,10 +2273,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 94.0,
-        "time_to_first_token_seconds": 43.94,
-        "time_to_first_answer_token_seconds": 43.94,
-        "speed_rank": 52
+        "output_tokens_per_second": 100.0,
+        "time_to_first_token_seconds": 44.18,
+        "time_to_first_answer_token_seconds": 44.18,
+        "speed_rank": 49
       },
       "arena": {
         "model_name": "Grok 4.7 (xHigh)",
@@ -2182,10 +2304,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 28,
+        "aa_rank": 30,
         "arena_rank": 97,
-        "rank_gap": -69,
-        "abs_rank_gap": 69,
+        "rank_gap": -67,
+        "abs_rank_gap": 67,
         "aa_cohort_rank": 20,
         "arena_cohort_rank": 32,
         "cohort_rank_gap": -12,
@@ -2194,7 +2316,7 @@
       "metrics": {
         "value_score": 30.1,
         "value_score_raw": 23.25,
-        "value_rank": 47,
+        "value_rank": 49,
         "intelligence_per_dollar": 11.67
       }
     },
@@ -2213,7 +2335,7 @@
       "aa": {
         "intelligence_index": 35.0,
         "index_total_cost_usd": 1021.46,
-        "rank": 29
+        "rank": 31
       },
       "pricing": {
         "input_per_1m": 0.83,
@@ -2223,10 +2345,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 98.0,
-        "time_to_first_token_seconds": 2.48,
-        "time_to_first_answer_token_seconds": 79.36,
-        "speed_rank": 47
+        "output_tokens_per_second": 96.0,
+        "time_to_first_token_seconds": 2.45,
+        "time_to_first_answer_token_seconds": 65.78,
+        "speed_rank": 51
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -2239,7 +2361,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 29,
+        "aa_rank": 31,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -2270,7 +2392,7 @@
       "aa": {
         "intelligence_index": 34.0,
         "index_total_cost_usd": 6357.86,
-        "rank": 30
+        "rank": 32
       },
       "pricing": {
         "input_per_1m": 2.0,
@@ -2280,10 +2402,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 64.0,
-        "time_to_first_token_seconds": 3.56,
-        "time_to_first_answer_token_seconds": 128.09,
-        "speed_rank": 69
+        "output_tokens_per_second": 65.0,
+        "time_to_first_token_seconds": 3.33,
+        "time_to_first_answer_token_seconds": 124.33,
+        "speed_rank": 68
       },
       "arena": {
         "model_name": "Qwen3.8-Max",
@@ -2307,10 +2429,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 30,
+        "aa_rank": 32,
         "arena_rank": 26,
-        "rank_gap": 4,
-        "abs_rank_gap": 4,
+        "rank_gap": 6,
+        "abs_rank_gap": 6,
         "aa_cohort_rank": 21,
         "arena_cohort_rank": 12,
         "cohort_rank_gap": 9,
@@ -2319,7 +2441,7 @@
       "metrics": {
         "value_score": 29.3,
         "value_score_raw": 22.59,
-        "value_rank": 50,
+        "value_rank": 52,
         "intelligence_per_dollar": 11.33
       }
     },
@@ -2338,7 +2460,7 @@
       "aa": {
         "intelligence_index": 33.0,
         "index_total_cost_usd": 480.56,
-        "rank": 31
+        "rank": 33
       },
       "pricing": {
         "input_per_1m": 0.075,
@@ -2348,10 +2470,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 111.0,
-        "time_to_first_token_seconds": 3.78,
-        "time_to_first_answer_token_seconds": 33.88,
-        "speed_rank": 42
+        "output_tokens_per_second": 112.0,
+        "time_to_first_token_seconds": 3.71,
+        "time_to_first_answer_token_seconds": 34.78,
+        "speed_rank": 41
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -2364,7 +2486,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 31,
+        "aa_rank": 33,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -2395,7 +2517,7 @@
       "aa": {
         "intelligence_index": 32.0,
         "index_total_cost_usd": 3495.62,
-        "rank": 32
+        "rank": 34
       },
       "pricing": {
         "input_per_1m": 1.4,
@@ -2405,9 +2527,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 84.0,
-        "time_to_first_token_seconds": 2.38,
-        "time_to_first_answer_token_seconds": 45.84,
+        "output_tokens_per_second": 86.0,
+        "time_to_first_token_seconds": 2.36,
+        "time_to_first_answer_token_seconds": 54.66,
         "speed_rank": 60
       },
       "arena": {
@@ -2435,9 +2557,9 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 32,
+        "aa_rank": 34,
         "arena_rank": 33,
-        "rank_gap": -1,
+        "rank_gap": 1,
         "abs_rank_gap": 1,
         "aa_cohort_rank": 22,
         "arena_cohort_rank": 16,
@@ -2447,7 +2569,7 @@
       "metrics": {
         "value_score": 30.3,
         "value_score_raw": 23.34,
-        "value_rank": 46,
+        "value_rank": 48,
         "intelligence_per_dollar": 14.88
       }
     },
@@ -2466,7 +2588,7 @@
       "aa": {
         "intelligence_index": 32.0,
         "index_total_cost_usd": 3366.83,
-        "rank": 33
+        "rank": 35
       },
       "pricing": {
         "input_per_1m": 2.0,
@@ -2476,9 +2598,9 @@
         "cache_write_per_1m": 2.5
       },
       "performance": {
-        "output_tokens_per_second": 94.0,
-        "time_to_first_token_seconds": 60.37,
-        "time_to_first_answer_token_seconds": 60.37,
+        "output_tokens_per_second": 93.0,
+        "time_to_first_token_seconds": 64.11,
+        "time_to_first_answer_token_seconds": 64.11,
         "speed_rank": 53
       },
       "arena": {
@@ -2505,10 +2627,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 33,
+        "aa_rank": 35,
         "arena_rank": 55,
-        "rank_gap": -22,
-        "abs_rank_gap": 22,
+        "rank_gap": -20,
+        "abs_rank_gap": 20,
         "aa_cohort_rank": 23,
         "arena_cohort_rank": 21,
         "cohort_rank_gap": 2,
@@ -2517,7 +2639,7 @@
       "metrics": {
         "value_score": 24.8,
         "value_score_raw": 19.14,
-        "value_rank": 57,
+        "value_rank": 59,
         "intelligence_per_dollar": 7.11
       }
     },
@@ -2536,7 +2658,7 @@
       "aa": {
         "intelligence_index": 32.0,
         "index_total_cost_usd": 520.63,
-        "rank": 34
+        "rank": 36
       },
       "pricing": {
         "input_per_1m": 0.3,
@@ -2547,8 +2669,8 @@
       },
       "performance": {
         "output_tokens_per_second": 209.0,
-        "time_to_first_token_seconds": 1.11,
-        "time_to_first_answer_token_seconds": 32.79,
+        "time_to_first_token_seconds": 1.13,
+        "time_to_first_answer_token_seconds": 32.15,
         "speed_rank": 15
       },
       "arena": null,
@@ -2566,7 +2688,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 34,
+        "aa_rank": 36,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -2597,7 +2719,7 @@
       "aa": {
         "intelligence_index": 31.0,
         "index_total_cost_usd": 2389.73,
-        "rank": 35
+        "rank": 37
       },
       "pricing": {
         "input_per_1m": 0.75,
@@ -2607,10 +2729,10 @@
         "cache_write_per_1m": 0.75
       },
       "performance": {
-        "output_tokens_per_second": 111.0,
-        "time_to_first_token_seconds": 21.17,
-        "time_to_first_answer_token_seconds": 21.17,
-        "speed_rank": 43
+        "output_tokens_per_second": 107.0,
+        "time_to_first_token_seconds": 21.6,
+        "time_to_first_answer_token_seconds": 21.6,
+        "speed_rank": 44
       },
       "arena": {
         "model_name": "Gemini 3.8 Flash (High)",
@@ -2638,10 +2760,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 35,
+        "aa_rank": 37,
         "arena_rank": 11,
-        "rank_gap": 24,
-        "abs_rank_gap": 24,
+        "rank_gap": 26,
+        "abs_rank_gap": 26,
         "aa_cohort_rank": 24,
         "arena_cohort_rank": 8,
         "cohort_rank_gap": 16,
@@ -2650,7 +2772,7 @@
       "metrics": {
         "value_score": 32.7,
         "value_score_raw": 25.19,
-        "value_rank": 42,
+        "value_rank": 44,
         "intelligence_per_dollar": 20.67
       }
     },
@@ -2669,7 +2791,7 @@
       "aa": {
         "intelligence_index": 31.0,
         "index_total_cost_usd": 4187.47,
-        "rank": 36
+        "rank": 38
       },
       "pricing": {
         "input_per_1m": 2.0,
@@ -2679,10 +2801,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 74.0,
-        "time_to_first_token_seconds": 36.11,
-        "time_to_first_answer_token_seconds": 36.11,
-        "speed_rank": 66
+        "output_tokens_per_second": 80.0,
+        "time_to_first_token_seconds": 30.02,
+        "time_to_first_answer_token_seconds": 30.02,
+        "speed_rank": 63
       },
       "arena": {
         "model_name": "Grok 4.6 (High)",
@@ -2708,10 +2830,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 36,
+        "aa_rank": 38,
         "arena_rank": 74,
-        "rank_gap": -38,
-        "abs_rank_gap": 38,
+        "rank_gap": -36,
+        "abs_rank_gap": 36,
         "aa_cohort_rank": 25,
         "arena_cohort_rank": 26,
         "cohort_rank_gap": -1,
@@ -2720,7 +2842,7 @@
       "metrics": {
         "value_score": 26.7,
         "value_score_raw": 20.6,
-        "value_rank": 55,
+        "value_rank": 57,
         "intelligence_per_dollar": 10.33
       }
     },
@@ -2739,7 +2861,7 @@
       "aa": {
         "intelligence_index": 31.0,
         "index_total_cost_usd": 791.81,
-        "rank": 37
+        "rank": 39
       },
       "pricing": {
         "input_per_1m": 0.3,
@@ -2749,10 +2871,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 121.0,
-        "time_to_first_token_seconds": 1.19,
-        "time_to_first_answer_token_seconds": 36.86,
-        "speed_rank": 36
+        "output_tokens_per_second": 126.0,
+        "time_to_first_token_seconds": 1.28,
+        "time_to_first_answer_token_seconds": 32.22,
+        "speed_rank": 30
       },
       "arena": {
         "model_name": "Inkling 2 Small",
@@ -2776,10 +2898,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 37,
+        "aa_rank": 39,
         "arena_rank": 156,
-        "rank_gap": -119,
-        "abs_rank_gap": 119,
+        "rank_gap": -117,
+        "abs_rank_gap": 117,
         "aa_cohort_rank": 26,
         "arena_cohort_rank": 46,
         "cohort_rank_gap": -20,
@@ -2790,6 +2912,63 @@
         "value_score_raw": 37.38,
         "value_rank": 17,
         "intelligence_per_dollar": 65.26
+      }
+    },
+    {
+      "id": "reflection-beam-2-0-pre-rl-checkpoint",
+      "aa_id": "ebc6fe75-1350-43c7-b456-63c3a959bdee",
+      "aa_slug": "reflection-beam-2-0-pre-rl-checkpoint",
+      "name": "Beam 2.0 (Pre-RL Checkpoint)",
+      "raw_name": "Beam 2.0 (Pre-RL Checkpoint)",
+      "base_name": "Beam 2.0 (Pre-RL Checkpoint)",
+      "effort_tier": null,
+      "creator": "Reflection",
+      "creator_id": "90bf1f7e-b589-4f69-8efc-bd04bbd0b494",
+      "creator_color": "#195428",
+      "release_date": "2026-12-11",
+      "aa": {
+        "intelligence_index": 31.0,
+        "index_total_cost_usd": null,
+        "rank": 40
+      },
+      "pricing": {
+        "input_per_1m": null,
+        "output_per_1m": null,
+        "blended_3to1_per_1m": null,
+        "cache_hit_per_1m": null,
+        "cache_write_per_1m": null
+      },
+      "performance": {
+        "output_tokens_per_second": null,
+        "time_to_first_token_seconds": null,
+        "time_to_first_answer_token_seconds": null,
+        "speed_rank": null
+      },
+      "arena": null,
+      "merged_variants_count": 1,
+      "available_tiers": [],
+      "tags": {
+        "is_chinese": false,
+        "is_open_weights": false,
+        "is_reasoning": false,
+        "is_new": true,
+        "is_divergent": false
+      },
+      "comparison": {
+        "aa_rank": 40,
+        "arena_rank": null,
+        "rank_gap": null,
+        "abs_rank_gap": null,
+        "aa_cohort_rank": null,
+        "arena_cohort_rank": null,
+        "cohort_rank_gap": null,
+        "abs_cohort_rank_gap": null
+      },
+      "metrics": {
+        "value_score": null,
+        "value_score_raw": null,
+        "value_rank": null,
+        "intelligence_per_dollar": null
       }
     },
     {
@@ -2807,7 +2986,7 @@
       "aa": {
         "intelligence_index": 31.0,
         "index_total_cost_usd": 773.11,
-        "rank": 38
+        "rank": 41
       },
       "pricing": {
         "input_per_1m": 0.28,
@@ -2817,9 +2996,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 164.0,
-        "time_to_first_token_seconds": 6.23,
-        "time_to_first_answer_token_seconds": 11.29,
+        "output_tokens_per_second": 169.0,
+        "time_to_first_token_seconds": 5.74,
+        "time_to_first_answer_token_seconds": 10.43,
         "speed_rank": 19
       },
       "arena": null,
@@ -2833,7 +3012,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 38,
+        "aa_rank": 41,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -2864,7 +3043,7 @@
       "aa": {
         "intelligence_index": 30.0,
         "index_total_cost_usd": 220.73,
-        "rank": 39
+        "rank": 42
       },
       "pricing": {
         "input_per_1m": 0.43,
@@ -2874,10 +3053,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 48.0,
-        "time_to_first_token_seconds": 5.82,
-        "time_to_first_answer_token_seconds": 49.07,
-        "speed_rank": 74
+        "output_tokens_per_second": 45.0,
+        "time_to_first_token_seconds": 5.47,
+        "time_to_first_answer_token_seconds": 29.89,
+        "speed_rank": 76
       },
       "arena": {
         "model_name": "MiMo-V2.6-Pro",
@@ -2901,10 +3080,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 39,
+        "aa_rank": 42,
         "arena_rank": 31,
-        "rank_gap": 8,
-        "abs_rank_gap": 8,
+        "rank_gap": 11,
+        "abs_rank_gap": 11,
         "aa_cohort_rank": 27,
         "arena_cohort_rank": 15,
         "cohort_rank_gap": 12,
@@ -2932,7 +3111,7 @@
       "aa": {
         "intelligence_index": 30.0,
         "index_total_cost_usd": 2009.23,
-        "rank": 40
+        "rank": 43
       },
       "pricing": {
         "input_per_1m": 0.3,
@@ -2958,7 +3137,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 40,
+        "aa_rank": 43,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -2989,7 +3168,7 @@
       "aa": {
         "intelligence_index": 29.0,
         "index_total_cost_usd": 2624.41,
-        "rank": 41
+        "rank": 44
       },
       "pricing": {
         "input_per_1m": 1.0,
@@ -2999,9 +3178,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 88.0,
-        "time_to_first_token_seconds": 13.43,
-        "time_to_first_answer_token_seconds": 64.08,
+        "output_tokens_per_second": 89.0,
+        "time_to_first_token_seconds": 11.44,
+        "time_to_first_answer_token_seconds": 59.1,
         "speed_rank": 57
       },
       "arena": {
@@ -3026,10 +3205,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 41,
+        "aa_rank": 44,
         "arena_rank": 88,
-        "rank_gap": -47,
-        "abs_rank_gap": 47,
+        "rank_gap": -44,
+        "abs_rank_gap": 44,
         "aa_cohort_rank": 28,
         "arena_cohort_rank": 30,
         "cohort_rank_gap": -2,
@@ -3038,7 +3217,7 @@
       "metrics": {
         "value_score": 31.0,
         "value_score_raw": 23.95,
-        "value_rank": 44,
+        "value_rank": 46,
         "intelligence_per_dollar": 20.35
       }
     },
@@ -3057,7 +3236,7 @@
       "aa": {
         "intelligence_index": 29.0,
         "index_total_cost_usd": 358.99,
-        "rank": 42
+        "rank": 45
       },
       "pricing": {
         "input_per_1m": 0.15,
@@ -3068,9 +3247,9 @@
       },
       "performance": {
         "output_tokens_per_second": 122.0,
-        "time_to_first_token_seconds": 1.61,
-        "time_to_first_answer_token_seconds": 49.18,
-        "speed_rank": 34
+        "time_to_first_token_seconds": 1.71,
+        "time_to_first_answer_token_seconds": 49.9,
+        "speed_rank": 33
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -3083,7 +3262,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 42,
+        "aa_rank": 45,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -3114,7 +3293,7 @@
       "aa": {
         "intelligence_index": 28.0,
         "index_total_cost_usd": 377.94,
-        "rank": 43
+        "rank": 46
       },
       "pricing": {
         "input_per_1m": 0.15,
@@ -3124,10 +3303,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 57.0,
-        "time_to_first_token_seconds": 2.67,
-        "time_to_first_answer_token_seconds": 84.55,
-        "speed_rank": 72
+        "output_tokens_per_second": 59.0,
+        "time_to_first_token_seconds": 2.6,
+        "time_to_first_answer_token_seconds": 92.0,
+        "speed_rank": 73
       },
       "arena": {
         "model_name": "GLM-5.3-Flash",
@@ -3153,10 +3332,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 43,
+        "aa_rank": 46,
         "arena_rank": 37,
-        "rank_gap": 6,
-        "abs_rank_gap": 6,
+        "rank_gap": 9,
+        "abs_rank_gap": 9,
         "aa_cohort_rank": 29,
         "arena_cohort_rank": 17,
         "cohort_rank_gap": 12,
@@ -3184,7 +3363,7 @@
       "aa": {
         "intelligence_index": 28.0,
         "index_total_cost_usd": 165.93,
-        "rank": 44
+        "rank": 47
       },
       "pricing": {
         "input_per_1m": 0.1,
@@ -3194,9 +3373,9 @@
         "cache_write_per_1m": 0.13
       },
       "performance": {
-        "output_tokens_per_second": 150.0,
-        "time_to_first_token_seconds": 46.89,
-        "time_to_first_answer_token_seconds": 46.89,
+        "output_tokens_per_second": 148.0,
+        "time_to_first_token_seconds": 44.99,
+        "time_to_first_answer_token_seconds": 44.99,
         "speed_rank": 23
       },
       "arena": {
@@ -3228,10 +3407,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 44,
+        "aa_rank": 47,
         "arena_rank": 99,
-        "rank_gap": -55,
-        "abs_rank_gap": 55,
+        "rank_gap": -52,
+        "abs_rank_gap": 52,
         "aa_cohort_rank": 30,
         "arena_cohort_rank": 34,
         "cohort_rank_gap": -4,
@@ -3259,7 +3438,7 @@
       "aa": {
         "intelligence_index": 28.0,
         "index_total_cost_usd": null,
-        "rank": 45
+        "rank": 48
       },
       "pricing": {
         "input_per_1m": null,
@@ -3285,7 +3464,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 45,
+        "aa_rank": 48,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -3316,7 +3495,7 @@
       "aa": {
         "intelligence_index": 28.0,
         "index_total_cost_usd": 391.7,
-        "rank": 46
+        "rank": 49
       },
       "pricing": {
         "input_per_1m": 0.15,
@@ -3326,10 +3505,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 90.0,
-        "time_to_first_token_seconds": 2.62,
-        "time_to_first_answer_token_seconds": 46.5,
-        "speed_rank": 55
+        "output_tokens_per_second": 88.0,
+        "time_to_first_token_seconds": 2.64,
+        "time_to_first_answer_token_seconds": 50.18,
+        "speed_rank": 58
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -3342,7 +3521,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 46,
+        "aa_rank": 49,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -3373,7 +3552,7 @@
       "aa": {
         "intelligence_index": 27.0,
         "index_total_cost_usd": 106.14,
-        "rank": 47
+        "rank": 50
       },
       "pricing": {
         "input_per_1m": 0.14,
@@ -3383,10 +3562,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 34.0,
-        "time_to_first_token_seconds": 3.86,
-        "time_to_first_answer_token_seconds": 48.85,
-        "speed_rank": 79
+        "output_tokens_per_second": 36.0,
+        "time_to_first_token_seconds": 3.51,
+        "time_to_first_answer_token_seconds": 38.3,
+        "speed_rank": 80
       },
       "arena": {
         "model_name": "MiMo-V2.6-Flash",
@@ -3410,10 +3589,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 47,
+        "aa_rank": 50,
         "arena_rank": 90,
-        "rank_gap": -43,
-        "abs_rank_gap": 43,
+        "rank_gap": -40,
+        "abs_rank_gap": 40,
         "aa_cohort_rank": 31,
         "arena_cohort_rank": 31,
         "cohort_rank_gap": 0,
@@ -3441,7 +3620,7 @@
       "aa": {
         "intelligence_index": 26.0,
         "index_total_cost_usd": 1359.61,
-        "rank": 48
+        "rank": 51
       },
       "pricing": {
         "input_per_1m": 0.7,
@@ -3451,10 +3630,10 @@
         "cache_write_per_1m": 0.7
       },
       "performance": {
-        "output_tokens_per_second": 82.0,
-        "time_to_first_token_seconds": 4.56,
-        "time_to_first_answer_token_seconds": 42.82,
-        "speed_rank": 62
+        "output_tokens_per_second": 80.0,
+        "time_to_first_token_seconds": 4.31,
+        "time_to_first_answer_token_seconds": 43.78,
+        "speed_rank": 64
       },
       "arena": {
         "model_name": "Mistral Large 4",
@@ -3481,10 +3660,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 48,
+        "aa_rank": 51,
         "arena_rank": 133,
-        "rank_gap": -85,
-        "abs_rank_gap": 85,
+        "rank_gap": -82,
+        "abs_rank_gap": 82,
         "aa_cohort_rank": 32,
         "arena_cohort_rank": 43,
         "cohort_rank_gap": -11,
@@ -3493,7 +3672,7 @@
       "metrics": {
         "value_score": 30.7,
         "value_score_raw": 23.7,
-        "value_rank": 45,
+        "value_rank": 47,
         "intelligence_per_dollar": 24.76
       }
     },
@@ -3512,7 +3691,7 @@
       "aa": {
         "intelligence_index": 25.0,
         "index_total_cost_usd": 2923.39,
-        "rank": 49
+        "rank": 52
       },
       "pricing": {
         "input_per_1m": 0.7,
@@ -3522,10 +3701,10 @@
         "cache_write_per_1m": 1.36
       },
       "performance": {
-        "output_tokens_per_second": 96.0,
-        "time_to_first_token_seconds": 3.44,
-        "time_to_first_answer_token_seconds": 40.37,
-        "speed_rank": 50
+        "output_tokens_per_second": 90.0,
+        "time_to_first_token_seconds": 3.54,
+        "time_to_first_answer_token_seconds": 37.48,
+        "speed_rank": 56
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -3538,7 +3717,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 49,
+        "aa_rank": 52,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -3550,7 +3729,7 @@
       "metrics": {
         "value_score": 29.5,
         "value_score_raw": 22.79,
-        "value_rank": 49,
+        "value_rank": 51,
         "intelligence_per_dollar": 23.81
       }
     },
@@ -3569,7 +3748,7 @@
       "aa": {
         "intelligence_index": 25.0,
         "index_total_cost_usd": 1514.13,
-        "rank": 50
+        "rank": 53
       },
       "pricing": {
         "input_per_1m": 1.25,
@@ -3579,10 +3758,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 208.0,
-        "time_to_first_token_seconds": 1.13,
-        "time_to_first_answer_token_seconds": 8.7,
-        "speed_rank": 16
+        "output_tokens_per_second": 199.0,
+        "time_to_first_token_seconds": 1.1,
+        "time_to_first_answer_token_seconds": 8.19,
+        "speed_rank": 17
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -3597,7 +3776,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 50,
+        "aa_rank": 53,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -3609,7 +3788,7 @@
       "metrics": {
         "value_score": 24.1,
         "value_score_raw": 18.62,
-        "value_rank": 58,
+        "value_rank": 60,
         "intelligence_per_dollar": 12.5
       }
     },
@@ -3628,7 +3807,7 @@
       "aa": {
         "intelligence_index": 25.0,
         "index_total_cost_usd": 356.09,
-        "rank": 51
+        "rank": 54
       },
       "pricing": {
         "input_per_1m": 0.06,
@@ -3638,10 +3817,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 125.0,
-        "time_to_first_token_seconds": 2.55,
-        "time_to_first_answer_token_seconds": 27.42,
-        "speed_rank": 32
+        "output_tokens_per_second": 117.0,
+        "time_to_first_token_seconds": 2.6,
+        "time_to_first_answer_token_seconds": 28.87,
+        "speed_rank": 39
       },
       "arena": null,
       "merged_variants_count": 4,
@@ -3659,7 +3838,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 51,
+        "aa_rank": 54,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -3690,7 +3869,7 @@
       "aa": {
         "intelligence_index": 24.0,
         "index_total_cost_usd": 345.56,
-        "rank": 52
+        "rank": 55
       },
       "pricing": {
         "input_per_1m": 0.2,
@@ -3700,10 +3879,10 @@
         "cache_write_per_1m": 0.25
       },
       "performance": {
-        "output_tokens_per_second": 106.0,
-        "time_to_first_token_seconds": 55.65,
-        "time_to_first_answer_token_seconds": 55.65,
-        "speed_rank": 46
+        "output_tokens_per_second": 101.0,
+        "time_to_first_token_seconds": 58.81,
+        "time_to_first_answer_token_seconds": 58.81,
+        "speed_rank": 48
       },
       "arena": {
         "model_name": "GPT-5.6 Luna (xHigh)",
@@ -3729,10 +3908,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 52,
+        "aa_rank": 55,
         "arena_rank": 83,
-        "rank_gap": -31,
-        "abs_rank_gap": 31,
+        "rank_gap": -28,
+        "abs_rank_gap": 28,
         "aa_cohort_rank": 33,
         "arena_cohort_rank": 28,
         "cohort_rank_gap": 5,
@@ -3760,7 +3939,7 @@
       "aa": {
         "intelligence_index": 24.0,
         "index_total_cost_usd": 317.48,
-        "rank": 53
+        "rank": 56
       },
       "pricing": {
         "input_per_1m": 0.1,
@@ -3770,10 +3949,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 141.0,
-        "time_to_first_token_seconds": 3.63,
+        "output_tokens_per_second": 124.0,
+        "time_to_first_token_seconds": 3.56,
         "time_to_first_answer_token_seconds": 10.11,
-        "speed_rank": 27
+        "speed_rank": 31
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -3786,7 +3965,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 53,
+        "aa_rank": 56,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -3817,7 +3996,7 @@
       "aa": {
         "intelligence_index": 24.0,
         "index_total_cost_usd": 705.29,
-        "rank": 54
+        "rank": 57
       },
       "pricing": {
         "input_per_1m": 0.1,
@@ -3827,10 +4006,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 275.0,
-        "time_to_first_token_seconds": 1.96,
-        "time_to_first_answer_token_seconds": 17.81,
-        "speed_rank": 9
+        "output_tokens_per_second": 274.0,
+        "time_to_first_token_seconds": 1.93,
+        "time_to_first_answer_token_seconds": 17.34,
+        "speed_rank": 7
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -3843,7 +4022,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 54,
+        "aa_rank": 57,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -3874,7 +4053,7 @@
       "aa": {
         "intelligence_index": 24.0,
         "index_total_cost_usd": 52.21,
-        "rank": 55
+        "rank": 58
       },
       "pricing": {
         "input_per_1m": 0.07,
@@ -3884,9 +4063,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 144.0,
-        "time_to_first_token_seconds": 4.06,
-        "time_to_first_answer_token_seconds": 25.9,
+        "output_tokens_per_second": 142.0,
+        "time_to_first_token_seconds": 3.9,
+        "time_to_first_answer_token_seconds": 23.53,
         "speed_rank": 26
       },
       "arena": null,
@@ -3900,7 +4079,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 55,
+        "aa_rank": 58,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -3931,7 +4110,7 @@
       "aa": {
         "intelligence_index": 23.0,
         "index_total_cost_usd": 1401.88,
-        "rank": 56
+        "rank": 59
       },
       "pricing": {
         "input_per_1m": 1.32,
@@ -3941,10 +4120,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 84.0,
-        "time_to_first_token_seconds": 2.7,
-        "time_to_first_answer_token_seconds": 61.14,
-        "speed_rank": 61
+        "output_tokens_per_second": 91.0,
+        "time_to_first_token_seconds": 2.39,
+        "time_to_first_answer_token_seconds": 57.07,
+        "speed_rank": 55
       },
       "arena": {
         "model_name": "DeepSeek-V4-Pro (High, 20260813)",
@@ -3972,10 +4151,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 56,
+        "aa_rank": 59,
         "arena_rank": 65,
-        "rank_gap": -9,
-        "abs_rank_gap": 9,
+        "rank_gap": -6,
+        "abs_rank_gap": 6,
         "aa_cohort_rank": 34,
         "arena_cohort_rank": 24,
         "cohort_rank_gap": 10,
@@ -3984,7 +4163,7 @@
       "metrics": {
         "value_score": 22.3,
         "value_score_raw": 17.18,
-        "value_rank": 60,
+        "value_rank": 62,
         "intelligence_per_dollar": 11.62
       }
     },
@@ -4003,7 +4182,7 @@
       "aa": {
         "intelligence_index": 23.0,
         "index_total_cost_usd": null,
-        "rank": 57
+        "rank": 60
       },
       "pricing": {
         "input_per_1m": null,
@@ -4029,7 +4208,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 57,
+        "aa_rank": 60,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -4060,7 +4239,7 @@
       "aa": {
         "intelligence_index": 23.0,
         "index_total_cost_usd": 123.81,
-        "rank": 58
+        "rank": 61
       },
       "pricing": {
         "input_per_1m": 0.11,
@@ -4070,10 +4249,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 133.0,
-        "time_to_first_token_seconds": 3.1,
-        "time_to_first_answer_token_seconds": 35.01,
-        "speed_rank": 30
+        "output_tokens_per_second": 123.0,
+        "time_to_first_token_seconds": 3.07,
+        "time_to_first_answer_token_seconds": 35.21,
+        "speed_rank": 32
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -4088,7 +4267,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 58,
+        "aa_rank": 61,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -4119,7 +4298,7 @@
       "aa": {
         "intelligence_index": 20.0,
         "index_total_cost_usd": 2391.84,
-        "rank": 59
+        "rank": 62
       },
       "pricing": {
         "input_per_1m": 0.5,
@@ -4129,10 +4308,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 66.0,
-        "time_to_first_token_seconds": 4.71,
-        "time_to_first_answer_token_seconds": 120.01,
-        "speed_rank": 68
+        "output_tokens_per_second": 65.0,
+        "time_to_first_token_seconds": 4.86,
+        "time_to_first_answer_token_seconds": 108.74,
+        "speed_rank": 69
       },
       "arena": {
         "model_name": "Qwen3.8-27B",
@@ -4161,10 +4340,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 59,
+        "aa_rank": 62,
         "arena_rank": 112,
-        "rank_gap": -53,
-        "abs_rank_gap": 53,
+        "rank_gap": -50,
+        "abs_rank_gap": 50,
         "aa_cohort_rank": 35,
         "arena_cohort_rank": 36,
         "cohort_rank_gap": -1,
@@ -4173,7 +4352,7 @@
       "metrics": {
         "value_score": 23.1,
         "value_score_raw": 17.82,
-        "value_rank": 59,
+        "value_rank": 61,
         "intelligence_per_dollar": 17.78
       }
     },
@@ -4192,7 +4371,7 @@
       "aa": {
         "intelligence_index": 20.0,
         "index_total_cost_usd": 405.84,
-        "rank": 60
+        "rank": 63
       },
       "pricing": {
         "input_per_1m": 0.15,
@@ -4202,10 +4381,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 148.0,
+        "output_tokens_per_second": 143.0,
         "time_to_first_token_seconds": 1.89,
-        "time_to_first_answer_token_seconds": 37.44,
-        "speed_rank": 24
+        "time_to_first_answer_token_seconds": 26.55,
+        "speed_rank": 25
       },
       "arena": {
         "model_name": "Inkling 2 Mini",
@@ -4229,10 +4408,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 60,
+        "aa_rank": 63,
         "arena_rank": 210,
-        "rank_gap": -150,
-        "abs_rank_gap": 150,
+        "rank_gap": -147,
+        "abs_rank_gap": 147,
         "aa_cohort_rank": 36,
         "arena_cohort_rank": 49,
         "cohort_rank_gap": -13,
@@ -4260,7 +4439,7 @@
       "aa": {
         "intelligence_index": 20.0,
         "index_total_cost_usd": null,
-        "rank": 61
+        "rank": 64
       },
       "pricing": {
         "input_per_1m": null,
@@ -4286,7 +4465,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 61,
+        "aa_rank": 64,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -4317,7 +4496,7 @@
       "aa": {
         "intelligence_index": 19.0,
         "index_total_cost_usd": 883.19,
-        "rank": 62
+        "rank": 65
       },
       "pricing": {
         "input_per_1m": 0.3,
@@ -4327,10 +4506,10 @@
         "cache_write_per_1m": 0.38
       },
       "performance": {
-        "output_tokens_per_second": 97.0,
-        "time_to_first_token_seconds": 2.2,
-        "time_to_first_answer_token_seconds": 120.5,
-        "speed_rank": 48
+        "output_tokens_per_second": 98.0,
+        "time_to_first_token_seconds": 2.42,
+        "time_to_first_answer_token_seconds": 90.61,
+        "speed_rank": 50
       },
       "arena": {
         "model_name": "MiniMax-M3",
@@ -4354,10 +4533,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 62,
+        "aa_rank": 65,
         "arena_rank": 115,
-        "rank_gap": -53,
-        "abs_rank_gap": 53,
+        "rank_gap": -50,
+        "abs_rank_gap": 50,
         "aa_cohort_rank": 37,
         "arena_cohort_rank": 37,
         "cohort_rank_gap": 0,
@@ -4366,7 +4545,7 @@
       "metrics": {
         "value_score": 28.6,
         "value_score_raw": 22.08,
-        "value_rank": 51,
+        "value_rank": 53,
         "intelligence_per_dollar": 36.19
       }
     },
@@ -4385,7 +4564,7 @@
       "aa": {
         "intelligence_index": 19.0,
         "index_total_cost_usd": null,
-        "rank": 63
+        "rank": 66
       },
       "pricing": {
         "input_per_1m": null,
@@ -4407,11 +4586,11 @@
         "is_chinese": true,
         "is_open_weights": true,
         "is_reasoning": false,
-        "is_new": true,
+        "is_new": false,
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 63,
+        "aa_rank": 66,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -4442,7 +4621,7 @@
       "aa": {
         "intelligence_index": 18.0,
         "index_total_cost_usd": 249.83,
-        "rank": 64
+        "rank": 67
       },
       "pricing": {
         "input_per_1m": 0.4,
@@ -4452,9 +4631,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 365.0,
+        "output_tokens_per_second": 367.0,
         "time_to_first_token_seconds": 0.7,
-        "time_to_first_answer_token_seconds": 5.7,
+        "time_to_first_answer_token_seconds": 5.54,
         "speed_rank": 1
       },
       "arena": {
@@ -4479,10 +4658,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 64,
+        "aa_rank": 67,
         "arena_rank": 117,
-        "rank_gap": -53,
-        "abs_rank_gap": 53,
+        "rank_gap": -50,
+        "abs_rank_gap": 50,
         "aa_cohort_rank": 38,
         "arena_cohort_rank": 38,
         "cohort_rank_gap": 0,
@@ -4491,7 +4670,7 @@
       "metrics": {
         "value_score": 25.8,
         "value_score_raw": 19.93,
-        "value_rank": 56,
+        "value_rank": 58,
         "intelligence_per_dollar": 30.0
       }
     },
@@ -4510,7 +4689,7 @@
       "aa": {
         "intelligence_index": 18.0,
         "index_total_cost_usd": 0.0,
-        "rank": 65
+        "rank": 68
       },
       "pricing": {
         "input_per_1m": 0.0,
@@ -4520,10 +4699,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 322.0,
-        "time_to_first_token_seconds": 5.5,
-        "time_to_first_answer_token_seconds": 24.17,
-        "speed_rank": 5
+        "output_tokens_per_second": 234.0,
+        "time_to_first_token_seconds": 5.18,
+        "time_to_first_answer_token_seconds": 20.26,
+        "speed_rank": 12
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -4536,7 +4715,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 65,
+        "aa_rank": 68,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -4567,7 +4746,7 @@
       "aa": {
         "intelligence_index": 17.0,
         "index_total_cost_usd": 1763.52,
-        "rank": 66
+        "rank": 69
       },
       "pricing": {
         "input_per_1m": 3.0,
@@ -4577,9 +4756,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 48.0,
-        "time_to_first_token_seconds": 3.29,
-        "time_to_first_answer_token_seconds": 8.48,
+        "output_tokens_per_second": 47.0,
+        "time_to_first_token_seconds": 3.66,
+        "time_to_first_answer_token_seconds": 7.85,
         "speed_rank": 75
       },
       "arena": null,
@@ -4595,7 +4774,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 66,
+        "aa_rank": 69,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -4607,7 +4786,7 @@
       "metrics": {
         "value_score": 12.3,
         "value_score_raw": 9.48,
-        "value_rank": 69,
+        "value_rank": 71,
         "intelligence_per_dollar": 2.83
       }
     },
@@ -4626,7 +4805,7 @@
       "aa": {
         "intelligence_index": 15.0,
         "index_total_cost_usd": null,
-        "rank": 67
+        "rank": 70
       },
       "pricing": {
         "input_per_1m": null,
@@ -4652,7 +4831,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 67,
+        "aa_rank": 70,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -4683,7 +4862,7 @@
       "aa": {
         "intelligence_index": 14.0,
         "index_total_cost_usd": 437.63,
-        "rank": 68
+        "rank": 71
       },
       "pricing": {
         "input_per_1m": 0.15,
@@ -4693,9 +4872,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 340.0,
-        "time_to_first_token_seconds": 0.86,
-        "time_to_first_answer_token_seconds": 9.91,
+        "output_tokens_per_second": 341.0,
+        "time_to_first_token_seconds": 0.85,
+        "time_to_first_answer_token_seconds": 9.31,
         "speed_rank": 2
       },
       "arena": {
@@ -4720,10 +4899,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 68,
+        "aa_rank": 71,
         "arena_rank": 149,
-        "rank_gap": -81,
-        "abs_rank_gap": 81,
+        "rank_gap": -78,
+        "abs_rank_gap": 78,
         "aa_cohort_rank": 39,
         "arena_cohort_rank": 45,
         "cohort_rank_gap": -6,
@@ -4732,7 +4911,7 @@
       "metrics": {
         "value_score": 28.3,
         "value_score_raw": 21.84,
-        "value_rank": 53,
+        "value_rank": 55,
         "intelligence_per_dollar": 58.95
       }
     },
@@ -4751,7 +4930,7 @@
       "aa": {
         "intelligence_index": 14.0,
         "index_total_cost_usd": 1039.04,
-        "rank": 69
+        "rank": 72
       },
       "pricing": {
         "input_per_1m": 0.3,
@@ -4761,10 +4940,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 158.0,
-        "time_to_first_token_seconds": 2.45,
-        "time_to_first_answer_token_seconds": 21.07,
-        "speed_rank": 21
+        "output_tokens_per_second": 156.0,
+        "time_to_first_token_seconds": 2.44,
+        "time_to_first_answer_token_seconds": 14.67,
+        "speed_rank": 22
       },
       "arena": {
         "model_name": "Solar Pro 4",
@@ -4788,10 +4967,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 69,
+        "aa_rank": 72,
         "arena_rank": 190,
-        "rank_gap": -121,
-        "abs_rank_gap": 121,
+        "rank_gap": -118,
+        "abs_rank_gap": 118,
         "aa_cohort_rank": 40,
         "arena_cohort_rank": 48,
         "cohort_rank_gap": -8,
@@ -4800,7 +4979,7 @@
       "metrics": {
         "value_score": 21.1,
         "value_score_raw": 16.27,
-        "value_rank": 61,
+        "value_rank": 63,
         "intelligence_per_dollar": 26.67
       }
     },
@@ -4819,7 +4998,7 @@
       "aa": {
         "intelligence_index": 14.0,
         "index_total_cost_usd": 801.72,
-        "rank": 70
+        "rank": 73
       },
       "pricing": {
         "input_per_1m": 0.3,
@@ -4829,9 +5008,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 122.0,
+        "output_tokens_per_second": 120.0,
         "time_to_first_token_seconds": 2.03,
-        "time_to_first_answer_token_seconds": 17.26,
+        "time_to_first_answer_token_seconds": 15.9,
         "speed_rank": 35
       },
       "arena": null,
@@ -4845,7 +5024,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 70,
+        "aa_rank": 73,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -4857,7 +5036,7 @@
       "metrics": {
         "value_score": 17.0,
         "value_score_raw": 13.08,
-        "value_rank": 63,
+        "value_rank": 65,
         "intelligence_per_dollar": 14.36
       }
     },
@@ -4876,7 +5055,7 @@
       "aa": {
         "intelligence_index": 14.0,
         "index_total_cost_usd": null,
-        "rank": 71
+        "rank": 74
       },
       "pricing": {
         "input_per_1m": null,
@@ -4902,7 +5081,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 71,
+        "aa_rank": 74,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -4933,7 +5112,7 @@
       "aa": {
         "intelligence_index": 14.0,
         "index_total_cost_usd": null,
-        "rank": 72
+        "rank": 75
       },
       "pricing": {
         "input_per_1m": null,
@@ -4959,7 +5138,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 72,
+        "aa_rank": 75,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -4990,7 +5169,7 @@
       "aa": {
         "intelligence_index": 13.0,
         "index_total_cost_usd": 1236.66,
-        "rank": 73
+        "rank": 76
       },
       "pricing": {
         "input_per_1m": 1.0,
@@ -5000,9 +5179,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 71.0,
-        "time_to_first_token_seconds": 2.13,
-        "time_to_first_answer_token_seconds": 19.07,
+        "output_tokens_per_second": 68.0,
+        "time_to_first_token_seconds": 2.23,
+        "time_to_first_answer_token_seconds": 19.28,
         "speed_rank": 67
       },
       "arena": {
@@ -5030,10 +5209,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 73,
+        "aa_rank": 76,
         "arena_rank": 98,
-        "rank_gap": -25,
-        "abs_rank_gap": 25,
+        "rank_gap": -22,
+        "abs_rank_gap": 22,
         "aa_cohort_rank": 41,
         "arena_cohort_rank": 33,
         "cohort_rank_gap": 8,
@@ -5042,7 +5221,7 @@
       "metrics": {
         "value_score": 13.0,
         "value_score_raw": 10.06,
-        "value_rank": 68,
+        "value_rank": 70,
         "intelligence_per_dollar": 7.38
       }
     },
@@ -5061,7 +5240,7 @@
       "aa": {
         "intelligence_index": 13.0,
         "index_total_cost_usd": 224.77,
-        "rank": 74
+        "rank": 77
       },
       "pricing": {
         "input_per_1m": 0.3,
@@ -5071,9 +5250,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 141.0,
-        "time_to_first_token_seconds": 1.32,
-        "time_to_first_answer_token_seconds": 15.19,
+        "output_tokens_per_second": 135.0,
+        "time_to_first_token_seconds": 1.33,
+        "time_to_first_answer_token_seconds": 12.92,
         "speed_rank": 28
       },
       "arena": {
@@ -5100,10 +5279,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 74,
+        "aa_rank": 77,
         "arena_rank": 166,
-        "rank_gap": -92,
-        "abs_rank_gap": 92,
+        "rank_gap": -89,
+        "abs_rank_gap": 89,
         "aa_cohort_rank": 42,
         "arena_cohort_rank": 47,
         "cohort_rank_gap": -5,
@@ -5112,7 +5291,7 @@
       "metrics": {
         "value_score": 19.6,
         "value_score_raw": 15.11,
-        "value_rank": 62,
+        "value_rank": 64,
         "intelligence_per_dollar": 24.76
       }
     },
@@ -5131,7 +5310,7 @@
       "aa": {
         "intelligence_index": 12.0,
         "index_total_cost_usd": 653.82,
-        "rank": 75
+        "rank": 78
       },
       "pricing": {
         "input_per_1m": 0.3,
@@ -5142,8 +5321,8 @@
       },
       "performance": {
         "output_tokens_per_second": 327.0,
-        "time_to_first_token_seconds": 4.88,
-        "time_to_first_answer_token_seconds": 4.88,
+        "time_to_first_token_seconds": 4.81,
+        "time_to_first_answer_token_seconds": 4.81,
         "speed_rank": 4
       },
       "arena": {
@@ -5168,10 +5347,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 75,
+        "aa_rank": 78,
         "arena_rank": 80,
-        "rank_gap": -5,
-        "abs_rank_gap": 5,
+        "rank_gap": -2,
+        "abs_rank_gap": 2,
         "aa_cohort_rank": 43,
         "arena_cohort_rank": 27,
         "cohort_rank_gap": 16,
@@ -5180,7 +5359,7 @@
       "metrics": {
         "value_score": 15.2,
         "value_score_raw": 11.75,
-        "value_rank": 66,
+        "value_rank": 68,
         "intelligence_per_dollar": 14.12
       }
     },
@@ -5199,7 +5378,7 @@
       "aa": {
         "intelligence_index": 12.0,
         "index_total_cost_usd": 1712.56,
-        "rank": 76
+        "rank": 79
       },
       "pricing": {
         "input_per_1m": 0.55,
@@ -5209,9 +5388,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 164.0,
-        "time_to_first_token_seconds": 1.26,
-        "time_to_first_answer_token_seconds": 4.53,
+        "output_tokens_per_second": 163.0,
+        "time_to_first_token_seconds": 1.27,
+        "time_to_first_answer_token_seconds": 3.9,
         "speed_rank": 20
       },
       "arena": {
@@ -5238,10 +5417,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 76,
+        "aa_rank": 79,
         "arena_rank": 124,
-        "rank_gap": -48,
-        "abs_rank_gap": 48,
+        "rank_gap": -45,
+        "abs_rank_gap": 45,
         "aa_cohort_rank": 44,
         "arena_cohort_rank": 40,
         "cohort_rank_gap": 4,
@@ -5250,7 +5429,7 @@
       "metrics": {
         "value_score": 14.5,
         "value_score_raw": 11.17,
-        "value_rank": 67,
+        "value_rank": 69,
         "intelligence_per_dollar": 12.15
       }
     },
@@ -5269,7 +5448,7 @@
       "aa": {
         "intelligence_index": 11.0,
         "index_total_cost_usd": null,
-        "rank": 77
+        "rank": 80
       },
       "pricing": {
         "input_per_1m": null,
@@ -5295,7 +5474,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 77,
+        "aa_rank": 80,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -5326,7 +5505,7 @@
       "aa": {
         "intelligence_index": 11.0,
         "index_total_cost_usd": null,
-        "rank": 78
+        "rank": 81
       },
       "pricing": {
         "input_per_1m": null,
@@ -5352,7 +5531,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 78,
+        "aa_rank": 81,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -5383,7 +5562,7 @@
       "aa": {
         "intelligence_index": 11.0,
         "index_total_cost_usd": 0.0,
-        "rank": 79
+        "rank": 82
       },
       "pricing": {
         "input_per_1m": 0.0,
@@ -5393,10 +5572,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 112.0,
-        "time_to_first_token_seconds": 4.36,
-        "time_to_first_answer_token_seconds": 30.67,
-        "speed_rank": 40
+        "output_tokens_per_second": 107.0,
+        "time_to_first_token_seconds": 4.41,
+        "time_to_first_answer_token_seconds": 32.86,
+        "speed_rank": 45
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -5409,7 +5588,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 79,
+        "aa_rank": 82,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -5440,7 +5619,7 @@
       "aa": {
         "intelligence_index": 9.0,
         "index_total_cost_usd": null,
-        "rank": 80
+        "rank": 83
       },
       "pricing": {
         "input_per_1m": null,
@@ -5466,7 +5645,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 80,
+        "aa_rank": 83,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -5497,7 +5676,7 @@
       "aa": {
         "intelligence_index": 8.0,
         "index_total_cost_usd": null,
-        "rank": 81
+        "rank": 84
       },
       "pricing": {
         "input_per_1m": null,
@@ -5523,7 +5702,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 81,
+        "aa_rank": 84,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -5554,7 +5733,7 @@
       "aa": {
         "intelligence_index": 8.0,
         "index_total_cost_usd": null,
-        "rank": 82
+        "rank": 85
       },
       "pricing": {
         "input_per_1m": null,
@@ -5580,7 +5759,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 82,
+        "aa_rank": 85,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -5611,7 +5790,7 @@
       "aa": {
         "intelligence_index": 7.0,
         "index_total_cost_usd": 541.07,
-        "rank": 83
+        "rank": 86
       },
       "pricing": {
         "input_per_1m": 1.0,
@@ -5621,10 +5800,10 @@
         "cache_write_per_1m": 1.25
       },
       "performance": {
-        "output_tokens_per_second": 97.0,
-        "time_to_first_token_seconds": 28.75,
-        "time_to_first_answer_token_seconds": 28.75,
-        "speed_rank": 49
+        "output_tokens_per_second": 103.0,
+        "time_to_first_token_seconds": 17.08,
+        "time_to_first_answer_token_seconds": 17.08,
+        "speed_rank": 47
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -5639,7 +5818,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 83,
+        "aa_rank": 86,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -5651,7 +5830,7 @@
       "metrics": {
         "value_score": 6.8,
         "value_score_raw": 5.21,
-        "value_rank": 75,
+        "value_rank": 77,
         "intelligence_per_dollar": 3.5
       }
     },
@@ -5670,7 +5849,7 @@
       "aa": {
         "intelligence_index": 6.0,
         "index_total_cost_usd": 236.52,
-        "rank": 84
+        "rank": 87
       },
       "pricing": {
         "input_per_1m": 0.25,
@@ -5680,9 +5859,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 316.0,
-        "time_to_first_token_seconds": 9.64,
-        "time_to_first_answer_token_seconds": 9.64,
+        "output_tokens_per_second": 299.0,
+        "time_to_first_token_seconds": 3.71,
+        "time_to_first_answer_token_seconds": 3.71,
         "speed_rank": 6
       },
       "arena": {
@@ -5707,10 +5886,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 84,
+        "aa_rank": 87,
         "arena_rank": 118,
-        "rank_gap": -34,
-        "abs_rank_gap": 34,
+        "rank_gap": -31,
+        "abs_rank_gap": 31,
         "aa_cohort_rank": 45,
         "arena_cohort_rank": 39,
         "cohort_rank_gap": 6,
@@ -5719,7 +5898,7 @@
       "metrics": {
         "value_score": 8.8,
         "value_score_raw": 6.8,
-        "value_rank": 72,
+        "value_rank": 74,
         "intelligence_per_dollar": 10.67
       }
     },
@@ -5738,7 +5917,7 @@
       "aa": {
         "intelligence_index": 6.0,
         "index_total_cost_usd": 170.33,
-        "rank": 85
+        "rank": 88
       },
       "pricing": {
         "input_per_1m": 0.3,
@@ -5749,9 +5928,9 @@
       },
       "performance": {
         "output_tokens_per_second": 81.0,
-        "time_to_first_token_seconds": 1.81,
-        "time_to_first_answer_token_seconds": 26.75,
-        "speed_rank": 63
+        "time_to_first_token_seconds": 1.84,
+        "time_to_first_answer_token_seconds": 23.05,
+        "speed_rank": 62
       },
       "arena": {
         "model_name": "Muse Glimmer",
@@ -5777,10 +5956,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 85,
+        "aa_rank": 88,
         "arena_rank": 130,
-        "rank_gap": -45,
-        "abs_rank_gap": 45,
+        "rank_gap": -42,
+        "abs_rank_gap": 42,
         "aa_cohort_rank": 46,
         "arena_cohort_rank": 42,
         "cohort_rank_gap": 4,
@@ -5789,7 +5968,7 @@
       "metrics": {
         "value_score": 9.0,
         "value_score_raw": 6.97,
-        "value_rank": 71,
+        "value_rank": 73,
         "intelligence_per_dollar": 11.43
       }
     },
@@ -5808,7 +5987,7 @@
       "aa": {
         "intelligence_index": 6.0,
         "index_total_cost_usd": 187.29,
-        "rank": 86
+        "rank": 89
       },
       "pricing": {
         "input_per_1m": 0.06,
@@ -5818,10 +5997,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 306.0,
-        "time_to_first_token_seconds": 0.99,
-        "time_to_first_answer_token_seconds": 10.94,
-        "speed_rank": 7
+        "output_tokens_per_second": 305.0,
+        "time_to_first_token_seconds": 0.96,
+        "time_to_first_answer_token_seconds": 10.89,
+        "speed_rank": 5
       },
       "arena": {
         "model_name": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4)",
@@ -5845,10 +6024,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 86,
+        "aa_rank": 89,
         "arena_rank": 226,
-        "rank_gap": -140,
-        "abs_rank_gap": 140,
+        "rank_gap": -137,
+        "abs_rank_gap": 137,
         "aa_cohort_rank": 47,
         "arena_cohort_rank": 50,
         "cohort_rank_gap": -3,
@@ -5857,7 +6036,7 @@
       "metrics": {
         "value_score": 16.6,
         "value_score_raw": 12.77,
-        "value_rank": 64,
+        "value_rank": 66,
         "intelligence_per_dollar": 63.16
       }
     },
@@ -5876,7 +6055,7 @@
       "aa": {
         "intelligence_index": 6.0,
         "index_total_cost_usd": 0.0,
-        "rank": 87
+        "rank": 90
       },
       "pricing": {
         "input_per_1m": 0.0,
@@ -5886,10 +6065,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 157.0,
-        "time_to_first_token_seconds": 1.04,
-        "time_to_first_answer_token_seconds": 15.45,
-        "speed_rank": 22
+        "output_tokens_per_second": 159.0,
+        "time_to_first_token_seconds": 0.97,
+        "time_to_first_answer_token_seconds": 13.41,
+        "speed_rank": 21
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -5902,7 +6081,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 87,
+        "aa_rank": 90,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -5933,7 +6112,7 @@
       "aa": {
         "intelligence_index": 6.0,
         "index_total_cost_usd": 169.36,
-        "rank": 88
+        "rank": 91
       },
       "pricing": {
         "input_per_1m": 0.08,
@@ -5943,10 +6122,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 267.0,
-        "time_to_first_token_seconds": 0.66,
-        "time_to_first_answer_token_seconds": 9.68,
-        "speed_rank": 10
+        "output_tokens_per_second": 213.0,
+        "time_to_first_token_seconds": 0.71,
+        "time_to_first_answer_token_seconds": 10.8,
+        "speed_rank": 14
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -5959,7 +6138,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 88,
+        "aa_rank": 91,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -5971,7 +6150,7 @@
       "metrics": {
         "value_score": 15.8,
         "value_score_raw": 12.21,
-        "value_rank": 65,
+        "value_rank": 67,
         "intelligence_per_dollar": 54.55
       }
     },
@@ -5990,7 +6169,7 @@
       "aa": {
         "intelligence_index": 5.0,
         "index_total_cost_usd": 1103.02,
-        "rank": 89
+        "rank": 92
       },
       "pricing": {
         "input_per_1m": 1.5,
@@ -6001,9 +6180,9 @@
       },
       "performance": {
         "output_tokens_per_second": 141.0,
-        "time_to_first_token_seconds": 7.54,
-        "time_to_first_answer_token_seconds": 25.52,
-        "speed_rank": 29
+        "time_to_first_token_seconds": 7.67,
+        "time_to_first_answer_token_seconds": 25.34,
+        "speed_rank": 27
       },
       "arena": {
         "model_name": "Mistral Medium 3.5",
@@ -6027,10 +6206,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 89,
+        "aa_rank": 92,
         "arena_rank": 127,
-        "rank_gap": -38,
-        "abs_rank_gap": 38,
+        "rank_gap": -35,
+        "abs_rank_gap": 35,
         "aa_cohort_rank": 48,
         "arena_cohort_rank": 41,
         "cohort_rank_gap": 7,
@@ -6039,7 +6218,7 @@
       "metrics": {
         "value_score": 4.3,
         "value_score_raw": 3.32,
-        "value_rank": 77,
+        "value_rank": 79,
         "intelligence_per_dollar": 1.67
       }
     },
@@ -6058,7 +6237,7 @@
       "aa": {
         "intelligence_index": 5.0,
         "index_total_cost_usd": null,
-        "rank": 90
+        "rank": 93
       },
       "pricing": {
         "input_per_1m": null,
@@ -6086,7 +6265,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 90,
+        "aa_rank": 93,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -6117,7 +6296,7 @@
       "aa": {
         "intelligence_index": 4.0,
         "index_total_cost_usd": null,
-        "rank": 91
+        "rank": 94
       },
       "pricing": {
         "input_per_1m": 0.0,
@@ -6127,9 +6306,9 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 24.0,
-        "time_to_first_token_seconds": 0.94,
-        "time_to_first_answer_token_seconds": 26.92,
+        "output_tokens_per_second": 36.0,
+        "time_to_first_token_seconds": 0.97,
+        "time_to_first_answer_token_seconds": 27.02,
         "speed_rank": 81
       },
       "arena": {
@@ -6156,10 +6335,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 91,
+        "aa_rank": 94,
         "arena_rank": 84,
-        "rank_gap": 7,
-        "abs_rank_gap": 7,
+        "rank_gap": 10,
+        "abs_rank_gap": 10,
         "aa_cohort_rank": 49,
         "arena_cohort_rank": 29,
         "cohort_rank_gap": 20,
@@ -6187,7 +6366,7 @@
       "aa": {
         "intelligence_index": 4.0,
         "index_total_cost_usd": 162.69,
-        "rank": 92
+        "rank": 95
       },
       "pricing": {
         "input_per_1m": 0.09,
@@ -6197,10 +6376,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 112.0,
-        "time_to_first_token_seconds": 1.19,
-        "time_to_first_answer_token_seconds": 19.99,
-        "speed_rank": 41
+        "output_tokens_per_second": 108.0,
+        "time_to_first_token_seconds": 1.2,
+        "time_to_first_answer_token_seconds": 19.56,
+        "speed_rank": 43
       },
       "arena": {
         "model_name": "Gemma 4 26B A4B",
@@ -6226,10 +6405,10 @@
         "is_divergent": true
       },
       "comparison": {
-        "aa_rank": 92,
+        "aa_rank": 95,
         "arena_rank": 107,
-        "rank_gap": -15,
-        "abs_rank_gap": 15,
+        "rank_gap": -12,
+        "abs_rank_gap": 12,
         "aa_cohort_rank": 50,
         "arena_cohort_rank": 35,
         "cohort_rank_gap": 15,
@@ -6238,7 +6417,7 @@
       "metrics": {
         "value_score": 9.7,
         "value_score_raw": 7.48,
-        "value_rank": 70,
+        "value_rank": 72,
         "intelligence_per_dollar": 28.07
       }
     },
@@ -6257,7 +6436,7 @@
       "aa": {
         "intelligence_index": 4.0,
         "index_total_cost_usd": 264.99,
-        "rank": 93
+        "rank": 96
       },
       "pricing": {
         "input_per_1m": 0.15,
@@ -6267,10 +6446,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 204.0,
-        "time_to_first_token_seconds": 1.12,
-        "time_to_first_answer_token_seconds": 11.43,
-        "speed_rank": 17
+        "output_tokens_per_second": 201.0,
+        "time_to_first_token_seconds": 1.14,
+        "time_to_first_answer_token_seconds": 10.68,
+        "speed_rank": 16
       },
       "arena": {
         "model_name": "gpt-oss-120b",
@@ -6296,10 +6475,10 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 93,
+        "aa_rank": 96,
         "arena_rank": 227,
-        "rank_gap": -134,
-        "abs_rank_gap": 134,
+        "rank_gap": -131,
+        "abs_rank_gap": 131,
         "aa_cohort_rank": 51,
         "arena_cohort_rank": 51,
         "cohort_rank_gap": 0,
@@ -6308,7 +6487,7 @@
       "metrics": {
         "value_score": 7.8,
         "value_score_raw": 6.01,
-        "value_rank": 74,
+        "value_rank": 76,
         "intelligence_per_dollar": 15.24
       }
     },
@@ -6327,7 +6506,7 @@
       "aa": {
         "intelligence_index": 4.0,
         "index_total_cost_usd": 43.43,
-        "rank": 94
+        "rank": 97
       },
       "pricing": {
         "input_per_1m": 0.15,
@@ -6337,10 +6516,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 124.0,
-        "time_to_first_token_seconds": 2.19,
-        "time_to_first_answer_token_seconds": 15.6,
-        "speed_rank": 33
+        "output_tokens_per_second": 121.0,
+        "time_to_first_token_seconds": 2.24,
+        "time_to_first_answer_token_seconds": 14.81,
+        "speed_rank": 34
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -6355,7 +6534,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 94,
+        "aa_rank": 97,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -6367,7 +6546,7 @@
       "metrics": {
         "value_score": 7.8,
         "value_score_raw": 6.01,
-        "value_rank": 73,
+        "value_rank": 75,
         "intelligence_per_dollar": 15.24
       }
     },
@@ -6386,7 +6565,7 @@
       "aa": {
         "intelligence_index": 3.0,
         "index_total_cost_usd": null,
-        "rank": 95
+        "rank": 98
       },
       "pricing": {
         "input_per_1m": null,
@@ -6412,7 +6591,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 95,
+        "aa_rank": 98,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -6443,7 +6622,7 @@
       "aa": {
         "intelligence_index": 3.0,
         "index_total_cost_usd": 0.0,
-        "rank": 96
+        "rank": 99
       },
       "pricing": {
         "input_per_1m": 0.0,
@@ -6453,10 +6632,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 254.0,
-        "time_to_first_token_seconds": 0.58,
-        "time_to_first_answer_token_seconds": 3.25,
-        "speed_rank": 14
+        "output_tokens_per_second": 252.0,
+        "time_to_first_token_seconds": 0.57,
+        "time_to_first_answer_token_seconds": 3.1,
+        "speed_rank": 11
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -6469,7 +6648,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 96,
+        "aa_rank": 99,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -6500,7 +6679,7 @@
       "aa": {
         "intelligence_index": 2.0,
         "index_total_cost_usd": 108.92,
-        "rank": 97
+        "rank": 100
       },
       "pricing": {
         "input_per_1m": 0.1,
@@ -6510,10 +6689,10 @@
         "cache_write_per_1m": null
       },
       "performance": {
-        "output_tokens_per_second": 260.0,
-        "time_to_first_token_seconds": 1.09,
-        "time_to_first_answer_token_seconds": 7.31,
-        "speed_rank": 12
+        "output_tokens_per_second": 224.0,
+        "time_to_first_token_seconds": 1.2,
+        "time_to_first_answer_token_seconds": 7.4,
+        "speed_rank": 13
       },
       "arena": null,
       "merged_variants_count": 1,
@@ -6526,7 +6705,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 97,
+        "aa_rank": 100,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
@@ -6538,7 +6717,7 @@
       "metrics": {
         "value_score": 4.3,
         "value_score_raw": 3.32,
-        "value_rank": 76,
+        "value_rank": 78,
         "intelligence_per_dollar": 10.0
       }
     },
@@ -6557,7 +6736,7 @@
       "aa": {
         "intelligence_index": 2.0,
         "index_total_cost_usd": null,
-        "rank": 98
+        "rank": 101
       },
       "pricing": {
         "input_per_1m": null,
@@ -6583,7 +6762,7 @@
         "is_divergent": false
       },
       "comparison": {
-        "aa_rank": 98,
+        "aa_rank": 101,
         "arena_rank": null,
         "rank_gap": null,
         "abs_rank_gap": null,
